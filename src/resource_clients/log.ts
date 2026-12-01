@@ -215,8 +215,8 @@ export class LoggerActorRedirect extends Logger {
 /**
  * Helper class for redirecting streamed Actor logs to another log.
  *
- * When the log stream is cut off while the run is still going, for example after the run has logged nothing for
- * several minutes, the stream is reopened and the redirection resumes after the last redirected message.
+ * When the log stream is cut off while the run is still going, for example due to a backend issue,
+ * the stream is reopened and the redirection resumes after the last redirected message.
  * @since Added in 2.20.0
  */
 export class StreamedLog {
