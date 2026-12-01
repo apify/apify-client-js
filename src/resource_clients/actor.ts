@@ -13,6 +13,7 @@ import type { Dictionary } from '../utils.js';
 import * as schemas from '../schemas.js';
 import { timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
 import { anyObjectSchema, isAnyStream, parseArgument, parseResponse, stringifyWebhooksToBase64 } from '../utils.js';
+import { waitForFinishWithLog } from '../wait_for_finish_with_log.js';
 import { startWaitingForResources } from '../wait_for_resources.js';
 import { ActorServerClient } from './actor_server.js';
 import { ActorVersionClient } from './actor_version.js';
@@ -324,14 +325,7 @@ export class ActorClient extends ResourceClient {
         // setting it up as a nested route under actor API.
         const newRunClient = this.apifyClient.run(id);
 
-        const streamedLog = await newRunClient.getStreamedLog({ toLog: log, signal });
-        streamedLog?.start();
-        return this.apifyClient
-            .run(id)
-            .waitForFinish({ waitSecs, timeoutSecs, signal })
-            .finally(async () => {
-                await streamedLog?.stop();
-            });
+        return waitForFinishWithLog(newRunClient, { log, waitSecs, timeoutSecs, signal });
     }
 
     /**

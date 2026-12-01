@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { ACT_JOB_STATUSES, META_ORIGINS } from '@apify/consts';
+import { Log } from '@apify/log';
 
 import type { ApiClientSubResourceOptions } from '../base/api_client.js';
 import { ResourceClient } from '../base/resource_client.js';
@@ -18,6 +19,7 @@ import {
     parseResponse,
     stringifyWebhooksToBase64,
 } from '../utils.js';
+import { waitForFinishWithLog } from '../wait_for_finish_with_log.js';
 import { startWaitingForResources } from '../wait_for_resources.js';
 import type { ActorLastRunOptions, ActorStartOptions, Run } from './actor.js';
 import { RunClient } from './run.js';
@@ -45,6 +47,7 @@ const callOptionsSchema = z.strictObject({
     webhooks: z.array(anyObjectSchema).optional(),
     maxItems: z.number().min(0).optional(),
     maxTotalChargeUsd: z.number().min(0).optional(),
+    log: z.union([z.null(), z.instanceof(Log), z.literal('default')]).optional(),
     restartOnError: z.boolean().optional(),
     waitForResources: z.union([z.boolean(), z.number().min(0)]).optional(),
     ...timeoutOptionsShape,
@@ -241,7 +244,8 @@ export class TaskClient extends ResourceClient {
 
     /**
      * Starts a task and waits for it to finish before returning the Run object.
-     * It waits indefinitely, unless the `waitSecs` option is provided.
+     * It waits indefinitely, unless the `waitSecs` option is provided. In Node.js, it redirects the log of the run
+     * to the console or a custom `Log` instance while it waits.
      *
      * @param input - Input overrides for the task. If not provided, the task's saved input is used.
      * @param options - Run and wait options.
@@ -249,6 +253,7 @@ export class TaskClient extends ResourceClient {
      * @param options.memory - Memory in megabytes allocated for the run.
      * @param options.runTimeoutSecs - Timeout for the run in seconds.
      * @param options.waitSecs - Maximum time to wait for the run to finish, in seconds. If omitted, waits indefinitely.
+     * @param options.log - Log instance for streaming run logs. Use `'default'` for console output, `null` to disable logging, or provide a custom Log instance.
      * @param options.webhooks - Webhooks to trigger for specific Actor run events.
      * @param options.maxItems - Maximum number of dataset items (for pay-per-result Actors).
      * @param options.maxTotalChargeUsd - Maximum cost in USD (for pay-per-event Actors).
@@ -264,14 +269,16 @@ export class TaskClient extends ResourceClient {
         parseArgument(input, inputSchema);
         const parsed = parseArgument(options, callOptionsSchema, 'TaskCallOptions');
 
-        const { waitSecs, timeoutSecs = 'noTimeout', signal, ...startOptions } = parsed;
+        const { waitSecs, log, timeoutSecs = 'noTimeout', signal, ...startOptions } = parsed;
 
         const { id } = await this.start(input, { ...startOptions, timeoutSecs, signal });
 
         // Calling root client because we need access to top level API.
         // Creating a new instance of RunClient here would only allow
         // setting it up as a nested route under task API.
-        return this.apifyClient.run(id).waitForFinish({ waitSecs, timeoutSecs, signal });
+        const newRunClient = this.apifyClient.run(id);
+
+        return waitForFinishWithLog(newRunClient, { log, waitSecs, timeoutSecs, signal });
     }
 
     /**
@@ -395,4 +402,10 @@ export type TaskStartOptions = Omit<ActorStartOptions, 'contentType' | 'forcePer
  */
 export interface TaskCallOptions extends Omit<TaskStartOptions, 'waitForFinish'> {
     waitSecs?: number;
+    /**
+     * `Log` instance that should be used to redirect Actor run logs to.
+     * If `undefined` or `'default'` the pre-defined `Log` will be created and used.
+     * If `null`, no log redirection will occur.
+     */
+    log?: Log | null | 'default';
 }
