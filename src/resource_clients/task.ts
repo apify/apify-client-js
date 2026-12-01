@@ -406,7 +406,6 @@ export interface TaskCallOptions extends Omit<TaskStartOptions, 'waitForFinish'>
      * `Log` instance that should be used to redirect Actor run logs to.
      * If `undefined` or `'default'` the pre-defined `Log` will be created and used.
      * If `null`, no log redirection will occur.
-     * @since Added in 2.26.0
      */
     log?: Log | null | 'default';
 }
