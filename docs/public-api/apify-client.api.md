@@ -4247,8 +4247,6 @@ export interface StoreCollectionFilterOptions {
 
 // @public
 export interface StoreCollectionListOptions extends StoreCollectionFilterOptions, PaginationOptions, TimeoutOptions {
-    // @deprecated (undocumented)
-    sortBy?: string;
 }
 
 // @public

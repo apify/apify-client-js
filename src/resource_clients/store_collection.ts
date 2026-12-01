@@ -20,7 +20,6 @@ const filterOptionsShape = {
 
 const listOptionsSchema = z.strictObject({
     ...paginationOptionsShape,
-    sortBy: z.string().optional(),
     ...filterOptionsShape,
     ...timeoutOptionsShape,
 });
@@ -160,15 +159,11 @@ export interface StoreCollectionFilterOptions {
 }
 
 /**
+ * Options of {@link StoreCollectionClient.list}. The Actors come in Store order, which the API has no option to
+ * change.
  * @since Added in 2.7.2
  */
-export interface StoreCollectionListOptions extends StoreCollectionFilterOptions, PaginationOptions, TimeoutOptions {
-    /**
-     * @deprecated The API ignores this option and returns the Actors in Store order. Sort the results on the client
-     * if you need a different order.
-     */
-    sortBy?: string;
-}
+export interface StoreCollectionListOptions extends StoreCollectionFilterOptions, PaginationOptions, TimeoutOptions {}
 
 /**
  * Options of {@link StoreCollectionClient.search}. There is no `offset`, as the API ignores it for a search.

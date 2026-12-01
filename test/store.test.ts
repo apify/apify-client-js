@@ -41,7 +41,6 @@ describe('Store', () => {
         const opts = {
             limit: 5,
             offset: 3,
-            sortBy: 'my sort',
             category: 'my category',
             username: 'my username',
             pricingModel: 'my pricing model',
@@ -60,10 +59,14 @@ describe('Store', () => {
         validateRequest({ query: opts });
     });
 
-    test('list() rejects a search query', () => {
-        const options = { search: 'my search' } as StoreCollectionListOptions;
+    test.each([
+        { reason: 'a search query', options: { search: 'my search' } },
+        { reason: 'sortBy', options: { sortBy: 'popularity' } },
+    ])('list() rejects $reason', ({ options }) => {
+        const requestCount = mockServer.requests.length;
 
-        expect(() => client!.store().list(options)).toThrow(ArgumentValidationError);
+        expect(() => client!.store().list(options as StoreCollectionListOptions)).toThrow(ArgumentValidationError);
+        expect(mockServer.requests).toHaveLength(requestCount);
     });
 
     test('search() works', async () => {
@@ -109,7 +112,7 @@ describe('Store', () => {
         { reason: 'an empty query', query: '', options: {} },
         { reason: 'an offset', query: 'my search', options: { offset: 5 } },
         { reason: 'a chunk size', query: 'my search', options: { chunkSize: 5 } },
-        { reason: 'the ignored sortBy', query: 'my search', options: { sortBy: 'popularity' } },
+        { reason: 'sortBy', query: 'my search', options: { sortBy: 'popularity' } },
         { reason: 'a limit of zero', query: 'my search', options: { limit: 0 } },
     ])('search() rejects $reason', async ({ query, options }) => {
         const requestCount = mockServer.requests.length;

@@ -94,13 +94,6 @@ test('store().list() filters by username', async () => {
     }
 });
 
-// The API accepts `sortBy` for compatibility but ignores it, so the order is not asserted.
-test('store().list() accepts the deprecated sortBy', async () => {
-    const page = await client.store().list({ limit: 10, sortBy: 'popularity' });
-
-    expect(page.items.length).toBeGreaterThan(0);
-});
-
 test('store().list() parses every item on a full first page', async () => {
     const page = await client.store().list({ limit: 100 });
 
