@@ -1,9 +1,9 @@
-import { beforeAll, expect, test } from 'vitest';
+import { beforeAll, expect, onTestFinished, test } from 'vitest';
 
 import type { ApifyClient } from 'apify-client';
 
-import { makeClient } from './_fixtures.js';
-import { NO_LOG_REDIRECT } from './_utils.js';
+import { createBuiltActor, makeClient } from './_fixtures.js';
+import { getRandomResourceName, NO_LOG_REDIRECT } from './_utils.js';
 
 const HELLO_WORLD_ACTOR = 'apify/hello-world';
 
@@ -56,13 +56,26 @@ test('get({ buffer: true }) returns the log of an Actor run as raw bytes', async
 });
 
 test('get() returns the log of a build', async () => {
-    const buildsPage = await client.actor(HELLO_WORLD_ACTOR).builds().list({ limit: 1 });
-    expect(buildsPage.items.length, `${HELLO_WORLD_ACTOR} should have at least one build`).toBeGreaterThan(0);
+    // The API serves a build log only to a user who can write to or build the Actor, so the test builds its own.
+    const actorId = await createBuiltActor(client, getRandomResourceName('actor'), [
+        {
+            name: 'Dockerfile',
+            format: 'TEXT',
+            content: 'FROM apify/actor-node:26\nCOPY . ./\nCMD ["node", "main.js"]\n',
+        },
+        { name: 'main.js', format: 'TEXT', content: 'console.log("Hello");' },
+    ]);
+    const actorClient = client.actor(actorId);
+    onTestFinished(async () => actorClient.delete());
 
-    const log = await client.build(buildsPage.items[0].id).log().get();
+    const actor = await actorClient.get();
+    const buildId = actor?.taggedBuilds?.latest?.buildId;
+    expect(buildId, 'the built Actor has no build tagged latest').toBeTruthy();
 
-    // A build log can legitimately be empty, so only its presence is pinned.
-    expect(log).toBeDefined();
+    const log = await client.build(buildId!).log().get();
+
+    expect(typeof log).toBe('string');
+    expect(log!.length).toBeGreaterThan(0);
 });
 
 test('stream() returns a readable stream of the run log', async () => {
