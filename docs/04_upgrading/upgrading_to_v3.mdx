@@ -496,6 +496,24 @@ Iterating a `list()` method or `listItems()` with `for await` no longer stops at
 
 Each page advances `offset` by the page's `count` or by the number of items it returned, whichever is larger, capped at the page's `limit`. On a `list()` page, `count` is usually the number of items returned. When the API drops entries after counting them, as `store().list()` can, the next page starts after the dropped entries and does not read the same ones again. A page whose `count` is above zero continues the loop even when it returned no items.
 
+## Store search moved to `store().search()`
+
+<ApiLink to="class/StoreCollectionClient#list">`StoreCollectionClient.list()`</ApiLink> no longer accepts the `search` option. A call that passes it no longer compiles, and throws an `ArgumentValidationError` about an unrecognized key in JavaScript. Search with the new <ApiLink to="class/StoreCollectionClient#search">`StoreCollectionClient.search()`</ApiLink> instead:
+
+```js
+// v2
+const { items } = await client.store().list({ search: 'web scraper', limit: 10 });
+
+// v3
+const { items } = await client.store().search('web scraper', { limit: 10 });
+```
+
+The API answers a search differently from a listing. It returns the Actors that match the query best as one page of at most 100, ordered by relevance. It ignores `offset`, and it reports the number of Actors returned as `total`, not the number of Actors that match. A search therefore can't be paged through, and iterating one would request the same page again and again.
+
+`search()` follows that. It takes the query as its first argument, accepts `limit` and the `category`, `username`, `pricingModel` and `includeUnrunnableActors` filters, and rejects `offset`, `chunkSize` and `sortBy`. It resolves to an object with `items` and `limit` only, and it is not async-iterable. The API reduces a `limit` above 100 to 100, and the returned `limit` is the one it applied. When `items.length` equals it, more Actors may match than were returned, so narrow the search with a more specific query or with the filters.
+
+`list()` is otherwise unchanged. It returns Actors in Store order and pages through the whole Store, alone or with the same filters.
+
 ## The last deprecated options are gone
 
 Two options deprecated during v2 have been removed.

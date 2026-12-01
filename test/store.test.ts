@@ -1,10 +1,11 @@
 import type { AddressInfo } from 'node:net';
 
-import type { StoreCollectionListOptions } from 'apify-client';
-import { ApifyClient } from 'apify-client';
+import type { StoreCollectionListOptions, StoreCollectionSearchOptions } from 'apify-client';
+import { ApifyClient, ArgumentValidationError } from 'apify-client';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 
 import { DEFAULT_OPTIONS, asBrowserResult, Browser, validateRequest } from './_helper.js';
+import * as fixtures from './mock_server/fixtures.js';
 import { mockServer } from './mock_server/server.js';
 
 describe('Store', () => {
@@ -40,7 +41,6 @@ describe('Store', () => {
         const opts = {
             limit: 5,
             offset: 3,
-            search: 'my search',
             sortBy: 'my sort',
             category: 'my category',
             username: 'my username',
@@ -58,5 +58,65 @@ describe('Store', () => {
         );
         expect(browserRes).toEqual(asBrowserResult(res));
         validateRequest({ query: opts });
+    });
+
+    test('list() rejects a search query', () => {
+        const options = { search: 'my search' } as StoreCollectionListOptions;
+
+        expect(() => client!.store().list(options)).toThrow(ArgumentValidationError);
+    });
+
+    test('search() works', async () => {
+        const opts = {
+            limit: 5,
+            category: 'my category',
+            username: 'my username',
+            pricingModel: 'my pricing model',
+            includeUnrunnableActors: true,
+        };
+        const query = { search: 'my search', ...opts };
+
+        const res = await client!.store().search('my search', opts);
+        expect(res.items).toHaveLength(1);
+        validateRequest({ query });
+
+        const browserRes: any = await page.evaluate(
+            async (options: StoreCollectionSearchOptions) => client && client.store().search('my search', options),
+            opts,
+        );
+        expect(browserRes).toEqual(asBrowserResult(res));
+        validateRequest({ query });
+    });
+
+    test('search() sends one request, with the query alone by default', async () => {
+        const requestCount = mockServer.requests.length;
+
+        await client!.store().search('my search');
+
+        expect(mockServer.requests).toHaveLength(requestCount + 1);
+        validateRequest({ query: { search: 'my search' } });
+    });
+
+    test('search() resolves to the items and the limit the API applied, without the listing fields', async () => {
+        const res = await client!.store().search('my search');
+
+        expect(Object.keys(res).sort()).toEqual(['items', 'limit']);
+        expect(res.items).toHaveLength(fixtures.storeActorList.items.length);
+        expect(res.limit).toBe(fixtures.storeActorList.limit);
+    });
+
+    test.each([
+        { reason: 'an empty query', query: '', options: {} },
+        { reason: 'an offset', query: 'my search', options: { offset: 5 } },
+        { reason: 'a chunk size', query: 'my search', options: { chunkSize: 5 } },
+        { reason: 'the ignored sortBy', query: 'my search', options: { sortBy: 'popularity' } },
+        { reason: 'a limit of zero', query: 'my search', options: { limit: 0 } },
+    ])('search() rejects $reason', async ({ query, options }) => {
+        const requestCount = mockServer.requests.length;
+
+        const search = client!.store().search(query, options as StoreCollectionSearchOptions);
+
+        await expect(search).rejects.toThrow(ArgumentValidationError);
+        expect(mockServer.requests).toHaveLength(requestCount);
     });
 });

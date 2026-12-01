@@ -16,10 +16,42 @@ test('store().list() returns public Actors', async () => {
     expect(actorsList.items.length).toBeGreaterThan(0);
 });
 
-test('store().list() accepts a search term', async () => {
-    const storePage = await client.store().list({ limit: 5, search: 'web scraper' });
+test('store().search() returns the best matches as one page', async () => {
+    const result = await client.store().search('web scraper', { limit: 5 });
 
-    expect(Array.isArray(storePage.items)).toBe(true);
+    // The public store holds thousands of scrapers, so the page is always full.
+    expect(result.items).toHaveLength(5);
+    expect(result.limit).toBe(5);
+    for (const actor of result.items) {
+        expect(actor.id).toBeTruthy();
+        expect(actor.name).toBeTruthy();
+        expect(actor.username).toBeTruthy();
+    }
+});
+
+test('store().search() returns at most 100 Actors, whatever limit it is asked for', async () => {
+    const defaultResult = await client.store().search('scraper');
+    const largeResult = await client.store().search('scraper', { limit: 1000 });
+
+    expect(defaultResult.limit).toBe(100);
+    expect(defaultResult.items).toHaveLength(100);
+    expect(largeResult.limit).toBe(100);
+    expect(largeResult.items).toHaveLength(100);
+});
+
+test('store().search() returns nothing for a query that matches no Actor', async () => {
+    const result = await client.store().search('qzxjvkwpqzxjvkwp');
+
+    expect(result.items).toEqual([]);
+});
+
+test('store().search() filters by username', async () => {
+    const result = await client.store().search('scraper', { limit: 10, username: 'apify' });
+
+    expect(result.items.length).toBeGreaterThan(0);
+    for (const actor of result.items) {
+        expect(actor.username).toBe('apify');
+    }
 });
 
 test('store().list() moves the window with offset', async () => {
