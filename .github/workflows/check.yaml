@@ -70,6 +70,9 @@ jobs:
               )
             }}
         runs-on: ubuntu-latest
+        environment:
+            name: e2e-tests
+            deployment: false
 
         env:
             APIFY_TEST_USER_API_TOKEN: ${{ secrets.APIFY_TEST_USER_PYTHON_SDK_API_TOKEN }}
