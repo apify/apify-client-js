@@ -2,8 +2,8 @@ import { beforeAll, expect, test } from 'vitest';
 
 import type { ApifyClient } from 'apify-client';
 
-import { makeClient } from './_fixtures.js';
-import { NO_LOG_REDIRECT } from './_utils.js';
+import { createBuiltActor, makeClient } from './_fixtures.js';
+import { getRandomResourceName, NO_LOG_REDIRECT } from './_utils.js';
 
 const HELLO_WORLD_ACTOR = 'apify/hello-world';
 
@@ -56,13 +56,24 @@ test('get({ buffer: true }) returns the log of an Actor run as raw bytes', async
 });
 
 test('get() returns the log of a build', async () => {
-    const buildsPage = await client.actor(HELLO_WORLD_ACTOR).builds().list({ limit: 1 });
-    expect(buildsPage.items.length, `${HELLO_WORLD_ACTOR} should have at least one build`).toBeGreaterThan(0);
+    // The API serves a build log only to a user who can write to or build the Actor, so the builds of a
+    // public Actor such as `apify/hello-world` have no log the test user can read.
+    const actorId = await createBuiltActor(client, getRandomResourceName('actor'), [
+        { name: 'main.js', format: 'TEXT', content: 'console.log("Hello")' },
+    ]);
+    const actorClient = client.actor(actorId);
 
-    const log = await client.build(buildsPage.items[0].id).log().get();
+    try {
+        const buildsPage = await actorClient.builds().list({ limit: 1 });
+        expect(buildsPage.items.length, 'the built Actor should have one build').toBe(1);
 
-    // A build log can legitimately be empty, so only its presence is pinned.
-    expect(log).toBeDefined();
+        const log = await client.build(buildsPage.items[0].id).log().get();
+
+        expect(typeof log).toBe('string');
+        expect(log!.length).toBeGreaterThan(0);
+    } finally {
+        await actorClient.delete();
+    }
 });
 
 test('stream() returns a readable stream of the run log', async () => {
