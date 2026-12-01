@@ -114,11 +114,13 @@ export class AxiosHttpClient extends HttpClient {
     /**
      * A network failure is an axios error that carries the request it was sending: a connection that could not be
      * made, dropped mid-way or timed out, or the `TimeoutError` this client ends a late streamed response outside
-     * Node.js with. Errors raised before a request exists, such as an invalid URL, are not retried.
+     * Node.js with. In Node.js, a streamed response whose connection drops or whose timeout fires fails with a plain
+     * `ECONNRESET` error, which counts too. Errors raised before a request exists, such as an invalid URL, are not
+     * retried.
      */
     override isRetryableTransportError(error: unknown): boolean {
         if (super.isTimeoutError(error)) return true;
-        if (!axios.isAxiosError(error)) return false;
+        if (!axios.isAxiosError(error)) return (error as { code?: unknown } | null)?.code === 'ECONNRESET';
         return typeof error.request === 'object' && error.request !== null && error.config != null;
     }
 

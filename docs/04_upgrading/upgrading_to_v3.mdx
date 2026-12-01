@@ -161,7 +161,7 @@ Lookups by key keep the old behavior, because there the 404 is about the record 
 
 <ApiLink to="class/LogClient#stream">`LogClient.stream()`</ApiLink> follows the same rule as `get()`: `client.log(id).stream()` resolves to `undefined` on a 404, `run.log().stream()` throws.
 
-A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error while streaming.
+A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error it can't recover from while streaming.
 
 ### `UserClient.get()` declares the `undefined` it could always return
 

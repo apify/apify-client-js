@@ -12,6 +12,7 @@ import LoggingLevelExample from '!!raw-loader!./code/05_logging_level.ts';
 import LoggingJsonExample from '!!raw-loader!./code/05_logging_json.ts';
 import RedirectRunLogExample from '!!raw-loader!./code/05_redirect_run_log.ts';
 import StreamedLogExample from '!!raw-loader!./code/05_streamed_log.ts';
+import StreamedLogResumeExample from '!!raw-loader!./code/05_streamed_log_resume.ts';
 
 The client logs through [`@apify/log`](https://www.npmjs.com/package/@apify/log), the logger the Apify SDK and Crawlee use too. Each <ApiLink to="class/ApifyClient">`ApifyClient`</ApiLink> creates a child of the package's default logger with the `ApifyClient` prefix and exposes it as `client.logger`. The client logs only warnings and errors, for example:
 
@@ -59,6 +60,16 @@ For a run you started with <ApiLink to="class/ActorClient#start">`start()`</ApiL
 
 <CodeBlock className="language-ts">
     {StreamedLogExample}
+</CodeBlock>
+
+By default, the whole log of the run is redirected. To redirect only part of it, pass a `Date` as `since`, and only the lines logged at that time or later are redirected. The deprecated `fromStart` option still works: `fromStart: false` is the same as `since: new Date()`.
+
+A log stream that has carried no data for several minutes is cut off, even when the run is still going. When that happens, the client reopens the stream. The API can't continue a stream from a given point, so the reopened stream delivers the log from its start, and the client skips everything up to <ApiLink to="class/StreamedLog#lastRedirectedAt">`StreamedLog.lastRedirectedAt`</ApiLink>, the timestamp of the last redirected line. A stream that ends on its own has delivered the whole log of a finished run, and the client doesn't open it again.
+
+The same property lets you continue the redirection in another process, for example after the Actor that redirects the log reboots. Save `lastRedirectedAt` before the reboot, and afterwards pass it plus one millisecond as `since`. Log timestamps have millisecond precision, so this skips the last redirected line. It would also skip another line logged in that same millisecond and not yet redirected, which is rare.
+
+<CodeBlock className="language-ts">
+    {StreamedLogResumeExample}
 </CodeBlock>
 
 For more on configuring the logger, see the [`@apify/log` README](https://www.npmjs.com/package/@apify/log).

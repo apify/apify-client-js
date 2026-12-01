@@ -455,18 +455,14 @@ describe('Redirect run logs', () => {
     });
 
     const testCases = [
-        { fromStart: true, expected: MOCKED_ACTOR_LOGS_PROCESSED },
-        { fromStart: false, expected: MOCKED_ACTOR_LOGS_PROCESSED.slice(1) },
+        { since: undefined, expected: MOCKED_ACTOR_LOGS_PROCESSED },
+        { since: new Date('2025-05-13T07:24:12.686Z'), expected: MOCKED_ACTOR_LOGS_PROCESSED.slice(1) },
     ];
 
     describe('run.getStreamedLog', () => {
-        test.each(testCases)('getStreamedLog fromStart:$fromStart', async ({ fromStart, expected }) => {
+        test.each(testCases)('getStreamedLog since:$since', async ({ since, expected }) => {
             const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-            // Set fake time in constructor to skip the first redirected log entry// fromStart=True should redirect all logs
-            vi.useFakeTimers();
-            vi.setSystemTime(new Date('2025-05-13T07:24:12.686Z'));
-            const streamedLog = await client.run('redirect-run-id').getStreamedLog({ fromStart });
-            vi.useRealTimers();
+            const streamedLog = await client.run('redirect-run-id').getStreamedLog({ since });
 
             streamedLog?.start();
             // Wait some time to accumulate logs
@@ -475,14 +471,21 @@ describe('Redirect run logs', () => {
 
             const loggerPrefix = c.cyan('redirect-actor-name runId:redirect-run-id -> ');
             expect(logSpy.mock.calls).toEqual(expected.map((item) => [loggerPrefix + item]));
+            expect(streamedLog?.lastRedirectedAt).toEqual(new Date('2025-05-13T07:28:14.132Z'));
             logSpy.mockRestore();
+        });
+
+        test('getStreamedLog rejects both since and fromStart', async () => {
+            await expect(
+                client.run('redirect-run-id').getStreamedLog({ since: new Date(), fromStart: false }),
+            ).rejects.toThrow('Pass only one of `since` and `fromStart`');
         });
     });
 
     describe('run.getStreamedLog missing run', () => {
         test('logs warning instead of throwing when the run log answers 404', async () => {
             const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-            const streamedLog = await client.run('404').getStreamedLog({ fromStart: true });
+            const streamedLog = await client.run('404').getStreamedLog();
             streamedLog?.start();
             await expect(streamedLog?.stop()).resolves.not.toThrow();
             expect(
@@ -497,7 +500,7 @@ describe('Redirect run logs', () => {
     describe('run.getStreamedLog quiet run', () => {
         test('stop() returns while the log stream stays open without new lines', async () => {
             const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-            const streamedLog = await client.run('quiet-run-id').getStreamedLog({ fromStart: true });
+            const streamedLog = await client.run('quiet-run-id').getStreamedLog();
             streamedLog!.start();
             await vi.waitFor(() => expect(logSpy).toHaveBeenCalled());
 
@@ -510,17 +513,20 @@ describe('Redirect run logs', () => {
     });
 
     describe('run.getStreamedLog ECONNRESET', () => {
-        test('logs warning instead of throwing on error', async () => {
+        test('reopens the log stream that broke off and redirects each line once', async () => {
+            const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
             const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-            const streamedLog = await client.run('econnreset-run-id').getStreamedLog({ fromStart: true });
+            const streamedLog = await client.run('econnreset-run-id').getStreamedLog();
             streamedLog?.start();
-            await setTimeoutNode(500);
-            await expect(streamedLog?.stop()).resolves.not.toThrow();
-            expect(
-                warnSpy.mock.calls.some(
-                    ([msg]) => typeof msg === 'string' && msg.includes('Log redirection stopped due to error'),
-                ),
-            ).toBe(true);
+            await vi.waitFor(() => expect(logSpy).toHaveBeenCalledTimes(MOCKED_ACTOR_LOGS_PROCESSED.length), {
+                timeout: 10_000,
+            });
+            await streamedLog?.stop();
+
+            const loggerPrefix = c.cyan('redirect-actor-name runId:econnreset-run-id -> ');
+            expect(logSpy.mock.calls).toEqual(MOCKED_ACTOR_LOGS_PROCESSED.map((item) => [loggerPrefix + item]));
+            expect(warnSpy).not.toHaveBeenCalled();
+            logSpy.mockRestore();
             warnSpy.mockRestore();
         });
     });
