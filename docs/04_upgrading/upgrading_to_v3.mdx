@@ -496,6 +496,40 @@ Iterating a `list()` method or `listItems()` with `for await` no longer stops at
 
 Each page advances `offset` by the page's `count` or by the number of items it returned, whichever is larger, capped at the page's `limit`. On a `list()` page, `count` is usually the number of items returned. When the API drops entries after counting them, as `store().list()` can, the next page starts after the dropped entries and does not read the same ones again. A page whose `count` is above zero continues the loop even when it returned no items.
 
+## `store().list()` no longer searches or sorts
+
+<ApiLink to="class/StoreCollectionClient#list">`StoreCollectionClient.list()`</ApiLink> loses its `search` and `sortBy` options. A call that passes either no longer compiles, and throws an `ArgumentValidationError` about an unrecognized key in JavaScript.
+
+### Search moved to `store().search()`
+
+Search with the new <ApiLink to="class/StoreCollectionClient#search">`StoreCollectionClient.search()`</ApiLink> instead:
+
+```js
+// v2
+const { items } = await client.store().list({ search: 'web scraper', limit: 10 });
+
+// v3
+const { items } = await client.store().search({ search: 'web scraper', limit: 10 });
+```
+
+The API answers a search differently from a listing. It returns the Actors that match the query best as one page of at most 100, ordered by relevance. It ignores `offset`, and it reports the number of Actors returned as `total`, not the number of Actors that match. A search therefore can't be paged through, and iterating one would request the same page again and again.
+
+`search()` follows that. The query stays in the options object, where `search` is now a required, non-empty string. It accepts `limit` and the `category`, `username`, `pricingModel` and `includeUnrunnableActors` filters, and rejects `offset`, `chunkSize` and `sortBy`. It resolves to an object with `items` and `limit` only, and it is not async-iterable. The API reduces a `limit` above 100 to 100, and the returned `limit` is the one it applied. When `items.length` equals it, more Actors may match than were returned, so narrow the search with a more specific query or with the filters.
+
+`list()` still pages through the whole Store, alone or with the same filters.
+
+### `sortBy` is gone
+
+The API ignores `sortBy`, whatever its value and whatever it is combined with. A listing comes in Store order and a search comes by relevance. The option is therefore gone from `StoreCollectionListOptions`, and `search()` never had it. Drop it from your calls, and sort the results on your side if you need a different order:
+
+```js
+// v2
+const { items } = await client.store().list({ username: 'apify', sortBy: 'newest' });
+
+// v3
+const { items } = await client.store().list({ username: 'apify' });
+```
+
 ## The last deprecated options are gone
 
 Two options deprecated during v2 have been removed.

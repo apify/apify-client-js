@@ -4234,21 +4234,31 @@ interface StoreActorRePointed {
 export class StoreCollectionClient extends ResourceCollectionClient {
     constructor(options: ApiClientSubResourceOptions);
     list(options?: StoreCollectionListOptions): PaginatedIterator<StoreActor>;
+    search(options: StoreCollectionSearchOptions): Promise<StoreCollectionSearchResult>;
 }
 
 // @public
-export interface StoreCollectionListOptions extends PaginationOptions, TimeoutOptions {
-    // (undocumented)
+export interface StoreCollectionFilterOptions {
     category?: string;
     includeUnrunnableActors?: boolean;
-    // (undocumented)
     pricingModel?: string;
-    // (undocumented)
-    search?: string;
-    // @deprecated (undocumented)
-    sortBy?: string;
-    // (undocumented)
     username?: string;
+}
+
+// @public
+export interface StoreCollectionListOptions extends StoreCollectionFilterOptions, PaginationOptions, TimeoutOptions {
+}
+
+// @public
+export interface StoreCollectionSearchOptions extends StoreCollectionFilterOptions, TimeoutOptions {
+    limit?: number;
+    search: string;
+}
+
+// @public
+export interface StoreCollectionSearchResult {
+    items: StoreActor[];
+    limit: number;
 }
 
 // @public

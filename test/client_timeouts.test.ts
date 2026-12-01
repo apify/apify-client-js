@@ -200,6 +200,7 @@ const TIMEOUT_CASES: TimeoutCase[] = [
     { client: 'ScheduleCollectionClient', method: 'list', tier: 'medium' },
     { client: 'ScheduleCollectionClient', method: 'create', tier: 'short', args: [{ name: 'x' }] },
     { client: 'StoreCollectionClient', method: 'list', tier: 'medium' },
+    { client: 'StoreCollectionClient', method: 'search', tier: 'medium', options: { search: 'query' } },
     { client: 'TaskClient', method: 'get', tier: 'short' },
     { client: 'TaskClient', method: 'update', tier: 'short', args: [{ name: 'x' }] },
     { client: 'TaskClient', method: 'publish', tier: 'short' },
