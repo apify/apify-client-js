@@ -250,9 +250,6 @@ export class StreamedLog {
 
     /**
      * The timestamp of the last redirected log message, or `undefined` if nothing has been redirected yet.
-     *
-     * To continue the redirection later, for example after the process that redirects the log restarts, save it and
-     * pass it plus one millisecond as `since` to {@link RunClient.getStreamedLog}.
      */
     get lastRedirectedAt(): Date | undefined {
         return this.#lastRedirectedAt;
@@ -309,24 +306,13 @@ export class StreamedLog {
             : this.#stopController.signal;
         try {
             let retryMillis = EMPTY_LOG_STREAM_RETRY_MILLIS;
-            for (;;) {
-                if (this.#stopLogging) {
-                    // A stream opened this late would be cut after its first chunk. If no stream has delivered
-                    // anything yet, fetch the log in one request instead.
-                    if (!this.#receivedData) {
-                        // `signal` is aborted once the stop grace period ends, which would cut this read short.
-                        const logContent = await this.#logClient.get({ raw: true, signal: this.#signal });
-                        this.#streamBuffer.push(new TextEncoder().encode(logContent ?? ''));
-                        this.#logBufferContent();
-                    }
-                    return;
-                }
+            while (!this.#stopLogging) {
                 let logStream: ReadableStream<Uint8Array> | undefined;
                 try {
                     logStream = await this.#logClient.stream({ raw: true, signal });
                 } catch (err) {
                     // The stop grace period ended while the stream was connecting.
-                    if (this.#stopLogging && !this.#signal?.aborted) continue;
+                    if (this.#stopLogging && !this.#signal?.aborted) break;
                     throw err;
                 }
                 if (!logStream) {
@@ -335,7 +321,7 @@ export class StreamedLog {
                 if (this.#stopLogging) {
                     // Cancelling a stream that has already failed rejects with its error.
                     await logStream.cancel().catch(() => {});
-                    continue;
+                    break;
                 }
                 const brokeOff = await this.#redirectLogStream(logStream, signal);
                 if (this.#receivedData && !brokeOff) {
@@ -348,6 +334,14 @@ export class StreamedLog {
                     await sleep(retryMillis, wake);
                     retryMillis = Math.min(retryMillis * 2, EMPTY_LOG_STREAM_MAX_RETRY_MILLIS);
                 }
+            }
+            // Stopped. A stream opened this late would be cut after its first chunk, so if no stream has delivered
+            // anything yet, fetch the log in one request instead.
+            if (!this.#receivedData) {
+                // `signal` is aborted once the stop grace period ends, which would cut this read short.
+                const logContent = await this.#logClient.get({ raw: true, signal: this.#signal });
+                this.#streamBuffer.push(new TextEncoder().encode(logContent ?? ''));
+                this.#logBufferContent();
             }
         } catch (err) {
             if (signal.aborted) return;

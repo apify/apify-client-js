@@ -549,7 +549,7 @@ Two options deprecated during v2 have been removed.
 
 `getStreamedLog()` now validates its options, so passing `fromStart` or any other unknown option throws an `ArgumentValidationError`.
 
-A log stream that is cut off while the run is still going, for example after the run has logged nothing for several minutes, is now reopened, and the redirection continues after the last redirected line. In v2 the redirection stopped with a warning. For details, see [Redirecting Actor run logs](../02_concepts/05_logging.mdx#redirecting-actor-run-logs).
+A log stream that is interrupted while the run is still going is now reopened, and the redirection continues after the last redirected line. In v2 the redirection stopped with a warning. For details, see [Redirecting Actor run logs](../02_concepts/05_logging.mdx#redirecting-actor-run-logs).
 
 ## Actor run input is no longer `unknown`
 

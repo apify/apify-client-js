@@ -64,9 +64,9 @@ For a run you started with <ApiLink to="class/ActorClient#start">`start()`</ApiL
 
 By default, the whole log of the run is redirected. To redirect only part of it, pass a `Date` as `since`, and only the lines logged at that time or later are redirected.
 
-A log stream that has carried no data for several minutes is cut off, even when the run is still going. When that happens, the client reopens the stream. The API can't continue a stream from a given point, so the reopened stream delivers the log from its start, and the client skips everything up to <ApiLink to="class/StreamedLog#lastRedirectedAt">`StreamedLog.lastRedirectedAt`</ApiLink>, the timestamp of the last redirected line. A stream that ends on its own has delivered the whole log of a finished run, and the client doesn't open it again.
+If the log stream is interrupted while the run is still going, the client reopens it and continues after the last redirected line.
 
-The same property lets you continue the redirection in another process, for example after the Actor that redirects the log reboots. Save `lastRedirectedAt` before the reboot, and afterwards pass it plus one millisecond as `since`. Log timestamps have millisecond precision, so this skips the last redirected line. It would also skip another line logged in that same millisecond and not yet redirected, which is rare.
+<ApiLink to="class/StreamedLog#lastRedirectedAt">`StreamedLog.lastRedirectedAt`</ApiLink> is the timestamp of the last redirected line. To continue the redirection in another process, for example after the Actor that redirects the log reboots, save it and pass a later time as `since`.
 
 <CodeBlock className="language-ts">
     {StreamedLogResumeExample}
