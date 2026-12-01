@@ -19,6 +19,7 @@ import {
     parseResponse,
     stringifyWebhooksToBase64,
 } from '../utils.js';
+import { waitForFinishWithLog } from '../wait_for_finish_with_log.js';
 import { startWaitingForResources } from '../wait_for_resources.js';
 import type { ActorLastRunOptions, ActorStartOptions, Run } from './actor.js';
 import { RunClient } from './run.js';
@@ -243,7 +244,8 @@ export class TaskClient extends ResourceClient {
 
     /**
      * Starts a task and waits for it to finish before returning the Run object.
-     * It waits indefinitely, unless the `waitSecs` option is provided.
+     * It waits indefinitely, unless the `waitSecs` option is provided. In Node.js, it redirects the log of the run
+     * to the console or a custom `Log` instance while it waits.
      *
      * @param input - Input overrides for the task. If not provided, the task's saved input is used.
      * @param options - Run and wait options.
@@ -276,11 +278,7 @@ export class TaskClient extends ResourceClient {
         // setting it up as a nested route under task API.
         const newRunClient = this.apifyClient.run(id);
 
-        const streamedLog = await newRunClient.getStreamedLog({ toLog: log, signal });
-        streamedLog?.start();
-        return newRunClient.waitForFinish({ waitSecs, timeoutSecs, signal }).finally(async () => {
-            await streamedLog?.stop();
-        });
+        return waitForFinishWithLog(newRunClient, { log, waitSecs, timeoutSecs, signal });
     }
 
     /**

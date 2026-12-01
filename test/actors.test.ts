@@ -1097,6 +1097,8 @@ describe('Run actor with redirected logs', () => {
     const statusGenerator = new StatusGenerator();
     // Streamed log requests left to answer with an empty body, the way the API answers before a run has logged anything.
     let emptyLogStreams = 0;
+    // Reads of the Actor left to reject, which is what makes setting the log redirection up fail.
+    let rejectedActorReads = 0;
 
     beforeAll(async () => {
         // Use custom router for the tests
@@ -1105,6 +1107,16 @@ describe('Run actor with redirected logs', () => {
             if (req.query.stream && emptyLogStreams > 0) {
                 emptyLogStreams -= 1;
                 res.end();
+                return;
+            }
+            next();
+        });
+        router.get('/actors/redirect-actor-id', (_, res, next) => {
+            if (rejectedActorReads > 0) {
+                rejectedActorReads -= 1;
+                res.status(403).json({
+                    error: { type: 'insufficient-permissions', message: 'Insufficient permissions.' },
+                });
                 return;
             }
             next();
@@ -1139,6 +1151,7 @@ describe('Run actor with redirected logs', () => {
         // Reset the generator to so that the next test starts fresh
         statusGenerator.reset();
         emptyLogStreams = 0;
+        rejectedActorReads = 0;
         client = null as unknown as ApifyClient;
     });
 
@@ -1201,6 +1214,28 @@ describe('Run actor with redirected logs', () => {
 
             expect(logSpy.mock.calls).toEqual([]);
             logSpy.mockRestore();
+        });
+    });
+
+    describe('call - log redirection that cannot be set up', () => {
+        test.each([
+            { name: 'actor.call', call: async () => client.actor('redirect-actor-id').call() },
+            { name: 'task.call', call: async () => client.task('redirect-task-id').call() },
+        ])('$name waits for the run without redirecting its log', async ({ call }) => {
+            const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+            const warningSpy = vi.spyOn(client.httpClient.logger, 'warning').mockImplementation(() => {});
+            rejectedActorReads = 1;
+
+            const run = await call();
+
+            expect(run).toMatchObject({ id: 'redirect-run-id', status: 'SUCCEEDED' });
+            expect(logSpy).not.toHaveBeenCalled();
+            expect(warningSpy).toHaveBeenCalledExactlyOnceWith(
+                'Waiting for run redirect-run-id without log redirection, which could not be set up',
+                expect.objectContaining({ statusCode: 403 }),
+            );
+            logSpy.mockRestore();
+            warningSpy.mockRestore();
         });
     });
 
