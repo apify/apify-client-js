@@ -12,6 +12,9 @@ jobs:
         permissions:
             contents: read
         runs-on: ubuntu-latest
+        environment:
+            name: docs
+            deployment: false
         outputs:
             sha: ${{ steps.sha.outputs.sha }}
 
@@ -49,7 +52,6 @@ jobs:
               run: pnpm build
               working-directory: ./website
               env:
-                  SMARTLOOK_PROJECT_KEY: ${{ secrets.SMARTLOOK_DOCS_PROJECT_KEY }}
                   SEGMENT_TOKEN: ${{ secrets.SEGMENT_TOKEN }}
 
             - name: Upload GitHub Pages artifact

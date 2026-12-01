@@ -229,6 +229,9 @@ jobs:
         needs: regenerate-models
         if: failure() && github.event_name == 'schedule'
         runs-on: ubuntu-latest
+        environment:
+            name: npm
+            deployment: false
 
         steps:
             - name: Build Slack payload
