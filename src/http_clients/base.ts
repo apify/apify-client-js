@@ -1,12 +1,10 @@
 import type { Readable } from 'node:stream';
 
-import type { TypedArray } from 'type-fest';
 import { z } from 'zod';
 
 import { APIFY_ENV_VARS } from '@apify/consts';
 import type { Log } from '@apify/log';
 import log from '@apify/log';
-import { concatStreamToBuffer } from '@apify/utilities';
 
 import { ApifyApiError } from '../apify_api_error.js';
 import { maybeParseBody } from '../body_parser.js';
@@ -27,16 +25,19 @@ import { runtime } from '#runtime';
 import {
     asArray,
     getEnv,
+    isAnyStream,
     isBlob,
     isBuffer,
     isCompressibleContentType,
     isStream,
+    isWebStream,
     MIN_COMPRESS_BYTES,
     parseArgument,
     sleep,
     toBytes,
     version,
 } from '../utils.js';
+import type { TypedArray } from '../utils.js';
 
 export type { HttpMethod } from '../models.js';
 
@@ -66,7 +67,7 @@ export const httpClientOptionsShape = {
 const httpClientOptionsSchema = z.looseObject(httpClientOptionsShape).partial();
 
 /** Objects whose payload does not live in their own enumerable keys, so JSON serialization loses it. */
-const UNSERIALIZABLE_OBJECT_TAGS = new Set(['FormData', 'ReadableStream']);
+const UNSERIALIZABLE_OBJECT_TAGS = new Set(['FormData']);
 
 /**
  * Response headers keyed by lowercase header name. A header the server sent more than once may arrive as an array.
@@ -77,22 +78,33 @@ export type HttpResponseHeaders = Record<string, string | string[] | undefined>;
  * A request body as the transport receives it: already serialized, and compressed when that paid off. A `Readable`
  * is passed through untouched and is only available in Node.js. A `Blob` body reaches a Node.js transport as a
  * fresh `Readable` over its bytes for every attempt, and a transport in any other runtime as the `Blob` itself.
+ * A web `ReadableStream` body reaches a Node.js transport as a `Readable` too, and a transport in any other
+ * runtime as the stream itself.
  */
-export type HttpRequestBody = string | Buffer | ArrayBuffer | ArrayBufferView | Readable | Blob;
+export type HttpRequestBody =
+    | string
+    | Buffer
+    | ArrayBuffer
+    | ArrayBufferView
+    | Readable
+    | ReadableStream<Uint8Array>
+    | Blob;
 
 /**
- * A response body as the transport hands it back: the raw bytes, a `Readable` when the request asked for a streamed
- * response, or `undefined` when the response carried no body.
+ * A response body as the transport hands it back: the raw bytes, a web `ReadableStream` or a `Readable` when the
+ * request asked for a streamed response, or `undefined` when the response carried no body. The pipeline hands the bytes
+ * on as a `Uint8Array` (a `Buffer` in Node.js) and the stream as a web `ReadableStream`, whichever of the
+ * types they arrive in.
  */
-export type HttpResponseBody = Buffer | ArrayBuffer | Readable | undefined;
+export type HttpResponseBody = Uint8Array | ArrayBuffer | Readable | ReadableStream<Uint8Array> | undefined;
 
 /**
  * How {@link HttpClient.call} hands back the response body.
  *
  * - `parsed` (the default) decodes it by content type: JSON becomes an object, text and XML become a string, anything
- *   else stays a `Buffer` (an `ArrayBuffer` in the browser).
- * - `buffer` skips the decoding and hands back the raw bytes.
- * - `stream` hands back a `Readable` with the body unread. Node.js only.
+ *   else stays a `Uint8Array`.
+ * - `buffer` skips the decoding and hands back the raw bytes as a `Uint8Array`.
+ * - `stream` hands back the body unread, as a web `ReadableStream` of `Uint8Array` chunks.
  */
 export type ApifyResponseType = 'parsed' | 'buffer' | 'stream';
 
@@ -114,10 +126,11 @@ export interface ApifyRequestConfig {
     /**
      * Request body. A plain object or array is serialized to JSON and sent as `application/json`, or form-encoded
      * when a `Content-Type: application/x-www-form-urlencoded` header asks for it. A string, binary value
-     * (`Buffer`, `ArrayBuffer`, typed array) or `Readable` is sent as it is, and `URLSearchParams` is sent
-     * form-encoded. A `Blob` or `File`, such as one from `fs.openAsBlob()`, is streamed without being held in
-     * memory, under its own `type` when no `Content-Type` header is set. A `FormData` or web `ReadableStream` is
-     * rejected with a `TypeError`, since serializing one would send an empty body.
+     * (`Buffer`, `ArrayBuffer`, typed array) or stream (`Readable`, web `ReadableStream`) is sent as it is, and
+     * `URLSearchParams` is sent form-encoded. A `Blob` or `File`, such as one from `fs.openAsBlob()`, is streamed
+     * without being held in memory, under its own `type` when no `Content-Type` header is set. A `FormData` is
+     * rejected with a `TypeError`, since serializing one would send an empty body, and so is a web `ReadableStream`
+     * in a browser that cannot send one.
      */
     data?: unknown;
     /**
@@ -210,7 +223,7 @@ export interface HttpRequest {
      * `timeoutSecs: 'noTimeout'` asks for.
      */
     timeoutMillis?: number;
-    /** Whether to hand the body back unread as a `Readable`, so the caller can stream it. */
+    /** Whether to hand the body back unread as a stream. The caller always gets a web `ReadableStream`. */
     stream: boolean;
     /**
      * Whether to follow redirects. With `false`, return a redirect response as it is: the request carries a token
@@ -232,7 +245,7 @@ export interface HttpResponse {
     status: number;
     /** Response headers keyed by lowercase header name. */
     headers: HttpResponseHeaders;
-    /** The body as raw bytes, or unread as a `Readable` when the request asked for a stream. */
+    /** The body as raw bytes, or unread as a stream: a web `ReadableStream`, or a `Readable` the pipeline converts. */
     body: HttpResponseBody;
 }
 
@@ -299,7 +312,7 @@ export interface HttpClientOptions {
  * ```javascript
  * import { ApifyClient, HttpClient } from 'apify-client';
  *
- * class FetchHttpClient extends HttpClient {
+ * class MyFetchHttpClient extends HttpClient {
  *     async sendRequest({ method, url, headers, body, timeoutMillis, followRedirects, signal }) {
  *         const signals = signal ? [signal] : [];
  *         if (timeoutMillis !== undefined) signals.push(AbortSignal.timeout(timeoutMillis));
@@ -313,7 +326,7 @@ export interface HttpClientOptions {
  *         return {
  *             status: response.status,
  *             headers: Object.fromEntries(response.headers),
- *             body: Buffer.from(await response.arrayBuffer()),
+ *             body: await response.arrayBuffer(),
  *         };
  *     }
  *
@@ -323,7 +336,7 @@ export interface HttpClientOptions {
  *     }
  * }
  *
- * const client = ApifyClient.withCustomHttpClient({ token: 'my-token', httpClient: new FetchHttpClient() });
+ * const client = ApifyClient.withCustomHttpClient({ token: 'my-token', httpClient: new MyFetchHttpClient() });
  * ```
  */
 export abstract class HttpClient {
@@ -460,11 +473,11 @@ export abstract class HttpClient {
      * Network errors the transport classifies as retryable, rate limits (HTTP 429) and server errors (HTTP 5xx)
      * are retried up to {@link maxRetries} times, and `config.retryStatusCodes` picks other statuses to retry. Any
      * other error status is thrown as {@link ApifyApiError} right away, or returned when `config.throwOnErrorStatus`
-     * is `false`. A request whose body is a `Readable` is never retried, since part of the stream has already been
-     * consumed by the time the failure shows. A `Blob` body is read again for every attempt, so it is retried like
-     * any other, unless reading the blob itself fails: that error is thrown right away, with the transport error
-     * as its `cause` when that error does not already wrap it. Aborting `config.signal` ends the attempt in flight,
-     * skips the remaining retries and rejects the call with the signal's `reason`.
+     * is `false`. A request whose body is a `Readable` or a web `ReadableStream` is never retried, since part of the
+     * stream has already been consumed by the time the failure shows. A `Blob` body is read again for every attempt,
+     * so it is retried like any other, unless reading the blob itself fails: that error is thrown right away, with
+     * the transport error as its `cause` when that error does not already wrap it. Aborting `config.signal` ends the
+     * attempt in flight, skips the remaining retries and rejects the call with the signal's `reason`.
      *
      * @template T - Type of the parsed response body.
      * @param config - The request to make.
@@ -479,11 +492,17 @@ export abstract class HttpClient {
         const { headers, body } = await this.prepareRequest(config);
         const url = this.buildUrl(config.url, config.params);
 
-        return this.#retryWithExpBackoff(
-            async (stopRetrying, attempt) =>
-                this.#makeRequest<T>({ config, url, headers, body, attempt, stopRetrying }),
-            config.signal,
-        );
+        try {
+            return await this.#retryWithExpBackoff(
+                async (stopRetrying, attempt) =>
+                    this.#makeRequest<T>({ config, url, headers, body, attempt, stopRetrying }),
+                config.signal,
+            );
+        } catch (error) {
+            // A transport may leave the `Readable` opened over a web stream unread, and the stream locked for good.
+            if (isWebStream(config.data) && isStream(body)) body.destroy();
+            throw error;
+        }
     }
 
     /**
@@ -622,7 +641,7 @@ export abstract class HttpClient {
         const { config, url, headers, body, attempt, stopRetrying } = options;
         this.stats.requests++;
 
-        const requestIsStream = isStream(config.data);
+        const requestIsStream = isAnyStream(config.data);
 
         // The transport reports a failure of the blob as an error of its own, which may pass as transient.
         let sourceFailure: { error: unknown } | undefined;
@@ -668,12 +687,17 @@ export abstract class HttpClient {
             config.throwOnErrorStatus === false &&
             (!isRetryable || requestIsStream || attempt > this.maxRetries);
 
+        // Transports return whichever stream and binary type their HTTP library has, and callers get the web ones.
+        if (isStream(response.body)) response.body = runtime.streamToWeb(response.body);
+
         // A failed streaming request carries the API error body in the stream, so read it and let
         // `ApifyApiError` parse it like any other error body. A body that cannot be read leaves the error
         // without a message, which beats losing the status code to a stream error.
-        if (isError && !shouldReturnError && isStream(response.body)) {
-            response.body = await concatStreamToBuffer(response.body).catch(() => undefined);
+        if (isError && !shouldReturnError && isWebStream(response.body)) {
+            response.body = await new Response(response.body).arrayBuffer().catch(() => undefined);
         }
+
+        if (isBuffer(response.body)) response.body = toResponseBytes(response.body);
 
         let data: unknown;
         try {
@@ -722,7 +746,7 @@ export abstract class HttpClient {
     #parseResponseBody(response: HttpResponse, config: ApifyRequestConfig): unknown {
         const { body } = response;
         if (config.responseType === 'stream' || config.responseType === 'buffer') return body;
-        if (body === undefined || isStream(body)) return body;
+        if (body === undefined || !isBuffer(body)) return body;
         if (body.byteLength === 0) return undefined;
 
         try {
@@ -748,7 +772,7 @@ export abstract class HttpClient {
             return;
         }
 
-        if (isStream(config.data)) {
+        if (isAnyStream(config.data)) {
             this.#informAboutStreamNoRetry();
             stopRetrying();
         }
@@ -775,8 +799,11 @@ export abstract class HttpClient {
 
     #onRequestRetry(error: unknown, attempt: number): void {
         if (attempt === Math.round(this.maxRetries / 2)) {
+            // A failed `fetch` names the network error only in its `cause`, and Bun gives its errors no stack.
+            const { stack, cause } = error as Error;
+            const causedBy = cause instanceof Error ? `\nCaused by: ${cause.stack ?? cause}` : '';
             this.logger.warning(
-                `API request failed ${attempt} times. Max attempts: ${this.maxRetries + 1}.\nCause:${(error as Error).stack}`,
+                `API request failed ${attempt} times. Max attempts: ${this.maxRetries + 1}.\nCause:${stack ?? error}${causedBy}`,
             );
         }
     }
@@ -860,6 +887,13 @@ function withCause(error: unknown, cause: unknown): unknown {
     return error;
 }
 
+/** Views response bytes as a `Uint8Array` without copying them: a `Buffer` in Node.js, which v2 callers rely on. */
+function toResponseBytes(body: Uint8Array | ArrayBuffer): Uint8Array {
+    if (runtime.isNode && Buffer.isBuffer(body)) return body;
+    const bytes = toBytes(body)!;
+    return runtime.isNode ? Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength) : bytes;
+}
+
 function headerValue(value: string | string[] | undefined): string | undefined {
     return Array.isArray(value) ? value[0] : value;
 }
@@ -883,6 +917,7 @@ function serializeBody(
 ): HttpRequestBody | undefined {
     if (data === undefined || data === null) return undefined;
     if (isStream(data)) return data;
+    if (isWebStream(data)) return runtime.openStreamBody(data);
 
     if (isBlob(data)) {
         if (getHeader(headers, 'content-type') === undefined && data.type) headers['Content-Type'] = data.type;

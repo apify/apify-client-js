@@ -44,13 +44,17 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
 
             - name: Install Chrome for puppeteer
               run: pnpm exec puppeteer browsers install chrome
 
             - name: Run Tests
               run: pnpm test
+
+            # The same suite with the opt-in axios client as the default one, so the two keep behaving alike.
+            - name: Run Tests with the axios HTTP client
+              run: pnpm exec vitest run --project unit-axios
 
     integration_tests:
         name: Integration tests (Node ${{ matrix.node-version }})
@@ -66,6 +70,9 @@ jobs:
               )
             }}
         runs-on: ubuntu-latest
+        environment:
+            name: e2e-tests
+            deployment: false
 
         env:
             APIFY_TEST_USER_API_TOKEN: ${{ secrets.APIFY_TEST_USER_PYTHON_SDK_API_TOKEN }}
@@ -89,7 +96,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
 
             # A workflow that calls this one as a reusable workflow - the release flow does - gets no
             # secrets unless it opts in with `secrets: inherit`, so the token can legitimately be empty.
@@ -116,10 +123,55 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
 
             - name: Run Tests
               run: pnpm test:bundling
+
+    test_runtimes:
+        name: Smoke test (${{ matrix.runtime }})
+        runs-on: ubuntu-latest
+
+        # The unit tests only run in Node.js, while Bun, Deno and Cloudflare Workers each ship a `fetch` of their own.
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - runtime: Bun
+                      command: bun test/runtimes/smoke.mjs
+                    - runtime: Deno
+                      command: deno run --allow-all --node-modules-dir=manual test/runtimes/smoke.mjs
+                    # Node.js only drives the test here: the client runs in `workerd`, through Miniflare.
+                    - runtime: Cloudflare Workers
+                      command: node test/runtimes/workers.mjs
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+
+            - name: Use Node.js
+              uses: actions/setup-node@v7.1.0
+              with:
+                  node-version: 26
+                  check-latest: true
+
+            - name: Install pnpm and dependencies
+              uses: apify/actions/pnpm-install@v1.9.0
+
+            - name: Install Bun
+              if: ${{ matrix.runtime == 'Bun' }}
+              uses: oven-sh/setup-bun@v2.2.0
+
+            - name: Install Deno
+              if: ${{ matrix.runtime == 'Deno' }}
+              uses: denoland/setup-deno@v2.0.5
+              with:
+                  deno-version: v2.x
+
+            - name: Build
+              run: pnpm build:node
+
+            - name: Run the smoke test
+              run: ${{ matrix.command }}
 
     lint:
         name: Lint
@@ -133,7 +185,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
             - run: pnpm lint
             - name: Type-check tests
               run: pnpm tsc-check-tests
@@ -156,7 +208,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
             - name: Build
               run: pnpm build
             - name: Check public API surface
@@ -176,7 +228,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
 
             - name: Build docs
               run: |
