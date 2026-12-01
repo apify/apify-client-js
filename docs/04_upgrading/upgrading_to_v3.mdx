@@ -161,7 +161,7 @@ Lookups by key keep the old behavior, because there the 404 is about the record 
 
 <ApiLink to="class/LogClient#stream">`LogClient.stream()`</ApiLink> follows the same rule as `get()`: `client.log(id).stream()` resolves to `undefined` on a 404, `run.log().stream()` throws.
 
-A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error while streaming.
+A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error it can't recover from while streaming.
 
 ### `UserClient.get()` declares the `undefined` it could always return
 
@@ -537,6 +537,19 @@ Two options deprecated during v2 have been removed.
 `restartOnError`, deprecated since v2.19.0, is gone from <ApiLink to="interface/ActorCollectionCreateOptions">`ActorCollectionCreateOptions`</ApiLink> and `ActorUpdateOptions`, so <ApiLink to="class/ActorCollectionClient#create">`ActorCollectionClient.create()`</ApiLink> and <ApiLink to="class/ActorClient#update">`ActorClient.update()`</ApiLink> no longer accept it at the top level. Pass it inside `defaultRunOptions` instead, as the deprecation notice advised. Only the types changed: the client doesn't validate the fields `create()` and `update()` send, so in JavaScript a top-level `restartOnError` still reaches the API.
 
 `exclusiveStartId`, deprecated since v2.23.2, is gone from <ApiLink to="class/RequestQueueClient#listRequests">`listRequests()`</ApiLink> and <ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink>. Both paginate by `cursor` alone now, and passing `exclusiveStartId` throws an `ArgumentValidationError` about an unrecognized key. In v2 the two were mutually exclusive, so the error about combining them is gone as well. Responses are unaffected, since the API still echoes `exclusiveStartId` back in the request listing.
+
+## `getStreamedLog()` takes `since` instead of `fromStart`
+
+<ApiLink to="class/RunClient#getStreamedLog">`RunClient.getStreamedLog()`</ApiLink> and <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> no longer take the `fromStart` option. Pass a `Date` as `since` instead, and only the lines logged at that time or later are redirected. Without it, the whole log is redirected, as with `fromStart: true` before.
+
+```diff
+- const streamedLog = await client.run('run-id').getStreamedLog({ fromStart: false }); // v2
++ const streamedLog = await client.run('run-id').getStreamedLog({ since: new Date() }); // v3
+```
+
+`getStreamedLog()` now validates its options, so passing `fromStart` or any other unknown option throws an `ArgumentValidationError`.
+
+A log stream that is interrupted while the run is still going is now reopened, and the redirection continues after the last redirected line. In v2 the redirection stopped with a warning. For details, see [Redirecting Actor run logs](../02_concepts/05_logging.mdx#redirecting-actor-run-logs).
 
 ## Actor run input is no longer `unknown`
 

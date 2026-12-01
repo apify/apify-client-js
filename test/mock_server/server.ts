@@ -122,8 +122,16 @@ export function createDefaultApp(v2Router = express.Router()) {
         res.json({ data: { ...fixtures.run, id: 'quiet-run-id', actId: 'redirect-actor-id', status: 'RUNNING' } });
     });
 
+    // The first stream breaks off after three lines, the way a stream of a quiet run is cut off. The later ones
+    // carry the whole log.
+    let econnresetLogStreams = 0;
     v2Router.use('/actor-runs/econnreset-run-id/log', async (req: express.Request, res: express.Response) => {
-        res.write(MOCKED_ACTOR_LOGS[0]);
+        econnresetLogStreams += 1;
+        if (econnresetLogStreams > 1) {
+            await streamLogChunks(req, res);
+            return;
+        }
+        res.write(MOCKED_ACTOR_LOGS.slice(0, 3).join(''));
         (res as any).flush();
         await new Promise<void>((resolve) => {
             setTimeout(resolve, 10);

@@ -12,6 +12,7 @@ import LoggingLevelExample from '!!raw-loader!./code/05_logging_level.ts';
 import LoggingJsonExample from '!!raw-loader!./code/05_logging_json.ts';
 import RedirectRunLogExample from '!!raw-loader!./code/05_redirect_run_log.ts';
 import StreamedLogExample from '!!raw-loader!./code/05_streamed_log.ts';
+import StreamedLogResumeExample from '!!raw-loader!./code/05_streamed_log_resume.ts';
 
 The client logs through [`@apify/log`](https://www.npmjs.com/package/@apify/log), the logger the Apify SDK and Crawlee use too. Each <ApiLink to="class/ApifyClient">`ApifyClient`</ApiLink> creates a child of the package's default logger with the `ApifyClient` prefix and exposes it as `client.logger`. The client logs only warnings and errors, for example:
 
@@ -59,6 +60,16 @@ For a run you started with <ApiLink to="class/ActorClient#start">`start()`</ApiL
 
 <CodeBlock className="language-ts">
     {StreamedLogExample}
+</CodeBlock>
+
+By default, the whole log of the run is redirected. To redirect only part of it, pass a `Date` as `since`, and only the lines logged at that time or later are redirected.
+
+If the log stream is interrupted while the run is still going, the client reopens it and continues after the last redirected line.
+
+<ApiLink to="class/StreamedLog#lastRedirectedAt">`StreamedLog.lastRedirectedAt`</ApiLink> is the timestamp of the last redirected line. To continue the redirection in another process, for example after the Actor that redirects the log reboots, save it and pass a later time as `since`.
+
+<CodeBlock className="language-ts">
+    {StreamedLogResumeExample}
 </CodeBlock>
 
 For more on configuring the logger, see the [`@apify/log` README](https://www.npmjs.com/package/@apify/log).

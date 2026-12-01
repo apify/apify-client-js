@@ -9,7 +9,7 @@ import { ResourceClient } from '../base/resource_client.js';
 import type { ApifyRequestConfig, ApifyResponse } from '../http_clients/index.js';
 import type { TimeoutOptions } from '../timeouts.js';
 import * as schemas from '../schemas.js';
-import { optionalSignalSchema, optionalTimeoutSchema, timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
+import { timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
 import { runtime } from '#runtime';
 import type { PaginatedList, PaginationOptions } from '../utils.js';
 import { anyObjectSchema, paginationOptionsShape, parseArgument, parseResponse } from '../utils.js';
@@ -46,6 +46,11 @@ const chargeOptionsSchema = z.strictObject({
     ...timeoutOptionsShape,
 });
 const waitForFinishOptionsSchema = z.strictObject({ waitSecs: z.number().optional(), ...timeoutOptionsShape });
+const getStreamedLogOptionsSchema = z.strictObject({
+    toLog: z.unknown().optional(),
+    since: z.date().optional(),
+    ...timeoutOptionsShape,
+});
 const iterateDatasetItemsOptionsSchema = z.strictObject({
     clean: z.boolean().optional(),
     fields: z.array(z.string()).optional(),
@@ -515,17 +520,21 @@ export class RunClient extends ResourceClient {
     /**
      * Get StreamedLog for convenient streaming of the run log and their redirection.
      *
+     * When the log stream is cut off while the run is still going, for example after the run has logged nothing for
+     * several minutes, the stream is reopened and the redirection resumes after the last redirected message.
+     *
      * @param options - Streaming options
      * @param options.toLog - Log instance to redirect the run log to. Use `'default'` for a preconfigured one, or `null` to disable the redirection.
-     * @param options.fromStart - If `true`, the log is streamed from its beginning. Default is `true`.
+     * @param options.since - Redirect only the log messages logged at this time or later. By default, the whole log is redirected.
      * @param options.timeoutSecs - Timeout for the API requests that fetch the run and its Actor. Default is `'long'`.
      * @since Added in 2.20.0
      */
     async getStreamedLog(options: GetStreamedLogOptions = {}): Promise<StreamedLog | undefined> {
-        parseArgument(options.timeoutSecs, optionalTimeoutSchema);
-        parseArgument(options.signal, optionalSignalSchema);
-
-        const { fromStart = true, timeoutSecs = 'long', signal } = options;
+        const {
+            since,
+            timeoutSecs = 'long',
+            signal,
+        } = parseArgument(options, getStreamedLogOptionsSchema, 'GetStreamedLogOptions');
         let { toLog } = options;
         if (toLog === null || !runtime.isNode) {
             // Explicitly no logging or not in Node.js
@@ -546,7 +555,7 @@ export class RunClient extends ResourceClient {
             toLog = new Log({ level: LEVELS.DEBUG, prefix: `${name} -> `, logger: new LoggerActorRedirect() });
         }
 
-        return new StreamedLog({ logClient: this.log(), toLog, fromStart, signal });
+        return new StreamedLog({ logClient: this.log(), toLog, since, signal });
     }
 
     /**
@@ -653,7 +662,11 @@ export class RunClient extends ResourceClient {
  */
 export interface GetStreamedLogOptions extends TimeoutOptions {
     toLog?: Log | null | 'default';
-    fromStart?: boolean;
+    /**
+     * Redirect only the log messages logged at this time or later. By default, the whole log is redirected.
+     * Redirecting only the recent messages can be useful for long-running Actors, such as Server Actors.
+     */
+    since?: Date;
 }
 
 /**

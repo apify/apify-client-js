@@ -187,7 +187,7 @@ test('getStreamedLog() streams the log of a real run', async () => {
             lines.push(message);
         };
 
-        const streamedLog = await runClient.getStreamedLog({ toLog, fromStart: true });
+        const streamedLog = await runClient.getStreamedLog({ toLog });
         expect(streamedLog).toBeDefined();
 
         streamedLog!.start();

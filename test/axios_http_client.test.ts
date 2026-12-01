@@ -273,4 +273,10 @@ describe('AxiosHttpClient', () => {
         expect(httpClient.isRetryableTransportError(beforeRequest)).toBe(false);
         expect(httpClient.isRetryableTransportError(new Error('boom'))).toBe(false);
     });
+
+    test('isRetryableTransportError() retries the error of a streamed response that broke off', () => {
+        const brokenStream = Object.assign(new Error('aborted'), { code: 'ECONNRESET' });
+
+        expect(new AxiosHttpClient().isRetryableTransportError(brokenStream)).toBe(true);
+    });
 });
