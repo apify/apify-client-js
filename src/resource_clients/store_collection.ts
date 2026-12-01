@@ -24,10 +24,9 @@ const listOptionsSchema = z.strictObject({
     ...timeoutOptionsShape,
 });
 
-// The API answers an empty `search` with the Store listing, so an empty query is not a search.
-const searchQuerySchema = z.string().min(1);
-
 const searchOptionsSchema = z.strictObject({
+    // The API answers an empty `search` with the Store listing, so an empty query is not a search.
+    search: z.string().min(1),
     limit: z.number().positive().optional(),
     ...filterOptionsShape,
     ...timeoutOptionsShape,
@@ -53,7 +52,7 @@ const searchOptionsSchema = z.strictObject({
  * }
  *
  * // Find the Actors that match a query best
- * const { items } = await storeClient.search('web scraper');
+ * const { items } = await storeClient.search({ search: 'web scraper' });
  * ```
  *
  * @see https://docs.apify.com/platform/actors/publishing
@@ -109,23 +108,22 @@ export class StoreCollectionClient extends ResourceCollectionClient {
      * use {@link StoreCollectionClient.list}.
      *
      * ```javascript
-     * const { items } = await client.store().search('instagram posts', { limit: 10 });
+     * const { items } = await client.store().search({ search: 'instagram posts', limit: 10 });
      * ```
      *
-     * @param query - Text to search for. It can't be an empty string.
-     * @param options - Filtering options and the number of results.
+     * @param options - The query, filtering options and the number of results.
+     * @param options.search - Text to search for. Required, and it can't be an empty string.
      * @param options.timeoutSecs - Timeout for the API request. Default is `'medium'`.
      * @returns The matching Actors, best match first.
      * @see https://docs.apify.com/api/v2/store-get
      */
-    async search(query: string, options: StoreCollectionSearchOptions = {}): Promise<StoreCollectionSearchResult> {
-        parseArgument(query, searchQuerySchema);
+    async search(options: StoreCollectionSearchOptions): Promise<StoreCollectionSearchResult> {
         const parsed = parseArgument(options, searchOptionsSchema, 'StoreCollectionSearchOptions');
         const { timeoutSecs = 'medium', signal, ...params } = parsed;
 
         const page = await this.listResources<object, PaginatedList<StoreActor>>(
             schemas.ListOfStoreActors(),
-            { search: query, ...params },
+            params,
             timeoutSecs,
             signal,
         );
@@ -169,6 +167,8 @@ export interface StoreCollectionListOptions extends StoreCollectionFilterOptions
  * Options of {@link StoreCollectionClient.search}. There is no `offset`, as the API ignores it for a search.
  */
 export interface StoreCollectionSearchOptions extends StoreCollectionFilterOptions, TimeoutOptions {
+    /** Text to search for. It can't be an empty string. */
+    search: string;
     /**
      * Maximum number of Actors to return. The API returns at most 100 Actors for a search, which is also the
      * default, and reduces a larger value to 100.

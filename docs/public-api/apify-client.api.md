@@ -4234,7 +4234,7 @@ interface StoreActorRePointed {
 export class StoreCollectionClient extends ResourceCollectionClient {
     constructor(options: ApiClientSubResourceOptions);
     list(options?: StoreCollectionListOptions): PaginatedIterator<StoreActor>;
-    search(query: string, options?: StoreCollectionSearchOptions): Promise<StoreCollectionSearchResult>;
+    search(options: StoreCollectionSearchOptions): Promise<StoreCollectionSearchResult>;
 }
 
 // @public
@@ -4252,6 +4252,7 @@ export interface StoreCollectionListOptions extends StoreCollectionFilterOptions
 // @public
 export interface StoreCollectionSearchOptions extends StoreCollectionFilterOptions, TimeoutOptions {
     limit?: number;
+    search: string;
 }
 
 // @public

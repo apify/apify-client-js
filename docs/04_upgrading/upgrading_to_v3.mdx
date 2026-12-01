@@ -509,12 +509,12 @@ Search with the new <ApiLink to="class/StoreCollectionClient#search">`StoreColle
 const { items } = await client.store().list({ search: 'web scraper', limit: 10 });
 
 // v3
-const { items } = await client.store().search('web scraper', { limit: 10 });
+const { items } = await client.store().search({ search: 'web scraper', limit: 10 });
 ```
 
 The API answers a search differently from a listing. It returns the Actors that match the query best as one page of at most 100, ordered by relevance. It ignores `offset`, and it reports the number of Actors returned as `total`, not the number of Actors that match. A search therefore can't be paged through, and iterating one would request the same page again and again.
 
-`search()` follows that. It takes the query as its first argument, accepts `limit` and the `category`, `username`, `pricingModel` and `includeUnrunnableActors` filters, and rejects `offset`, `chunkSize` and `sortBy`. It resolves to an object with `items` and `limit` only, and it is not async-iterable. The API reduces a `limit` above 100 to 100, and the returned `limit` is the one it applied. When `items.length` equals it, more Actors may match than were returned, so narrow the search with a more specific query or with the filters.
+`search()` follows that. The query stays in the options object, where `search` is now a required, non-empty string. It accepts `limit` and the `category`, `username`, `pricingModel` and `includeUnrunnableActors` filters, and rejects `offset`, `chunkSize` and `sortBy`. It resolves to an object with `items` and `limit` only, and it is not async-iterable. The API reduces a `limit` above 100 to 100, and the returned `limit` is the one it applied. When `items.length` equals it, more Actors may match than were returned, so narrow the search with a more specific query or with the filters.
 
 `list()` still pages through the whole Store, alone or with the same filters.
 

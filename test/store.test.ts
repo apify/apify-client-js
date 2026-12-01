@@ -71,37 +71,37 @@ describe('Store', () => {
 
     test('search() works', async () => {
         const opts = {
+            search: 'my search',
             limit: 5,
             category: 'my category',
             username: 'my username',
             pricingModel: 'my pricing model',
             includeUnrunnableActors: true,
         };
-        const query = { search: 'my search', ...opts };
 
-        const res = await client!.store().search('my search', opts);
+        const res = await client!.store().search(opts);
         expect(res.items).toHaveLength(1);
-        validateRequest({ query });
+        validateRequest({ query: opts });
 
         const browserRes: any = await page.evaluate(
-            async (options: StoreCollectionSearchOptions) => client && client.store().search('my search', options),
+            async (options: StoreCollectionSearchOptions) => client && client.store().search(options),
             opts,
         );
         expect(browserRes).toEqual(asBrowserResult(res));
-        validateRequest({ query });
+        validateRequest({ query: opts });
     });
 
     test('search() sends one request, with the query alone by default', async () => {
         const requestCount = mockServer.requests.length;
 
-        await client!.store().search('my search');
+        await client!.store().search({ search: 'my search' });
 
         expect(mockServer.requests).toHaveLength(requestCount + 1);
         validateRequest({ query: { search: 'my search' } });
     });
 
     test('search() resolves to the items and the limit the API applied, without the listing fields', async () => {
-        const res = await client!.store().search('my search');
+        const res = await client!.store().search({ search: 'my search' });
 
         expect(Object.keys(res).sort()).toEqual(['items', 'limit']);
         expect(res.items).toHaveLength(fixtures.storeActorList.items.length);
@@ -109,15 +109,16 @@ describe('Store', () => {
     });
 
     test.each([
-        { reason: 'an empty query', query: '', options: {} },
-        { reason: 'an offset', query: 'my search', options: { offset: 5 } },
-        { reason: 'a chunk size', query: 'my search', options: { chunkSize: 5 } },
-        { reason: 'sortBy', query: 'my search', options: { sortBy: 'popularity' } },
-        { reason: 'a limit of zero', query: 'my search', options: { limit: 0 } },
-    ])('search() rejects $reason', async ({ query, options }) => {
+        { reason: 'a missing query', options: {} },
+        { reason: 'an empty query', options: { search: '' } },
+        { reason: 'an offset', options: { search: 'my search', offset: 5 } },
+        { reason: 'a chunk size', options: { search: 'my search', chunkSize: 5 } },
+        { reason: 'sortBy', options: { search: 'my search', sortBy: 'popularity' } },
+        { reason: 'a limit of zero', options: { search: 'my search', limit: 0 } },
+    ])('search() rejects $reason', async ({ options }) => {
         const requestCount = mockServer.requests.length;
 
-        const search = client!.store().search(query, options as StoreCollectionSearchOptions);
+        const search = client!.store().search(options as StoreCollectionSearchOptions);
 
         await expect(search).rejects.toThrow(ArgumentValidationError);
         expect(mockServer.requests).toHaveLength(requestCount);
