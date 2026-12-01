@@ -62,7 +62,7 @@ For a run you started with <ApiLink to="class/ActorClient#start">`start()`</ApiL
     {StreamedLogExample}
 </CodeBlock>
 
-By default, the whole log of the run is redirected. To redirect only part of it, pass a `Date` as `since`, and only the lines logged at that time or later are redirected. The deprecated `fromStart` option still works: `fromStart: false` is the same as `since: new Date()`.
+By default, the whole log of the run is redirected. To redirect only part of it, pass a `Date` as `since`, and only the lines logged at that time or later are redirected.
 
 A log stream that has carried no data for several minutes is cut off, even when the run is still going. When that happens, the client reopens the stream. The API can't continue a stream from a given point, so the reopened stream delivers the log from its start, and the client skips everything up to <ApiLink to="class/StreamedLog#lastRedirectedAt">`StreamedLog.lastRedirectedAt`</ApiLink>, the timestamp of the last redirected line. A stream that ends on its own has delivered the whole log of a finished run, and the client doesn't open it again.
 

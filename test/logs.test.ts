@@ -287,10 +287,7 @@ function logStreamOf(chunks: string[], error?: Error) {
 }
 
 /** A `StreamedLog` over the given log streams, opened one after another, with a spy on the redirected messages. */
-function streamedLogOver(
-    logStreams: ReturnType<typeof logStreamOf>[],
-    options: { since?: Date; fromStart?: boolean } = {},
-) {
+function streamedLogOver(logStreams: ReturnType<typeof logStreamOf>[], options: { since?: Date } = {}) {
     const stream = vi.fn();
     for (const logStream of logStreams) stream.mockResolvedValueOnce(logStream);
     const logClient = { stream, get: vi.fn(), httpClient: new FetchHttpClient() } as unknown as LogClient;
@@ -356,35 +353,6 @@ test('StreamedLog redirects a message whose first chunk has no end of line', asy
     await redirectToEnd(streamedLog, logStreams);
 
     expect(info.mock.calls).toEqual([[LINES[0].trim()]]);
-});
-
-test.each([
-    { fromStart: true, expected: LINES },
-    { fromStart: false, expected: LINES.slice(2) },
-])('StreamedLog takes the deprecated fromStart:$fromStart as an alias of since', async ({ fromStart, expected }) => {
-    const deprecated = vi.spyOn(Log.prototype, 'deprecated').mockImplementation(() => {});
-    vi.useFakeTimers();
-    vi.setSystemTime(LINE_TIMES[2]);
-    try {
-        const logStreams = [logStreamOf(LINES)];
-        const { streamedLog, info } = streamedLogOver(logStreams, { fromStart });
-
-        await redirectToEnd(streamedLog, logStreams);
-
-        expect(info.mock.calls).toEqual(expected.map((line) => [line.trim()]));
-        expect(deprecated).toHaveBeenCalledWith(
-            'The `fromStart` option is deprecated and will be removed in v4. Use `since` instead.',
-        );
-    } finally {
-        vi.useRealTimers();
-        deprecated.mockRestore();
-    }
-});
-
-test('StreamedLog rejects both since and fromStart', () => {
-    expect(() => streamedLogOver([], { since: LINE_TIMES[0], fromStart: false })).toThrow(
-        'Pass only one of `since` and `fromStart`',
-    );
 });
 
 describe('StreamedLog over a log stream that breaks off', () => {

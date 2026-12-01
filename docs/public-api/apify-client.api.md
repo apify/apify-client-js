@@ -3143,8 +3143,6 @@ type GeneratedWebhookStats = Schemas['WebhookStats'];
 
 // @public
 export interface GetStreamedLogOptions extends TimeoutOptions {
-    // @deprecated (undocumented)
-    fromStart?: boolean;
     since?: Date;
     // (undocumented)
     toLog?: Log | null | 'default';
@@ -4272,8 +4270,6 @@ export class StreamedLog {
 
 // @public
 export interface StreamedLogOptions {
-    // @deprecated
-    fromStart?: boolean;
     logClient: LogClient;
     signal?: AbortSignal;
     since?: Date;

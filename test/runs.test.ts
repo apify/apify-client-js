@@ -475,10 +475,11 @@ describe('Redirect run logs', () => {
             logSpy.mockRestore();
         });
 
-        test('getStreamedLog rejects both since and fromStart', async () => {
-            await expect(
-                client.run('redirect-run-id').getStreamedLog({ since: new Date(), fromStart: false }),
-            ).rejects.toThrow('Pass only one of `since` and `fromStart`');
+        test('getStreamedLog rejects the removed fromStart option', async () => {
+            // @ts-expect-error `fromStart` was replaced by `since`.
+            await expect(client.run('redirect-run-id').getStreamedLog({ fromStart: false })).rejects.toThrow(
+                ArgumentValidationError,
+            );
         });
     });
 

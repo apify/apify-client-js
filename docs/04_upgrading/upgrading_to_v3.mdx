@@ -538,6 +538,19 @@ Two options deprecated during v2 have been removed.
 
 `exclusiveStartId`, deprecated since v2.23.2, is gone from <ApiLink to="class/RequestQueueClient#listRequests">`listRequests()`</ApiLink> and <ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink>. Both paginate by `cursor` alone now, and passing `exclusiveStartId` throws an `ArgumentValidationError` about an unrecognized key. In v2 the two were mutually exclusive, so the error about combining them is gone as well. Responses are unaffected, since the API still echoes `exclusiveStartId` back in the request listing.
 
+## `getStreamedLog()` takes `since` instead of `fromStart`
+
+<ApiLink to="class/RunClient#getStreamedLog">`RunClient.getStreamedLog()`</ApiLink> and <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> no longer take the `fromStart` option. Pass a `Date` as `since` instead, and only the lines logged at that time or later are redirected. Without it, the whole log is redirected, as with `fromStart: true` before.
+
+```diff
+- const streamedLog = await client.run('run-id').getStreamedLog({ fromStart: false }); // v2
++ const streamedLog = await client.run('run-id').getStreamedLog({ since: new Date() }); // v3
+```
+
+`getStreamedLog()` now validates its options, so passing `fromStart` or any other unknown option throws an `ArgumentValidationError`.
+
+A log stream that is cut off while the run is still going, for example after the run has logged nothing for several minutes, is now reopened, and the redirection continues after the last redirected line. In v2 the redirection stopped with a warning. For details, see [Redirecting Actor run logs](../02_concepts/05_logging.mdx#redirecting-actor-run-logs).
+
 ## Actor run input is no longer `unknown`
 
 <ApiLink to="class/ActorClient#start">`ActorClient.start()`</ApiLink>, <ApiLink to="class/ActorClient#call">`call()`</ApiLink>, <ApiLink to="class/ActorClient#validateInput">`validateInput()`</ApiLink> and <ApiLink to="class/RunClient#metamorph">`RunClient.metamorph()`</ApiLink> took their `input` as `unknown`, so any value compiled, including ones the client cannot send.

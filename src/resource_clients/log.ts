@@ -8,7 +8,6 @@ import type { ApifyApiError } from '../apify_api_error.js';
 import type { ApiClientSubResourceOptions } from '../base/api_client.js';
 import { ResourceClient } from '../base/resource_client.js';
 import type { ApifyRequestConfig } from '../http_clients/index.js';
-import { resolveStreamedLogSince } from '../streamed_log_since.js';
 import type { TimeoutOptions } from '../timeouts.js';
 import { timeoutOptionsShape } from '../timeouts.js';
 import { cast, catchNotFoundForResourceOrThrow, concatBytes, parseArgument, sleep } from '../utils.js';
@@ -242,11 +241,11 @@ export class StreamedLog {
     #wakeController = new AbortController();
 
     constructor(options: StreamedLogOptions) {
-        const { toLog, logClient, signal } = options;
+        const { toLog, logClient, since, signal } = options;
         this.#destinationLog = toLog;
         this.#logClient = logClient;
         this.#signal = signal;
-        this.#since = resolveStreamedLogSince(options, log, 'StreamedLogOptions');
+        this.#since = since;
     }
 
     /**
@@ -497,12 +496,6 @@ export interface StreamedLogOptions {
      * Redirecting only the recent messages can be useful for long-running Actors, such as Server Actors.
      */
     since?: Date;
-    /**
-     * Whether to redirect all logs from Actor run start (even logs from the past).
-     * @deprecated Use `since` instead. `true` is the same as no `since`, and `false` the same as `since: new Date()`.
-     * Will be removed in v4.
-     */
-    fromStart?: boolean;
     /** Ends the log stream once it aborts. */
     signal?: AbortSignal;
 }

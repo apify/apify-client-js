@@ -9,8 +9,7 @@ import { ResourceClient } from '../base/resource_client.js';
 import type { ApifyRequestConfig, ApifyResponse } from '../http_clients/index.js';
 import type { TimeoutOptions } from '../timeouts.js';
 import * as schemas from '../schemas.js';
-import { resolveStreamedLogSince } from '../streamed_log_since.js';
-import { optionalSignalSchema, optionalTimeoutSchema, timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
+import { timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
 import { runtime } from '#runtime';
 import type { PaginatedList, PaginationOptions } from '../utils.js';
 import { anyObjectSchema, paginationOptionsShape, parseArgument, parseResponse } from '../utils.js';
@@ -47,6 +46,11 @@ const chargeOptionsSchema = z.strictObject({
     ...timeoutOptionsShape,
 });
 const waitForFinishOptionsSchema = z.strictObject({ waitSecs: z.number().optional(), ...timeoutOptionsShape });
+const getStreamedLogOptionsSchema = z.strictObject({
+    toLog: z.unknown().optional(),
+    since: z.date().optional(),
+    ...timeoutOptionsShape,
+});
 const iterateDatasetItemsOptionsSchema = z.strictObject({
     clean: z.boolean().optional(),
     fields: z.array(z.string()).optional(),
@@ -522,16 +526,15 @@ export class RunClient extends ResourceClient {
      * @param options - Streaming options
      * @param options.toLog - Log instance to redirect the run log to. Use `'default'` for a preconfigured one, or `null` to disable the redirection.
      * @param options.since - Redirect only the log messages logged at this time or later. By default, the whole log is redirected.
-     * @param options.fromStart - Deprecated, use `since` instead. `true` is the same as no `since`, and `false` the same as `since: new Date()`.
      * @param options.timeoutSecs - Timeout for the API requests that fetch the run and its Actor. Default is `'long'`.
      * @since Added in 2.20.0
      */
     async getStreamedLog(options: GetStreamedLogOptions = {}): Promise<StreamedLog | undefined> {
-        parseArgument(options.timeoutSecs, optionalTimeoutSchema);
-        parseArgument(options.signal, optionalSignalSchema);
-        const since = resolveStreamedLogSince(options, this.httpClient.logger, 'GetStreamedLogOptions');
-
-        const { timeoutSecs = 'long', signal } = options;
+        const {
+            since,
+            timeoutSecs = 'long',
+            signal,
+        } = parseArgument(options, getStreamedLogOptionsSchema, 'GetStreamedLogOptions');
         let { toLog } = options;
         if (toLog === null || !runtime.isNode) {
             // Explicitly no logging or not in Node.js
@@ -664,11 +667,6 @@ export interface GetStreamedLogOptions extends TimeoutOptions {
      * Redirecting only the recent messages can be useful for long-running Actors, such as Server Actors.
      */
     since?: Date;
-    /**
-     * @deprecated Use `since` instead. `true` is the same as no `since`, and `false` the same as `since: new Date()`.
-     * Will be removed in v4.
-     */
-    fromStart?: boolean;
 }
 
 /**
