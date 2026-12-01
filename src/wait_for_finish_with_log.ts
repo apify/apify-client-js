@@ -24,9 +24,10 @@ export async function waitForFinishWithLog(
     } catch (err) {
         // An aborted call rejects with the reason of its signal, which the wait below takes care of.
         if (!signal?.aborted) {
+            const { message, cause } = err as Error;
+            const causedBy = cause instanceof Error ? ` (${cause.message})` : '';
             runClient.httpClient.logger.warning(
-                `Waiting for run ${runClient.id} without log redirection, which could not be set up`,
-                err as Error,
+                `Waiting for run ${runClient.id} without log redirection, which could not be set up: ${message}${causedBy}`,
             );
         }
     }
