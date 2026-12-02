@@ -2,7 +2,7 @@ import type { AddressInfo } from 'node:net';
 
 import log, { Log } from '@apify/log';
 
-import { ApifyClient } from 'apify-client';
+import { ApifyClient, FetchHttpClient } from 'apify-client';
 import type { Page } from 'puppeteer';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
 
@@ -254,4 +254,177 @@ test('StreamedLog reports a failing one-shot log read and still stops', async ()
     } finally {
         warning.mockRestore();
     }
+});
+
+const LINES = [0, 1, 2, 3].map((i) => `2025-01-01T00:00:0${i}.000Z line ${i}\n`);
+const LINE_TIMES = [0, 1, 2, 3].map((i) => new Date(`2025-01-01T00:00:0${i}.000Z`));
+
+/** The error a `fetch` response body fails with in Node.js once the connection drops. */
+function brokenStreamError(code = 'UND_ERR_SOCKET'): TypeError {
+    return new TypeError('terminated', { cause: Object.assign(new Error('other side closed'), { code }) });
+}
+
+/**
+ * A log stream that delivers the chunks and then ends, or fails with `error` when one is given. Its `drained` resolves
+ * once all the chunks have been read.
+ */
+function logStreamOf(chunks: string[], error?: Error) {
+    const pending = chunks.map((chunk) => new TextEncoder().encode(chunk));
+    const { promise: drained, resolve: markDrained } = Promise.withResolvers<void>();
+    const logStream = new ReadableStream<Uint8Array>({
+        pull(controller) {
+            const chunk = pending.shift();
+            if (chunk) {
+                controller.enqueue(chunk);
+                return;
+            }
+            markDrained();
+            if (error) controller.error(error);
+            else controller.close();
+        },
+    });
+    return Object.assign(logStream, { drained });
+}
+
+/** A `StreamedLog` over the given log streams, opened one after another, with a spy on the redirected messages. */
+function streamedLogOver(logStreams: ReturnType<typeof logStreamOf>[], options: { since?: Date } = {}) {
+    const stream = vi.fn();
+    for (const logStream of logStreams) stream.mockResolvedValueOnce(logStream);
+    const logClient = { stream, get: vi.fn(), httpClient: new FetchHttpClient() } as unknown as LogClient;
+    const toLog = new Log();
+    const info = vi.spyOn(toLog, 'info').mockImplementation(() => {});
+    return { streamedLog: new StreamedLog({ toLog, logClient, ...options }), stream, info, logClient };
+}
+
+/** Redirects the log streams to their end, passing the pause before each reopen with fake timers. */
+async function redirectToEnd(streamedLog: StreamedLog, logStreams: ReturnType<typeof logStreamOf>[]): Promise<void> {
+    streamedLog.start();
+    for (const logStream of logStreams) {
+        await logStream.drained;
+        if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(1_000);
+    }
+    await streamedLog.stop();
+}
+
+test('StreamedLog.lastRedirectedAt is undefined before any message', () => {
+    const { streamedLog } = streamedLogOver([]);
+
+    expect(streamedLog.lastRedirectedAt).toBeUndefined();
+});
+
+test('StreamedLog.lastRedirectedAt ignores the messages skipped for being older than since', async () => {
+    const logStreams = [logStreamOf(LINES)];
+    const { streamedLog, info } = streamedLogOver(logStreams, { since: new Date(LINE_TIMES[3].getTime() + 1) });
+
+    await redirectToEnd(streamedLog, logStreams);
+
+    expect(info).not.toHaveBeenCalled();
+    expect(streamedLog.lastRedirectedAt).toBeUndefined();
+});
+
+test('StreamedLog resumes from a saved lastRedirectedAt plus one millisecond', async () => {
+    const earlierLogStreams = [logStreamOf(LINES.slice(0, 2))];
+    const earlier = streamedLogOver(earlierLogStreams);
+    await redirectToEnd(earlier.streamedLog, earlierLogStreams);
+    const saved = earlier.streamedLog.lastRedirectedAt!;
+
+    const logStreams = [logStreamOf(LINES)];
+    const { streamedLog, info } = streamedLogOver(logStreams, { since: new Date(saved.getTime() + 1) });
+    await redirectToEnd(streamedLog, logStreams);
+
+    expect(saved).toEqual(LINE_TIMES[1]);
+    expect(info.mock.calls).toEqual(LINES.slice(2).map((line) => [line.trim()]));
+    expect(streamedLog.lastRedirectedAt).toEqual(LINE_TIMES[3]);
+});
+
+test('StreamedLog applies since to the unterminated last line', async () => {
+    const logStreams = [logStreamOf([LINES[0], LINES[1].trimEnd()])];
+    const { streamedLog, info } = streamedLogOver(logStreams, { since: new Date(LINE_TIMES[1].getTime() + 1) });
+
+    await redirectToEnd(streamedLog, logStreams);
+
+    expect(info).not.toHaveBeenCalled();
+});
+
+test('StreamedLog redirects a message whose first chunk has no end of line', async () => {
+    const logStreams = [logStreamOf([LINES[0].slice(0, 27), LINES[0].slice(27)])];
+    const { streamedLog, info } = streamedLogOver(logStreams);
+
+    await redirectToEnd(streamedLog, logStreams);
+
+    expect(info.mock.calls).toEqual([[LINES[0].trim()]]);
+});
+
+describe('StreamedLog over a log stream that breaks off', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+    });
+
+    test.each([
+        { name: 'a dropped connection', error: brokenStreamError() },
+        { name: 'a body timeout', error: brokenStreamError('UND_ERR_BODY_TIMEOUT') },
+    ])('reopens the stream after $name and skips the redirected lines', async ({ error }) => {
+        // Two messages share the last redirected millisecond, and only the first one arrived before the break.
+        const sameMillisecond = LINES[1].replace('line 1', 'line 1b');
+        const logStreams = [
+            logStreamOf([LINES[0], LINES[1]], error),
+            logStreamOf([LINES[0], LINES[1], sameMillisecond, LINES[2]]),
+        ];
+        const { streamedLog, stream, info } = streamedLogOver(logStreams);
+
+        await redirectToEnd(streamedLog, logStreams);
+
+        expect(stream).toHaveBeenCalledTimes(2);
+        expect(info.mock.calls).toEqual([LINES[0], LINES[1], sameMillisecond, LINES[2]].map((line) => [line.trim()]));
+        expect(streamedLog.lastRedirectedAt).toEqual(LINE_TIMES[2]);
+    });
+
+    test('drops the unterminated last line, which the reopened stream delivers in full', async () => {
+        const logStreams = [
+            logStreamOf([LINES[0], LINES[1].slice(0, 30)], brokenStreamError()),
+            logStreamOf([LINES[0], LINES[1]]),
+        ];
+        const { streamedLog, info } = streamedLogOver(logStreams);
+
+        await redirectToEnd(streamedLog, logStreams);
+
+        expect(info.mock.calls).toEqual([LINES[0], LINES[1]].map((line) => [line.trim()]));
+    });
+
+    test('stops when the reopened stream breaks off before the last redirected line', async () => {
+        const warning = vi.spyOn(log, 'warning').mockImplementation(() => {});
+        const logStreams = [
+            logStreamOf([LINES[0], LINES[1]], brokenStreamError()),
+            logStreamOf([LINES[0]], brokenStreamError()),
+        ];
+        const { streamedLog, stream, info } = streamedLogOver(logStreams);
+
+        await redirectToEnd(streamedLog, logStreams);
+
+        expect(stream).toHaveBeenCalledTimes(2);
+        expect(info.mock.calls).toEqual([LINES[0], LINES[1]].map((line) => [line.trim()]));
+        expect(warning).toHaveBeenCalledExactlyOnceWith(
+            'Log redirection stopped: the reopened log stream broke off again before it reached the last redirected line',
+            expect.any(TypeError),
+        );
+    });
+
+    test.each([
+        { name: 'an error that is not a transport one', chunks: [LINES[0]], error: new Error('Simulated failure') },
+        { name: 'a dropped connection before any data', chunks: [], error: brokenStreamError() },
+    ])('does not reopen the stream after $name', async ({ chunks, error }) => {
+        const warning = vi.spyOn(log, 'warning').mockImplementation(() => {});
+        const logStreams = [logStreamOf(chunks, error)];
+        const { streamedLog, stream } = streamedLogOver(logStreams);
+
+        await redirectToEnd(streamedLog, logStreams);
+
+        expect(stream).toHaveBeenCalledTimes(1);
+        expect(warning).toHaveBeenCalledExactlyOnceWith('Log redirection stopped due to error', error);
+    });
 });

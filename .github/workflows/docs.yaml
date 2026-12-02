@@ -12,6 +12,9 @@ jobs:
         permissions:
             contents: read
         runs-on: ubuntu-latest
+        environment:
+            name: docs
+            deployment: false
         outputs:
             sha: ${{ steps.sha.outputs.sha }}
 
@@ -31,7 +34,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.6.2
+              uses: apify/actions/pnpm-install@v1.9.0
 
             - name: Update docs theme
               run: pnpm --filter apify-client-website update @apify/docs-theme
@@ -49,7 +52,6 @@ jobs:
               run: pnpm build
               working-directory: ./website
               env:
-                  SMARTLOOK_PROJECT_KEY: ${{ secrets.SMARTLOOK_DOCS_PROJECT_KEY }}
                   SEGMENT_TOKEN: ${{ secrets.SEGMENT_TOKEN }}
 
             - name: Upload GitHub Pages artifact
@@ -90,7 +92,7 @@ jobs:
                   name: docs-theme-update
 
             - name: Commit the updated package.json and lockfile
-              uses: apify/actions/signed-commit@v1.6.2
+              uses: apify/actions/signed-commit@v1.9.0
               with:
                   message: 'chore: Automatic theme updating workflow [skip ci]'
                   add: 'website/package.json pnpm-lock.yaml'

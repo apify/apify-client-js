@@ -89,7 +89,6 @@ module.exports = {
                     exclude: ['public-api/**'],
                     sidebarPath: './sidebars.js',
                     rehypePlugins: [externalLinkProcessor],
-                    editUrl: 'https://github.com/apify/apify-client-js/edit/master/website/',
                 },
                 blog: false,
             }),

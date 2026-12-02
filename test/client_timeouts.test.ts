@@ -200,13 +200,14 @@ const TIMEOUT_CASES: TimeoutCase[] = [
     { client: 'ScheduleCollectionClient', method: 'list', tier: 'medium' },
     { client: 'ScheduleCollectionClient', method: 'create', tier: 'short', args: [{ name: 'x' }] },
     { client: 'StoreCollectionClient', method: 'list', tier: 'medium' },
+    { client: 'StoreCollectionClient', method: 'search', tier: 'medium', options: { search: 'query' } },
     { client: 'TaskClient', method: 'get', tier: 'short' },
     { client: 'TaskClient', method: 'update', tier: 'short', args: [{ name: 'x' }] },
     { client: 'TaskClient', method: 'publish', tier: 'short' },
     { client: 'TaskClient', method: 'unpublish', tier: 'short' },
     { client: 'TaskClient', method: 'delete', tier: 'short' },
     { client: 'TaskClient', method: 'start', tier: 'medium', args: [undefined] },
-    { client: 'TaskClient', method: 'call', tier: 'noTimeout', args: [undefined] },
+    { client: 'TaskClient', method: 'call', tier: 'noTimeout', args: [undefined], options: { log: null } },
     { client: 'TaskClient', method: 'getInput', tier: 'short' },
     { client: 'TaskClient', method: 'updateInput', tier: 'short', args: [{ x: 1 }] },
     { client: 'TaskCollectionClient', method: 'list', tier: 'medium' },
@@ -347,6 +348,14 @@ describe('Client timeouts', () => {
         expect(mockHttpClient.lastCall.params).toMatchObject({ timeout: 60 });
         expect(mockHttpClient.lastCall.timeoutSecs).toBe('medium');
     });
+
+    test.each(['runTimeoutSecs', 'maxItems', 'maxTotalChargeUsd'])(
+        'resurrect() rejects a negative %s like start() does',
+        async (option) => {
+            await expect(client.run('r').resurrect({ [option]: -1 })).rejects.toThrow(ArgumentValidationError);
+            await expect(client.actor('a').start(undefined, { [option]: -1 })).rejects.toThrow(ArgumentValidationError);
+        },
+    );
 
     test('the v2 `timeout` run option is rejected with a pointer to runTimeoutSecs', async () => {
         // Typed as a variable on purpose: an object literal would be caught by the excess property check alone.

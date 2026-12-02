@@ -161,7 +161,7 @@ Lookups by key keep the old behavior, because there the 404 is about the record 
 
 <ApiLink to="class/LogClient#stream">`LogClient.stream()`</ApiLink> follows the same rule as `get()`: `client.log(id).stream()` resolves to `undefined` on a 404, `run.log().stream()` throws.
 
-A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error while streaming.
+A <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> whose run no longer exists logs a warning and stops, the same way it handles any other error it can't recover from while streaming.
 
 ### `UserClient.get()` declares the `undefined` it could always return
 
@@ -496,13 +496,62 @@ Iterating a `list()` method or `listItems()` with `for await` no longer stops at
 
 Each page advances `offset` by the page's `count` or by the number of items it returned, whichever is larger, capped at the page's `limit`. On a `list()` page, `count` is usually the number of items returned. When the API drops entries after counting them, as `store().list()` can, the next page starts after the dropped entries and does not read the same ones again. A page whose `count` is above zero continues the loop even when it returned no items.
 
+## `store().list()` no longer searches or sorts
+
+<ApiLink to="class/StoreCollectionClient#list">`StoreCollectionClient.list()`</ApiLink> loses its `search` and `sortBy` options. A call that passes either no longer compiles, and throws an `ArgumentValidationError` about an unrecognized key in JavaScript.
+
+### Search moved to `store().search()`
+
+Search with the new <ApiLink to="class/StoreCollectionClient#search">`StoreCollectionClient.search()`</ApiLink> instead:
+
+```js
+// v2
+const { items } = await client.store().list({ search: 'web scraper', limit: 10 });
+
+// v3
+const { items } = await client.store().search({ search: 'web scraper', limit: 10 });
+```
+
+The API answers a search differently from a listing. It returns the Actors that match the query best as one page of at most 100, ordered by relevance. It ignores `offset`, and it reports the number of Actors returned as `total`, not the number of Actors that match. A search therefore can't be paged through, and iterating one would request the same page again and again.
+
+`search()` follows that. The query stays in the options object, where `search` is now a required, non-empty string. It accepts `limit` and the `category`, `username`, `pricingModel` and `includeUnrunnableActors` filters, and rejects `offset`, `chunkSize` and `sortBy`. It resolves to an object with `items` and `limit` only, and it is not async-iterable. The API reduces a `limit` above 100 to 100, and the returned `limit` is the one it applied. When `items.length` equals it, more Actors may match than were returned, so narrow the search with a more specific query or with the filters.
+
+`list()` still pages through the whole Store, alone or with the same filters.
+
+### `sortBy` is gone
+
+The API ignores `sortBy`, whatever its value and whatever it is combined with. A listing comes in Store order and a search comes by relevance. The option is therefore gone from `StoreCollectionListOptions`, and `search()` never had it. Drop it from your calls, and sort the results on your side if you need a different order:
+
+```js
+// v2
+const { items } = await client.store().list({ username: 'apify', sortBy: 'newest' });
+
+// v3
+const { items } = await client.store().list({ username: 'apify' });
+```
+
 ## The last deprecated options are gone
 
-Two options deprecated during v2 have been removed.
+Three deprecated options have been removed.
 
 `restartOnError`, deprecated since v2.19.0, is gone from <ApiLink to="interface/ActorCollectionCreateOptions">`ActorCollectionCreateOptions`</ApiLink> and `ActorUpdateOptions`, so <ApiLink to="class/ActorCollectionClient#create">`ActorCollectionClient.create()`</ApiLink> and <ApiLink to="class/ActorClient#update">`ActorClient.update()`</ApiLink> no longer accept it at the top level. Pass it inside `defaultRunOptions` instead, as the deprecation notice advised. Only the types changed: the client doesn't validate the fields `create()` and `update()` send, so in JavaScript a top-level `restartOnError` still reaches the API.
 
 `exclusiveStartId`, deprecated since v2.23.2, is gone from <ApiLink to="class/RequestQueueClient#listRequests">`listRequests()`</ApiLink> and <ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink>. Both paginate by `cursor` alone now, and passing `exclusiveStartId` throws an `ArgumentValidationError` about an unrecognized key. In v2 the two were mutually exclusive, so the error about combining them is gone as well. Responses are unaffected, since the API still echoes `exclusiveStartId` back in the request listing.
+
+`disableRedirect`, deprecated since v1.1.0, is gone from <ApiLink to="class/KeyValueStoreClient#getRecord">`getRecord()`</ApiLink>. It had no effect since then and only logged a deprecation warning. Passing it now throws an `ArgumentValidationError` about an unrecognized key, so drop it.
+
+## `getStreamedLog()` takes `since` instead of `fromStart`
+
+<ApiLink to="class/RunClient#getStreamedLog">`RunClient.getStreamedLog()`</ApiLink> and <ApiLink to="class/StreamedLog">`StreamedLog`</ApiLink> no longer take the `fromStart` option. Pass a `Date` as `since` instead, and only the lines logged at that time or later are redirected. Without it, the whole log is redirected, as with `fromStart: true` before.
+
+```diff
+- const streamedLog = await client.run('run-id').getStreamedLog({ fromStart: false }); // v2
++ const streamedLog = await client.run('run-id').getStreamedLog({ since: new Date() }); // v3
+```
+
+`getStreamedLog()` now validates its options, so passing `fromStart` or any other unknown option throws an `ArgumentValidationError`.
+
+A log stream that is interrupted while the run is still going is now reopened, and the redirection continues after the last redirected line. In v2 the redirection stopped with a warning. For details, see [Redirecting Actor run logs](../02_concepts/05_logging.mdx#redirecting-actor-run-logs).
 
 ## Actor run input is no longer `unknown`
 
@@ -537,6 +586,17 @@ Dropping the `contentType` sends the body as JSON, so the run's `INPUT` record c
 `metamorph()`'s `input` is optional now, so `metamorph('target-actor')` compiles where it previously needed an explicit `undefined`.
 
 Nothing changes at runtime. `TaskClient.start()` and `call()` keep taking a `Dictionary`: a task's input overrides are merged into the input saved on the task, so they are always an object.
+
+## `TaskClient.call()` redirects the run log
+
+In Node.js, <ApiLink to="class/TaskClient#call">`TaskClient.call()`</ApiLink> now redirects the log of the run it starts to your process while it waits, the way <ApiLink to="class/ActorClient#call">`ActorClient.call()`</ApiLink> has done since v2.20.0. It takes the same `log` option. Pass `null` to keep the run log out of your output:
+
+```diff
+- await client.task('my-task').call(); // v2
++ await client.task('my-task').call(undefined, { log: null }); // v3
+```
+
+For both methods, a failure to set the redirection up no longer rejects `call()`. The run has already started by then, so `call()` logs a warning and waits for the run without redirecting its log. In v2, `ActorClient.call()` rejected with the error of the failed request.
 
 ## Proxies are opt-in
 

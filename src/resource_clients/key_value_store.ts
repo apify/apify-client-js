@@ -3,7 +3,6 @@ import type { Readable } from 'node:stream';
 import { z } from 'zod';
 
 import type { STORAGE_GENERAL_ACCESS } from '@apify/consts';
-import log from '@apify/log';
 import { createHmacSignatureAsync, createStorageContentSignatureAsync } from '@apify/utilities';
 
 import type { ApifyApiError } from '../apify_api_error.js';
@@ -52,7 +51,6 @@ const keySchema = z.string();
 const getRecordOptionsSchema = z.strictObject({
     buffer: z.boolean().optional(),
     stream: z.boolean().optional(),
-    disableRedirect: z.boolean().optional(),
     signature: z.string().optional(),
     ...timeoutOptionsShape,
 });
@@ -419,13 +417,6 @@ export class KeyValueStoreClient extends ResourceClient {
     ): Promise<KeyValueStoreRecord<unknown> | undefined> {
         parseArgument(key, keySchema);
         const parsed = parseArgument(options, getRecordOptionsSchema, 'KeyValueClientGetRecordOptions');
-
-        if ('disableRedirect' in parsed) {
-            log.deprecated(
-                'The disableRedirect option for getRecord() is deprecated. ' +
-                    'It has no effect and will be removed in the following major release.',
-            );
-        }
 
         const queryParams: Record<string, string> = { attachment: 'true' };
         if (parsed.signature) queryParams.signature = parsed.signature;
