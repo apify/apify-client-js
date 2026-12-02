@@ -23,6 +23,8 @@ import { ApifyClient } from 'apify-client/browser';
 
 The bundle is self-contained and needs no polyfill configuration.
 
+The subpath and the `browser` condition resolve to the same file, so an app that reaches the client both ways still loads one copy. Mixing the bundle with the ES module build loads two: importing `apify-client/browser` with a bundler that doesn't set the `browser` condition, or combining the bundle with `apify-client/axios`, which builds on the ES module build. A class from one copy isn't an instance of the other's, so <ApiLink to="class/ApifyClient#withCustomHttpClient">`ApifyClient.withCustomHttpClient()`</ApiLink> rejects an HTTP client that extends the other copy's `HttpClient`, and its error says so. Import `ApifyClient` and `HttpClient` through the same entry point.
+
 ## Bundling the ES module build yourself
 
 The client's own code runs on Web APIs. The parts that need Node.js built-ins, such as request body compression and Node.js streams, live in a single module that the `#runtime` entry of the package's `imports` field selects at bundle time. The `node` condition gets the Node.js implementation, every other target gets the Web API one. A bundler targeting a browser, Cloudflare Workers, or another edge runtime therefore gets no `node:zlib`, `node:os`, or `node:stream` import from the client itself.

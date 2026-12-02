@@ -11,6 +11,7 @@ import {
     DEFAULT_MIN_DELAY_BETWEEN_RETRIES_MILLIS,
     HttpClient,
     httpClientOptionsShape,
+    isHttpClientFromAnotherCopy,
 } from './http_clients/base.js';
 import type { HttpCompressor } from './http_compressors/base.js';
 import type { HttpCompressionAlgorithm } from './http_compressors/resolve.js';
@@ -78,7 +79,14 @@ const customHttpClientOptionsSchema = z.strictObject({
     baseUrl: z.string().default(DEFAULT_API_URL),
     publicBaseUrl: z.string().default(DEFAULT_API_URL),
     token: z.string().optional(),
-    httpClient: z.instanceof(HttpClient),
+    httpClient: z.instanceof(HttpClient, {
+        error: ({ input }) =>
+            isHttpClientFromAnotherCopy(input)
+                ? 'The HTTP client extends `HttpClient` from another copy of apify-client. Load both from one copy: ' +
+                  '`apify-client/browser` and the `browser` export condition resolve to the browser bundle, ' +
+                  '`apify-client/axios` builds on the Node.js build, and two installed versions are two copies as well.'
+                : undefined,
+    }),
 });
 const resourceIdSchema = z.string().min(1);
 const requestQueueOptionsSchema = z.strictObject({
