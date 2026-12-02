@@ -243,6 +243,14 @@ describe('Key-Value Store methods', () => {
             validateRequest({ query: { attachment: 'true' }, params: { storeId, key } });
         });
 
+        test('getRecord() rejects the removed disableRedirect option', async () => {
+            const call = async () =>
+                client.keyValueStore('some-id').getRecord('some-key', { disableRedirect: true } as any);
+
+            await expect(call()).rejects.toThrow(ArgumentValidationError);
+            await expect(call()).rejects.toThrow('Unrecognized key: "disableRedirect"');
+        });
+
         test('getRecord() parses JSON', async () => {
             const key = 'some-key';
             const storeId = 'some-id';
