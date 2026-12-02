@@ -162,6 +162,23 @@ describe('pluggable HTTP client', () => {
             const httpClient = { call: async () => ({}) } as unknown as HttpClient;
 
             expect(() => ApifyClient.withCustomHttpClient({ httpClient })).toThrow(ArgumentValidationError);
+            expect(() => ApifyClient.withCustomHttpClient({ httpClient })).not.toThrow('another copy');
+        });
+
+        test('says so when the client extends HttpClient from another copy of apify-client', async () => {
+            vi.resetModules();
+            const otherCopy = await import('apify-client');
+            expect(otherCopy.HttpClient).not.toBe(HttpClient);
+            class OtherCopyHttpClient extends otherCopy.HttpClient {}
+
+            const call = () =>
+                ApifyClient.withCustomHttpClient({ httpClient: new OtherCopyHttpClient() as unknown as HttpClient });
+
+            expect(call).toThrow(ArgumentValidationError);
+            expect(call).toThrow('another copy of apify-client');
+            expect(() =>
+                otherCopy.ApifyClient.withCustomHttpClient({ httpClient: new OtherCopyHttpClient() }),
+            ).not.toThrow();
         });
 
         test('rejects options that configure the default client', () => {

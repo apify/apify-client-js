@@ -809,6 +809,18 @@ export abstract class HttpClient {
     }
 }
 
+// A registered symbol is shared by every copy of the client, unlike the `HttpClient` class itself.
+const HTTP_CLIENT_BRAND = Symbol.for('apify-client.HttpClient');
+Object.defineProperty(HttpClient.prototype, HTTP_CLIENT_BRAND, { value: true });
+
+/**
+ * Whether the value is an `HttpClient` from another copy of apify-client, which fails `instanceof HttpClient` here.
+ * @internal
+ */
+export function isHttpClientFromAnotherCopy(value: unknown): boolean {
+    return typeof value === 'object' && value !== null && !(value instanceof HttpClient) && HTTP_CLIENT_BRAND in value;
+}
+
 /**
  * Looks a header up by name, compared case-insensitively.
  */
