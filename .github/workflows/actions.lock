@@ -24,7 +24,10 @@ workflows:
     '.github/workflows/factory_review.yaml':
         - 'apify/actions@v1.9.0'
     '.github/workflows/pre_release.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
         - 'apify/actions@v1.9.0'
+        - 'damianreeves/write-file-action@master'
         - 'lewagon/wait-on-check-action@v1.9.1'
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v7.0.1'
