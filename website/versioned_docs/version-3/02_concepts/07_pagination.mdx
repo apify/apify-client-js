@@ -1,0 +1,52 @@
+---
+id: pagination
+title: Pagination
+sidebar_label: Pagination
+description: 'Paginate through large result sets with single-page calls or async iteration in the Apify API client for JavaScript.'
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import ApiLink from '@theme/ApiLink';
+
+import PaginationExample from '!!raw-loader!./code/07_pagination.ts';
+import IterateCollectionExample from '!!raw-loader!./code/07_iterate_collection.ts';
+import IterateItemsExample from '!!raw-loader!./code/07_iterate_items.ts';
+
+Most methods named `list()` or `listSomething()` in the Apify client resolve to a <ApiLink to="interface/PaginatedList">`PaginatedList`</ApiLink>. All such pages share a consistent interface for working with paginated data and expose the following fields:
+
+- `items` - The main results you're looking for.
+- `total` - The total number of items available.
+- `offset` - The starting point of the current page.
+- `count` - The number of items in the current page. On a page of dataset items, the number of dataset rows the API scanned for it, which filters can leave above the items returned.
+- `limit` - The maximum number of items per page.
+- `desc` - Whether the items are sorted in descending order.
+
+Some methods paginate differently. <ApiLink to="class/KeyValueStoreClient#listKeys">`KeyValueStoreClient.listKeys()`</ApiLink> pages by key: to fetch the next page, pass its `nextExclusiveStartKey` value back as the `exclusiveStartKey` option. <ApiLink to="class/RequestQueueClient#listRequests">`RequestQueueClient.listRequests()`</ApiLink> pages by cursor: pass its `nextCursor` value back as the `cursor` option. <ApiLink to="class/RequestQueueClient#listHead">`listHead()`</ApiLink> returns only the first requests of the queue. <ApiLink to="class/StoreCollectionClient#search">`StoreCollectionClient.search()`</ApiLink> returns only the Actors that match a query best, 100 at most, and has no next page. Regardless, the primary results are always stored under the `items` field, and the `limit` option controls the number of results returned.
+
+The following example shows how to fetch one page of dataset items:
+
+<CodeBlock className="language-ts">
+    {PaginationExample}
+</CodeBlock>
+
+A single call returns at most one page, and the API can cap how many items that page holds. To go through a whole collection, iterate it instead.
+
+## Async iteration
+
+The promise that a paginated method returns is also an async iterable. Iterating it with `for await` fetches as many pages as needed to yield every item matching the options, so you don't need to manage offsets, limits, or cursors yourself. The `limit` option caps the total, and `chunkSize` caps the number of items per API call. Without `chunkSize`, each call gets the API's default page size, capped by `limit`. Dataset items have no default limit, so iterating `listItems()` without `chunkSize` loads the whole dataset, or all `limit` items, in one response. To iterate a large dataset, pass `chunkSize`. <ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink> yields whole pages of requests.
+
+The following example iterates over every Actor owned by the current user with a collection client's `list()` method:
+
+<CodeBlock className="language-ts">
+    {IterateCollectionExample}
+</CodeBlock>
+
+The next example iterates dataset items past a given offset:
+
+<CodeBlock className="language-ts">
+    {IterateItemsExample}
+</CodeBlock>
+
+The API applies `offset` and `limit` of `listItems()` to the dataset's rows before `clean`, `skipEmpty`, `skipHidden` and `unwind` reshape them. With any of those options set, a page can hold fewer or more items than the rows it covered, so iteration can yield fewer or more than `limit` items, each of them once.
+
+To read the items of a run that's still going, use <ApiLink to="class/RunClient#iterateDatasetItems">`RunClient.iterateDatasetItems()`</ApiLink>. Its `offset` and `limit` also count dataset rows. For details, see [Retrieve Actor data](../03_guides/03_retrieve_actor_data.mdx#read-items-while-the-run-is-going).
