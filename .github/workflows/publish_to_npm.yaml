@@ -11,9 +11,10 @@ on:
                 description: NPM dist-tag
                 required: true
                 type: choice
-                default: latest
+                default: latest-v2
                 options:
                     - latest
+                    - latest-v2
                     - next-v2
 
 permissions:
@@ -49,7 +50,7 @@ jobs:
             - name: Install pnpm and dependencies
               uses: apify/actions/pnpm-install@v1.6.1
             - name: Check version consistency and bump pre-release version (pre-release tags only)
-              if: ${{ inputs.tag != 'latest' }}
+              if: ${{ !startsWith(inputs.tag, 'latest') }}
               run: node ./.github/scripts/before-beta-release.js
             - name: Build module
               run: pnpm build

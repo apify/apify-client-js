@@ -112,4 +112,4 @@ jobs:
               uses: apify/actions/execute-workflow@v1.6.1
               with:
                   workflow: publish_to_npm.yaml
-                  inputs: '{ "ref": "${{ needs.update_changelog.outputs.changelog_commitish }}", "tag": "latest" }'
+                  inputs: '{ "ref": "${{ needs.update_changelog.outputs.changelog_commitish }}", "tag": "latest-v2" }'
