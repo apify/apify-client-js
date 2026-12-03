@@ -12,6 +12,9 @@ workflows:
         - 'oven-sh/setup-bun@v2.2.0'
         - 'peter-evans/create-or-update-comment@v5.0.0'
         - 'peter-evans/find-comment@v4.0.0'
+    '.github/workflows/check_actions_lock.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/configure-pages@v6.0.0'
@@ -22,9 +25,12 @@ workflows:
         - 'actions/upload-pages-artifact@v5.0.0'
         - 'apify/actions@v1.9.0'
     '.github/workflows/factory_review.yaml':
-        - 'apify/actions@v1.9.0'
+        - 'apify/actions@v1.10.0'
     '.github/workflows/pre_release.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
         - 'apify/actions@v1.9.0'
+        - 'damianreeves/write-file-action@master'
         - 'lewagon/wait-on-check-action@v1.9.1'
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v7.0.1'
@@ -116,6 +122,11 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+    'apify/actions@v1.10.0':
+        ref: 'v1.10.0'
+        commit: 'sha1-62f09e2456d6bfab33891dc37a604c67aeb98298'
+        owner_id: 24586296
+        repo_id: 1238646352
     'apify/actions@v1.9.0':
         ref: 'v1.9.0'
         commit: 'sha1-994a3e5ec79a5575ac4d81365bab7549c9687c32'
@@ -139,6 +150,11 @@ dependencies:
         commit: 'sha1-22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
         owner_id: 42048915
         repo_id: 356423100
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'lewagon/wait-on-check-action@v1.9.1':
         ref: 'v1.9.1'
         commit: 'sha1-369769072fe522a3a8a85c03c96af1e5242a1994'
