@@ -1,0 +1,5 @@
+{
+  "denyGlobs": [
+    "src/generated/**"
+  ]
+}
