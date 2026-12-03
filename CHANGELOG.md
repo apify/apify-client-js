@@ -3,10 +3,92 @@
 All notable changes to this project will be documented in this file.
 
 <!-- git-cliff-unreleased-start -->
-## 2.25.1 - **not yet released**
-
 
 <!-- git-cliff-unreleased-end -->
+
+## [3.0.0](https://github.com/apify/apify-client-js/releases/tag/v3.0.0) (2026-12-03)
+
+### 🚀 Features
+
+- [**breaking**] Generate all output models from the OpenAPI spec (#985) ([cc054bf](https://github.com/apify/apify-client-js/commit/cc054bf3429f6ea4f9afa0c4c1606c3127341644)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Validate API responses with zod schemas generated from the OpenAPI spec (#1016) ([118f359](https://github.com/apify/apify-client-js/commit/118f359be70bfb7381aec40af2041f0e049edd48)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Add ApifyApiError subclasses grouped by HTTP status (#1041) ([e9ff0eb](https://github.com/apify/apify-client-js/commit/e9ff0ebd335ff1d201dcb7b6c9f9cadbd6c7895a)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Normalize URL fields in responses (#1045) ([39bdf71](https://github.com/apify/apify-client-js/commit/39bdf711c6a10c84f0822eb8f36f3ce7484883ca)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Expose the timeout tiers on the public API (#1046) ([e50bf2e](https://github.com/apify/apify-client-js/commit/e50bf2e4af31cdec72982a51664132bd7b7f19fa)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Make the client's own code runtime-independent (#1052) ([511191e](https://github.com/apify/apify-client-js/commit/511191e8d57a3f1a470bbe5a31fb05298cb48c8e)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Make request-body compression configurable (#1065) ([7878800](https://github.com/apify/apify-client-js/commit/7878800b0c56d15d774ca68dd44da0146a84cbb2)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Allow passing a custom HTTP client to ApifyClient (#1058) ([ac2fe94](https://github.com/apify/apify-client-js/commit/ac2fe9448e5d6d8a63d7128eda90d2a792f70205)) by [@vdusek](https://github.com/vdusek)
+- Accept an AbortSignal in resource-client methods (#1081) ([eba2a21](https://github.com/apify/apify-client-js/commit/eba2a21cc6ecd39c6eecc5074f6ad803360d3c49)) by [@vdusek](https://github.com/vdusek)
+- Accept the /v2 API version path in baseUrl and publicBaseUrl (#1077) ([a7be6fe](https://github.com/apify/apify-client-js/commit/a7be6fe8f359fef07a21ccb1fcddc32e0a51230c)) by [@vdusek](https://github.com/vdusek)
+- Allow `format` parameter in `dataset.createItemsPublicUrl` ([#1100](https://github.com/apify/apify-client-js/pull/1100)) ([bcf5cf5](https://github.com/apify/apify-client-js/commit/bcf5cf5eb906ea3fd29ac7b5ca13d040e128ef85)) by [@gullmar](https://github.com/gullmar)
+- [**breaking**] Type Actor input as plain objects, arrays of them, or raw bytes ([#1099](https://github.com/apify/apify-client-js/pull/1099)) ([6f4eb0e](https://github.com/apify/apify-client-js/commit/6f4eb0e23d018a7140f0689a2a690470c3cbd2ba)) by [@vdusek](https://github.com/vdusek), closes [#1054](https://github.com/apify/apify-client-js/issues/1054)
+- Add live iteration over a run's dataset items ([#1085](https://github.com/apify/apify-client-js/pull/1085)) ([f3ab011](https://github.com/apify/apify-client-js/commit/f3ab01163e56883a80a236a93756aead53c10684)) by [@vdusek](https://github.com/vdusek), closes [#1073](https://github.com/apify/apify-client-js/issues/1073)
+- Retry starting a run on memory and concurrent-runs limits ([#1091](https://github.com/apify/apify-client-js/pull/1091)) ([d7c70ca](https://github.com/apify/apify-client-js/commit/d7c70ca27c97a7b3b49d6a5cf5012f35f396c890)) by [@vdusek](https://github.com/vdusek), closes [#1074](https://github.com/apify/apify-client-js/issues/1074)
+- Add `pricingInfos` and `exampleRunInput` to `ActorUpdateOptions` ([#1144](https://github.com/apify/apify-client-js/pull/1144)) ([f62ab4a](https://github.com/apify/apify-client-js/commit/f62ab4aa0da1b344957780a9f3abcdf9da10281e)) by [@vdusek](https://github.com/vdusek), closes [#1133](https://github.com/apify/apify-client-js/issues/1133)
+- Add `chunkSize` to the `listRequests()` and `listKeys()` iterators ([#1142](https://github.com/apify/apify-client-js/pull/1142)) ([2d61192](https://github.com/apify/apify-client-js/commit/2d61192c54b04e07cd1d2e641309eaa473319c37)) by [@vdusek](https://github.com/vdusek), closes [#1130](https://github.com/apify/apify-client-js/issues/1130), [#1131](https://github.com/apify/apify-client-js/issues/1131)
+- Add `contentEncoding` to `kvs.setRecord()` for pre-compressed values ([#1140](https://github.com/apify/apify-client-js/pull/1140)) ([52dc225](https://github.com/apify/apify-client-js/commit/52dc225b5fb1fc1d7c1be94a2fb94f575971e74a)) by [@vdusek](https://github.com/vdusek), closes [#1128](https://github.com/apify/apify-client-js/issues/1128)
+- Add a common `ApifyClientError` base class ([#1145](https://github.com/apify/apify-client-js/pull/1145)) ([8fb92d9](https://github.com/apify/apify-client-js/commit/8fb92d9a7a02e3c560fb0e7e17821f9ecffd8f2c)) by [@vdusek](https://github.com/vdusek), closes [#1134](https://github.com/apify/apify-client-js/issues/1134)
+- Add `dataset.streamItems()` for streamed dataset export ([#1139](https://github.com/apify/apify-client-js/pull/1139)) ([530463a](https://github.com/apify/apify-client-js/commit/530463a685a6be4f6471eb975f88a3e2ebbf581a)) by [@vdusek](https://github.com/vdusek), closes [#1127](https://github.com/apify/apify-client-js/issues/1127)
+- Add `buffer` option to `log.get()` ([#1141](https://github.com/apify/apify-client-js/pull/1141)) ([10fd8d7](https://github.com/apify/apify-client-js/commit/10fd8d7a60dc621be13514be765266b47191f018)) by [@vdusek](https://github.com/vdusek), closes [#1129](https://github.com/apify/apify-client-js/issues/1129)
+- Add `stream` option to `downloadItems()` ([#1152](https://github.com/apify/apify-client-js/pull/1152)) ([39e2313](https://github.com/apify/apify-client-js/commit/39e2313425fed8c7d04505e4162bd8332ab5c9de)) by [@vdusek](https://github.com/vdusek), closes [#1127](https://github.com/apify/apify-client-js/issues/1127)
+- Retry requests whose `Blob` body can be re-read ([#1143](https://github.com/apify/apify-client-js/pull/1143)) ([e080b5a](https://github.com/apify/apify-client-js/commit/e080b5ae3788e95597633f2096a22b8347e954a0)) by [@vdusek](https://github.com/vdusek), closes [#1132](https://github.com/apify/apify-client-js/issues/1132)
+- Allow passing X-Actor-Request-ID via charge() method ([#1162](https://github.com/apify/apify-client-js/pull/1162)) ([f821cde](https://github.com/apify/apify-client-js/commit/f821cde7f3f906d4b91266230c10cbaa07bb1487)) by [@janbuchar](https://github.com/janbuchar)
+- Add new API fields to the build, webhook, schedule and Actor standby models ([#1178](https://github.com/apify/apify-client-js/pull/1178)) ([f929fac](https://github.com/apify/apify-client-js/commit/f929fac492bd0aff6856c869d3b6eba30e2779d4)) by [@apify-service-account](https://github.com/apify-service-account)
+- Add Server Actor tenancy ([#1176](https://github.com/apify/apify-client-js/pull/1176)) ([5dcfdb6](https://github.com/apify/apify-client-js/commit/5dcfdb6c49e3d64e84ea92173fb1a979644e57ab)) by [@janbuchar](https://github.com/janbuchar)
+- [**breaking**] Report scanned rows as `count` on `dataset.listItems()` pages ([#1187](https://github.com/apify/apify-client-js/pull/1187)) ([ebb65fb](https://github.com/apify/apify-client-js/commit/ebb65fb0836b1116230a91521922be309e1f9518)) by [@vdusek](https://github.com/vdusek), closes [#1182](https://github.com/apify/apify-client-js/issues/1182)
+- Add Server Actor support (formerly Actor Standby) ([#1179](https://github.com/apify/apify-client-js/pull/1179)) ([2403de9](https://github.com/apify/apify-client-js/commit/2403de9ef847a15a50c02711b44c378c076ef00d)) by [@vdusek](https://github.com/vdusek), closes [#1159](https://github.com/apify/apify-client-js/issues/1159)
+- Add `actorPath` to Actor version models ([#1201](https://github.com/apify/apify-client-js/pull/1201)) ([eaac4aa](https://github.com/apify/apify-client-js/commit/eaac4aafdf86f3632c4855ca722e56149f1c92ed)) by [@apify-service-account](https://github.com/apify-service-account)
+- Add `actorPath` to multi-file and zip Actor version types ([#1157](https://github.com/apify/apify-client-js/pull/1157)) ([11db07c](https://github.com/apify/apify-client-js/commit/11db07cfe8126b4a922ef0292ffa047ea05d9a7f)) by [@DaveHanns](https://github.com/DaveHanns)
+- Add zstd request body compression ([#1200](https://github.com/apify/apify-client-js/pull/1200)) ([0e1932b](https://github.com/apify/apify-client-js/commit/0e1932b283087762f8f8c3fc05d0a8a2712b8eea)) by [@Pijukatel](https://github.com/Pijukatel)
+- [**breaking**] Send requests through fetch by default ([#1238](https://github.com/apify/apify-client-js/pull/1238)) ([a2890bc](https://github.com/apify/apify-client-js/commit/a2890bc34afa2bc6d2ed3b8fb8fa19d26d61a3e2)) by [@B4nan](https://github.com/B4nan), closes [#1165](https://github.com/apify/apify-client-js/issues/1165)
+- [**breaking**] Return web streams and Uint8Array bytes in every runtime ([#1242](https://github.com/apify/apify-client-js/pull/1242)) ([09026cb](https://github.com/apify/apify-client-js/commit/09026cb77a2fb5943c8202e2f644aa24a60bb0e7)) by [@B4nan](https://github.com/B4nan), closes [#1154](https://github.com/apify/apify-client-js/issues/1154)
+- Accept a web ReadableStream as a request body ([#1247](https://github.com/apify/apify-client-js/pull/1247)) ([3994154](https://github.com/apify/apify-client-js/commit/3994154d0baac7b775dd191dc74f192d48287e73)) by [@B4nan](https://github.com/B4nan)
+- [**breaking**] Split Store search from the Store listing ([#1267](https://github.com/apify/apify-client-js/pull/1267)) ([ce49bd5](https://github.com/apify/apify-client-js/commit/ce49bd5072b391080f91bde9bb82550bf7c8a585)) by [@Pijukatel](https://github.com/Pijukatel)
+- Redirect run logs in `TaskClient.call()` ([#1237](https://github.com/apify/apify-client-js/pull/1237)) ([8bdd7f8](https://github.com/apify/apify-client-js/commit/8bdd7f8863a683e6e3ae360e35bcd36fc3795090)) by [@Pijukatel](https://github.com/Pijukatel)
+- [**breaking**] Replace `fromStart` with `since` in streamed logs and reopen closed streams ([#1263](https://github.com/apify/apify-client-js/pull/1263)) ([8894830](https://github.com/apify/apify-client-js/commit/889483092c1dd0e216902186d3d74d5953564215)) by [@Pijukatel](https://github.com/Pijukatel), closes [#1262](https://github.com/apify/apify-client-js/issues/1262)
+
+### 🐛 Bug Fixes
+
+- Prevent path traversal by sanitizing URLs (#1011) ([1967561](https://github.com/apify/apify-client-js/commit/196756133f40a6054a483ff3abb7cc0c58c9f7ee)) by [@barjin](https://github.com/barjin)
+- [**breaking**] Correct Actor version, enum and setRecord input types (#1049) ([b7b98c4](https://github.com/apify/apify-client-js/commit/b7b98c46f74d65dcd29789b85b46e8bed6416d61)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Throw on ambiguous 404s instead of resolving to undefined (#1042) ([58d18f2](https://github.com/apify/apify-client-js/commit/58d18f2cfc2f713057ca3bd832a20aa8c152a146)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Type the Actor run input on ActorClient and RunClient (#1040) ([a7ce30c](https://github.com/apify/apify-client-js/commit/a7ce30c12f6ae4e5a1974b947447e752e1795749)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Bump proxy-agent to v8 to remove the url.parse() deprecation warning (#1050) ([0a73a63](https://github.com/apify/apify-client-js/commit/0a73a63b09dfebccdeeed4bfd50e17d78f88bf3e)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Keep pagination iterators advancing past fully filtered pages (#1044) ([ac7dd23](https://github.com/apify/apify-client-js/commit/ac7dd237e25fef1bb1c75bad4e0b27daede5d25d)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Convert date fields through the zod schemas instead of the *At suffix heuristic (#1060) ([61d07b0](https://github.com/apify/apify-client-js/commit/61d07b0058a3d97becf4b69a711d3332015e1802)) by [@vdusek](https://github.com/vdusek)
+- Carry the API error body of a failed streaming request (#1055) ([ba48ad4](https://github.com/apify/apify-client-js/commit/ba48ad43e586531b79476a0295d125a7699fdf5b)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Narrow `pushItems()` to the item shapes the API actually accepts (#1066) ([5aabe54](https://github.com/apify/apify-client-js/commit/5aabe547c48ee16e88f0225daa58e5d7ec5e0a7f)) by [@barjin](https://github.com/barjin)
+- Add missing `readme` field to `Profile` model ([#1110](https://github.com/apify/apify-client-js/pull/1110)) ([d530997](https://github.com/apify/apify-client-js/commit/d530997515e204a4c523390e1cfc9421649faf86)) by [@apify-service-account](https://github.com/apify-service-account)
+- Page offset iterators past the first page's total ([#1125](https://github.com/apify/apify-client-js/pull/1125)) ([9cd54be](https://github.com/apify/apify-client-js/commit/9cd54be449614e860276e27dfe2bcd75df4ff348)) by [@vdusek](https://github.com/vdusek), closes [#1117](https://github.com/apify/apify-client-js/issues/1117)
+- Bound StreamedLog.stop() when the log stream is quiet ([#1123](https://github.com/apify/apify-client-js/pull/1123)) ([762d34c](https://github.com/apify/apify-client-js/commit/762d34cffe187122b27b21afbee40226256b97aa)) by [@vdusek](https://github.com/vdusek), closes [#1116](https://github.com/apify/apify-client-js/issues/1116)
+- Stop waitForFinish() polling a job that keeps returning 404 ([#1124](https://github.com/apify/apify-client-js/pull/1124)) ([510823e](https://github.com/apify/apify-client-js/commit/510823e1f4b96c34b6d1392ea19749430c67c0d8)) by [@vdusek](https://github.com/vdusek), closes [#1115](https://github.com/apify/apify-client-js/issues/1115)
+- Redirect the run log when the first log stream comes back empty ([#1105](https://github.com/apify/apify-client-js/pull/1105)) ([b79b5e5](https://github.com/apify/apify-client-js/commit/b79b5e58683952b73832e3c0e0ba5db160cf73eb)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Throw ApifyApiError for error responses whose body fails to parse ([#1146](https://github.com/apify/apify-client-js/pull/1146)) ([1d52152](https://github.com/apify/apify-client-js/commit/1d5215253a6008270f21640e131a8687677f04fb)) by [@vdusek](https://github.com/vdusek), closes [#1135](https://github.com/apify/apify-client-js/issues/1135)
+- Accept null in restartOnError, isOneTimeEvent and buildTag and add new error types ([#1167](https://github.com/apify/apify-client-js/pull/1167)) ([d935197](https://github.com/apify/apify-client-js/commit/d93519790ccbc9dc8963674c1dce9bda4b822b96)) by [@apify-service-account](https://github.com/apify-service-account)
+- Reject non-positive `expiresInSecs` in signed public URLs ([#1188](https://github.com/apify/apify-client-js/pull/1188)) ([3bb5859](https://github.com/apify/apify-client-js/commit/3bb58591d06bae40439576fc4870ba9d7e86c588)) by [@vdusek](https://github.com/vdusek), closes [#1183](https://github.com/apify/apify-client-js/issues/1183)
+- Pause between `waitForFinish` polls of a job that is still running ([#1189](https://github.com/apify/apify-client-js/pull/1189)) ([be6fb69](https://github.com/apify/apify-client-js/commit/be6fb696c7808003a6bd71d1ba72f48ff49718f2)) by [@vdusek](https://github.com/vdusek), closes [#1184](https://github.com/apify/apify-client-js/issues/1184)
+- Do not follow redirects of Server Actor requests in the browser ([#1232](https://github.com/apify/apify-client-js/pull/1232)) ([c48ec3d](https://github.com/apify/apify-client-js/commit/c48ec3da123cee1821182a273bcbe78442ef67bc)) by [@B4nan](https://github.com/B4nan)
+
+### 🚜 Refactor
+
+- [**breaking**] Validate arguments with zod instead of ow (#986) ([b8fafd9](https://github.com/apify/apify-client-js/commit/b8fafd99b109d2b96a6fa9847859f0245cf19c5e)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Convert to native ESM (#1015) ([589a3a7](https://github.com/apify/apify-client-js/commit/589a3a7602f66b911b60698d8e096d12fe32081a)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Remove all deprecated options (#1039) ([d4545d2](https://github.com/apify/apify-client-js/commit/d4545d2081ba72516356e42b16272df0589074d6)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Drop the underscore prefix from non-public members (#1059) ([160fdb2](https://github.com/apify/apify-client-js/commit/160fdb207af6dfc21b724c1b912e0a4a37205aa0)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Drop deprecated top-level restartOnError from ActorUpdateOptions ([#1122](https://github.com/apify/apify-client-js/pull/1122)) ([0ba2a7e](https://github.com/apify/apify-client-js/commit/0ba2a7e6704a0a2d86ebaf58d87c32f52b0fb8b2)) by [@vdusek](https://github.com/vdusek), closes [#1119](https://github.com/apify/apify-client-js/issues/1119)
+- [**breaking**] Narrow dataset unwind option to string[] ([#1121](https://github.com/apify/apify-client-js/pull/1121)) ([5a379c3](https://github.com/apify/apify-client-js/commit/5a379c32312ac338602dd6f7913f8b499078aad7)) by [@vdusek](https://github.com/vdusek), closes [#1118](https://github.com/apify/apify-client-js/issues/1118)
+- [**breaking**] Align model names with the OpenAPI schemas ([#1107](https://github.com/apify/apify-client-js/pull/1107)) ([1bb919d](https://github.com/apify/apify-client-js/commit/1bb919d18240c4064eb6071e06730f98e1882627)) by [@vdusek](https://github.com/vdusek), closes [#644](https://github.com/apify/apify-client-js/issues/644), [#1106](https://github.com/apify/apify-client-js/issues/1106)
+- [**breaking**] Remove `disableRedirect` from `getRecord()` ([#1270](https://github.com/apify/apify-client-js/pull/1270)) ([ff4361b](https://github.com/apify/apify-client-js/commit/ff4361bb0366106a3e6136e66197498f44b0fbd2)) by [@barjin](https://github.com/barjin)
+
+### ⚡ Performance
+
+- Skip request-body compression for already-compressed content types (#1053) ([c709586](https://github.com/apify/apify-client-js/commit/c709586c600a93f3f3f510ba0ce0b0721dcae0b2)) by [@vdusek](https://github.com/vdusek)
+- [**breaking**] Serialize requests once in batchAddRequests (#1051) ([bddfd7f](https://github.com/apify/apify-client-js/commit/bddfd7fecaf5b0bd3ac166d11af4eb47f61cef9b)) by [@vdusek](https://github.com/vdusek)
+
+### ⚙️ Miscellaneous Tasks
+
+- [**breaking**] Require Node.js 22 or newer (#984) ([97e7720](https://github.com/apify/apify-client-js/commit/97e7720ad48f0a9681fa5eb81fc482c6c797992a)) by [@vdusek](https://github.com/vdusek)
+
 ## [2.25.0](https://github.com/apify/apify-client-js/releases/tag/v2.25.0) (2026-08-11)
 
 ### 🚀 Features

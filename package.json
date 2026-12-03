@@ -1,6 +1,6 @@
 {
     "name": "apify-client",
-    "version": "2.25.1",
+    "version": "3.0.0",
     "description": "Apify API client for JavaScript",
     "engines": {
         "node": ">=22.15.0"
