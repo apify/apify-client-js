@@ -10845,7 +10845,7 @@
                                 "summary": [
                                     {
                                         "kind": "text",
-                                        "text": "Generates a public URL for accessing dataset items.\n\nIf the client has permission to access the dataset's URL signing key,\nthe URL will include a cryptographic signature allowing access without authentication.\nThis is useful for sharing dataset results with external services or users."
+                                        "text": "Generates a public URL for accessing dataset items.\n\nIf the client has permission to access the dataset's URL signing key,\nthe URL will include a cryptographic signature allowing access without authentication.\nThis is useful for sharing dataset results with external services or users.\n\nThe signature grants read access to all items in the dataset until it expires. The list options are\nadded to the URL as plain query parameters that are not covered by the signature, so they only set the\ndefault shape of the response; anyone holding the URL can change or remove them."
                                     }
                                 ],
                                 "blockTags": [
@@ -10863,7 +10863,7 @@
                                         "content": [
                                             {
                                                 "kind": "code",
-                                                "text": "```javascript\n// Create a URL that expires in 1 hour with specific fields\nconst url = await client.dataset('my-dataset').createItemsPublicUrl({\n  expiresInSecs: 3600,\n  fields: ['url', 'title'],\n  limit: 100\n});\nconsole.log(`Share this URL: ${url}`);\n\n// Create a permanent public URL for clean items only\nconst url = await client.dataset('my-dataset').createItemsPublicUrl({\n  clean: true,\n  skipEmpty: true\n});\n```"
+                                                "text": "```javascript\n// Create a URL that expires in 1 hour and returns only the given fields by default.\n// The URL still grants access to the whole dataset until it expires.\nconst url = await client.dataset('my-dataset').createItemsPublicUrl({\n  expiresInSecs: 3600,\n  fields: ['url', 'title'],\n  limit: 100\n});\n\n// Create a URL that never expires and returns clean items by default\nconst permanentUrl = await client.dataset('my-dataset').createItemsPublicUrl({\n  clean: true,\n  skipEmpty: true\n});\n```"
                                             }
                                         ]
                                     }
@@ -13654,7 +13654,7 @@
                                 "summary": [
                                     {
                                         "kind": "text",
-                                        "text": "Generates a public URL for accessing the list of keys in the key-value store.\n\nIf the client has permission to access the key-value store's URL signing key,\nthe URL will include a cryptographic signature which allows access without authentication."
+                                        "text": "Generates a public URL for accessing the list of keys in the key-value store.\n\nIf the client has permission to access the key-value store's URL signing key,\nthe URL will include a cryptographic signature which allows access without authentication.\n\nThe signature grants access to the list of all keys in the store until it expires. The list options are\nadded to the URL as plain query parameters that are not covered by the signature, so they only set the\ndefault shape of the response; anyone holding the URL can change or remove them."
                                     }
                                 ],
                                 "blockTags": [
@@ -13672,7 +13672,7 @@
                                         "content": [
                                             {
                                                 "kind": "code",
-                                                "text": "```javascript\n// Create a URL that expires in 1 hour\nconst url = await client.keyValueStore('my-store').createKeysPublicUrl({\n  expiresInSecs: 3600,\n  prefix: 'image-'\n});\nconsole.log(`Share this URL: ${url}`);\n```"
+                                                "text": "```javascript\n// Create a URL that expires in 1 hour and lists keys starting with `image-` by default.\n// The URL still grants access to the list of all keys until it expires.\nconst url = await client.keyValueStore('my-store').createKeysPublicUrl({\n  expiresInSecs: 3600,\n  prefix: 'image-'\n});\n```"
                                             }
                                         ]
                                     }

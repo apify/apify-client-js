@@ -434,6 +434,10 @@ export class DatasetClient<
      * the URL will include a cryptographic signature allowing access without authentication.
      * This is useful for sharing dataset results with external services or users.
      *
+     * The signature grants read access to all items in the dataset until it expires. The list options are
+     * added to the URL as plain query parameters that are not covered by the signature, so they only set the
+     * default shape of the response; anyone holding the URL can change or remove them.
+     *
      * @param options - URL generation options (extends all options from {@link listItems})
      * @param options.expiresInSecs - Number of seconds until the signed URL expires. Must be positive. If omitted, the URL
      * never expires.
@@ -446,16 +450,16 @@ export class DatasetClient<
      *
      * @example
      * ```javascript
-     * // Create a URL that expires in 1 hour with specific fields
+     * // Create a URL that expires in 1 hour and returns only the given fields by default.
+     * // The URL still grants access to the whole dataset until it expires.
      * const url = await client.dataset('my-dataset').createItemsPublicUrl({
      *   expiresInSecs: 3600,
      *   fields: ['url', 'title'],
      *   limit: 100
      * });
-     * console.log(`Share this URL: ${url}`);
      *
-     * // Create a permanent public URL for clean items only
-     * const url = await client.dataset('my-dataset').createItemsPublicUrl({
+     * // Create a URL that never expires and returns clean items by default
+     * const permanentUrl = await client.dataset('my-dataset').createItemsPublicUrl({
      *   clean: true,
      *   skipEmpty: true
      * });

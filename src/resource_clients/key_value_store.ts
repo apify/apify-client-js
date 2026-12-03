@@ -297,6 +297,10 @@ export class KeyValueStoreClient extends ResourceClient {
      * If the client has permission to access the key-value store's URL signing key,
      * the URL will include a cryptographic signature which allows access without authentication.
      *
+     * The signature grants access to the list of all keys in the store until it expires. The list options are
+     * added to the URL as plain query parameters that are not covered by the signature, so they only set the
+     * default shape of the response; anyone holding the URL can change or remove them.
+     *
      * @param options - URL generation options (extends all options from {@link listKeys})
      * @param options.expiresInSecs - Number of seconds until the signed URL expires. Must be positive. If omitted, the URL
      * never expires.
@@ -307,12 +311,12 @@ export class KeyValueStoreClient extends ResourceClient {
      *
      * @example
      * ```javascript
-     * // Create a URL that expires in 1 hour
+     * // Create a URL that expires in 1 hour and lists keys starting with `image-` by default.
+     * // The URL still grants access to the list of all keys until it expires.
      * const url = await client.keyValueStore('my-store').createKeysPublicUrl({
      *   expiresInSecs: 3600,
      *   prefix: 'image-'
      * });
-     * console.log(`Share this URL: ${url}`);
      * ```
      * @since Added in 2.13.0
      */
