@@ -594,6 +594,7 @@ export class ActorClient extends ResourceClient {
      *     params: { q: 'apify' },
      * });
      * ```
+     * @since Added in 3.0.0
      */
     server(): ActorServerClient {
         this.#serverClient ??= new ActorServerClient({

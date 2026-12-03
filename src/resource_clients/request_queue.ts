@@ -985,6 +985,7 @@ export interface RequestQueueClientListRequestsOptions extends TimeoutOptions {
      * fetches requests in chunks of this size and yields them one by one, until `limit` is reached or the RQ is
      * exhausted. Awaiting the call returns only the first chunk. Without it, the API's default page size
      * applies.
+     * @since Added in 3.0.0
      */
     chunkSize?: number;
     /**

@@ -169,6 +169,7 @@ export interface LogOptions extends TimeoutOptions {
 
 /**
  * Options for {@link LogClient.get}.
+ * @since Added in 3.0.0
  */
 export interface LogGetOptions extends LogOptions {
     /**
@@ -250,6 +251,7 @@ export class StreamedLog {
 
     /**
      * The timestamp of the last redirected log message, or `undefined` if nothing has been redirected yet.
+     * @since Added in 3.0.0
      */
     get lastRedirectedAt(): Date | undefined {
         return this.#lastRedirectedAt;
@@ -488,6 +490,7 @@ export interface StreamedLogOptions {
     /**
      * Redirect only the log messages logged at this time or later. By default, the whole log is redirected.
      * Redirecting only the recent messages can be useful for long-running Actors, such as Server Actors.
+     * @since Added in 3.0.0
      */
     since?: Date;
     /** Ends the log stream once it aborts. */
