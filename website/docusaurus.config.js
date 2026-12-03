@@ -126,8 +126,9 @@ module.exports = {
                     relativePaths: false,
                     excludeRoutes: [
                         '/api/client/js/',
-                        '/api/client/js/reference/2.*/**',
-                        '/api/client/js/reference/2.*',
+                        ...versions
+                            .slice(1)
+                            .flatMap((version) => [`/api/client/js/reference/${version}/**`, `/api/client/js/reference/${version}`]),
                         '/api/client/js/reference/next/**',
                         '/api/client/js/reference/next',
                     ],
