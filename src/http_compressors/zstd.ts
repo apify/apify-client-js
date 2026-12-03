@@ -32,6 +32,7 @@ const optionsSchema = z.strictObject({
  *
  * const client = new ApifyClient({ token: 'my-token', compression: new ZstdHttpCompressor({ quality: 19 }) });
  * ```
+ * @since Added in 3.0.0
  */
 export class ZstdHttpCompressor implements HttpCompressor {
     readonly contentEncoding = 'zstd';
@@ -54,6 +55,7 @@ export class ZstdHttpCompressor implements HttpCompressor {
 
 /**
  * Options for {@link ZstdHttpCompressor}.
+ * @since Added in 3.0.0
  */
 export interface ZstdHttpCompressorOptions {
     /**

@@ -587,6 +587,7 @@ export interface DatasetClientDownloadItemsOptions extends Omit<DatasetClientLis
     /**
      * If `true`, the items are returned as a web ReadableStream.
      * @default false
+     * @since Added in 3.0.0
      */
     stream?: boolean;
 }
