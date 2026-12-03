@@ -162,7 +162,7 @@ export interface ActorCollectionCreateOptions {
         isEnabled: boolean;
     };
     /**
-     * @since Added in next
+     * @since Added in 2.24.0
      */
     actorPermissionLevel?: ACTOR_PERMISSION_LEVEL;
 }

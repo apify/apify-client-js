@@ -644,13 +644,16 @@ export interface KeyValueClientListKeysOptions extends TimeoutOptions {
      */
     chunkSize?: number;
     exclusiveStartKey?: string;
+    /**
+     * @since Added in 2.12.5
+     */
     collection?: string;
     /**
      * @since Added in 2.12.5
      */
     prefix?: string;
     /**
-     * @since Added in 2.13.0
+     * @since Added in 2.18.0
      */
     signature?: string;
 }

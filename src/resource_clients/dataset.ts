@@ -547,7 +547,7 @@ export interface DatasetClientListItemOptions extends PaginationOptions, Timeout
      */
     view?: string;
     /**
-     * @since Added in 2.13.0
+     * @since Added in 2.18.0
      */
     signature?: string;
 }

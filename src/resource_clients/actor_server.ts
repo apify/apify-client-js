@@ -71,7 +71,7 @@ const requestOptionsSchema = z.strictObject({
  * ```
  *
  * @see https://docs.apify.com/platform/actors/running/standby
- * @since Added in 3.0.0
+ * @since Added in 2.26.0
  */
 export class ActorServerClient extends ResourceClient {
     /**
@@ -293,7 +293,7 @@ export class ActorServerClient extends ResourceClient {
 
 /**
  * Options of {@link ActorServerClient.request}.
- * @since Added in 3.0.0
+ * @since Added in 2.26.0
  */
 export interface ActorServerRequestOptions extends TimeoutOptions {
     /** HTTP method of the request. @default 'GET' */

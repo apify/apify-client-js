@@ -83,6 +83,7 @@ export class ApifyApiError extends ApifyClientError {
 
     /**
      * Additional data provided by the API about the error
+     * @since Added in 2.9.4
      */
     data?: Record<string, unknown>;
 

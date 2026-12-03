@@ -295,6 +295,7 @@ export class ApifyClient {
      *
      * @returns A client for Actor builds collection
      * @see https://docs.apify.com/api/v2/actor-builds-get
+     * @since Added in 2.9.0
      */
     builds(): BuildCollectionClient {
         return new BuildCollectionClient(this.#subClientOptions());
@@ -471,6 +472,7 @@ export class ApifyClient {
      *
      * @returns A client for the run collection
      * @see https://docs.apify.com/api/v2/actor-runs-get
+     * @since Added in 2.9.0
      */
     runs(): RunCollectionClient {
         return new RunCollectionClient({
@@ -656,6 +658,7 @@ export class ApifyClient {
      *
      * @returns A client for the Apify Store
      * @see https://docs.apify.com/api/v2/store-get
+     * @since Added in 2.7.2
      */
     store(): StoreCollectionClient {
         return new StoreCollectionClient(this.#subClientOptions());
