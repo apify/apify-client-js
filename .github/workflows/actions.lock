@@ -132,7 +132,7 @@ dependencies:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
     'apify/actions@feat/since-tags':
         ref: 'feat/since-tags'
-        commit: 'sha1-92b8bacb3979d76012b8f64e8e9ab0e788a47750'
+        commit: 'sha1-ea28921ee23958c3ce2f7da84bc068e38c5dccd7'
         owner_id: 24586296
         repo_id: 1238646352
         uses:
