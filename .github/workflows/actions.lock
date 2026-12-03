@@ -22,9 +22,12 @@ workflows:
         - 'actions/upload-pages-artifact@v5.0.0'
         - 'apify/actions@v1.9.0'
     '.github/workflows/factory_review.yaml':
-        - 'apify/actions@v1.9.0'
+        - 'apify/actions@v1.10.0'
     '.github/workflows/pre_release.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
         - 'apify/actions@v1.9.0'
+        - 'damianreeves/write-file-action@master'
         - 'lewagon/wait-on-check-action@v1.9.1'
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v7.0.1'
@@ -116,6 +119,11 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+    'apify/actions@v1.10.0':
+        ref: 'v1.10.0'
+        commit: 'sha1-62f09e2456d6bfab33891dc37a604c67aeb98298'
+        owner_id: 24586296
+        repo_id: 1238646352
     'apify/actions@v1.9.0':
         ref: 'v1.9.0'
         commit: 'sha1-994a3e5ec79a5575ac4d81365bab7549c9687c32'
