@@ -143,24 +143,45 @@ jobs:
               uses: apify/actions/pnpm-install@v1.9.0
 
             - name: Snapshot the current version
-              run: |
-                  cd website
-                  VERSION=$(jq -r '.version' ../package.json)
-                  export MAJOR=$(echo $VERSION | cut -d. -f1)
-                  # Refresh the current major's snapshot in place; snapshots of older majors are kept
-                  if jq -e --arg v "$MAJOR" 'index($v)' versions.json > /dev/null; then
-                      rm -rf "versioned_docs/version-$MAJOR"
-                      rm -f "versioned_sidebars/version-$MAJOR-sidebars.json"
-                      jq -c --arg v "$MAJOR" 'map(select(. != $v))' versions.json > versions.json.tmp && mv versions.json.tmp versions.json
-                  fi
-                  pnpm exec docusaurus docs:version $MAJOR
-                  pnpm exec docusaurus api:version $MAJOR
-                  cd ..
-                  pnpm format
+              run: bash .github/scripts/snapshot-docs.sh
 
             - name: Commit and push the version snapshot
               uses: apify/actions/signed-commit@v1.9.0
               with:
                   message: 'docs: update docs for ${{ needs.release_metadata.outputs.version_number }} version'
                   pull: '--rebase --autostash'
+                  github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+
+    since-tags:
+        needs: [release_metadata, create_github_release, version-docs]
+        runs-on: ubuntu-latest
+        environment:
+            name: npm
+            deployment: false
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+              with:
+                  ref: ${{ github.event.repository.default_branch }}
+                  token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                  fetch-depth: 0
+
+            - name: Use Node.js
+              uses: actions/setup-node@v7.1.0
+              with:
+                  node-version: 26
+                  check-latest: true
+
+            - name: Install pnpm and dependencies
+              uses: apify/actions/pnpm-install@v1.9.0
+
+            # The published reference is built from the snapshot, so it is refreshed along with the tags.
+            - name: Open a pull request with the @since tags
+              uses: apify/actions/since-tags@feat/since-tags
+              with:
+                  version: ${{ needs.release_metadata.outputs.version_number }}
+                  ref: ${{ needs.release_metadata.outputs.tag_name }}
+                  exclude: src/generated/
+                  before-commit: bash .github/scripts/snapshot-docs.sh
                   github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}

@@ -44,6 +44,7 @@ workflows:
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+        - 'apify/actions@feat/since-tags'
         - 'apify/actions@v1.9.0'
         - 'damianreeves/write-file-action@master'
         - 'softprops/action-gh-release@v3.0.4'
@@ -122,6 +123,21 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+    'apify/actions@62f09e2456d6bfab33891dc37a604c67aeb98298':
+        ref: 'v1.10.0'
+        commit: 'sha1-62f09e2456d6bfab33891dc37a604c67aeb98298'
+        owner_id: 24586296
+        repo_id: 1238646352
+        uses:
+            - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
+    'apify/actions@feat/since-tags':
+        ref: 'feat/since-tags'
+        commit: 'sha1-92b8bacb3979d76012b8f64e8e9ab0e788a47750'
+        owner_id: 24586296
+        repo_id: 1238646352
+        uses:
+            - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
+            - 'apify/actions@62f09e2456d6bfab33891dc37a604c67aeb98298'
     'apify/actions@v1.10.0':
         ref: 'v1.10.0'
         commit: 'sha1-62f09e2456d6bfab33891dc37a604c67aeb98298'
