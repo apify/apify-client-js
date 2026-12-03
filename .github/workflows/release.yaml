@@ -144,7 +144,7 @@ jobs:
 
             # A failure leaves the files untouched, so the snapshot goes ahead without the tags.
             - name: Add @since tags
-              uses: apify/actions/since-tags@feat/since-tags
+              uses: apify/actions/since-tags@v1.11.0
               continue-on-error: true
               with:
                   version: ${{ needs.release_metadata.outputs.version_number }}
