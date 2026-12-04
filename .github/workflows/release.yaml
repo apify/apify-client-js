@@ -116,7 +116,7 @@ jobs:
                   inputs: '{ "ref": "${{ needs.update_changelog.outputs.changelog_commitish }}", "tag": "latest" }'
 
     version-docs:
-        needs: [release_metadata, publish_to_npm]
+        needs: [release_metadata, create_github_release, publish_to_npm]
         runs-on: ubuntu-latest
         environment:
             name: npm
@@ -141,6 +141,15 @@ jobs:
 
             - name: Install pnpm and dependencies
               uses: apify/actions/pnpm-install@v1.10.0
+
+            # A failure leaves the files untouched, so the snapshot goes ahead without the tags.
+            - name: Add @since tags
+              uses: apify/actions/since-tags@v1.11.0
+              continue-on-error: true
+              with:
+                  version: ${{ needs.release_metadata.outputs.version_number }}
+                  ref: ${{ needs.release_metadata.outputs.tag_name }}
+                  exclude: src/generated/
 
             - name: Snapshot the current version
               run: |
