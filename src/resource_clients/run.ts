@@ -666,6 +666,7 @@ export interface GetStreamedLogOptions extends TimeoutOptions {
     /**
      * Redirect only the log messages logged at this time or later. By default, the whole log is redirected.
      * Redirecting only the recent messages can be useful for long-running Actors, such as Server Actors.
+     * @since Added in 3.0.0
      */
     since?: Date;
 }
@@ -755,6 +756,7 @@ export interface RunChargeOptions extends TimeoutOptions {
      * ID of the Server Actor request being charged, taken from the `X-Actor-Request-ID` header of the incoming request.
      * Required for multi-tenant Server Actor runs, where it maps the charge to the caller's account instead of the account that started the run.
      * Ignored elsewhere.
+     * @since Added in 2.26.0
      */
     requestId?: string;
 }
@@ -775,7 +777,10 @@ export interface RunWaitForFinishOptions extends TimeoutOptions {
  * Options for iterating over the items of a run's default dataset while the run is still producing them.
  */
 export interface RunIterateDatasetItemsOptions extends PaginationOptions, TimeoutOptions {
-    /** Maximum number of dataset rows requested per API call. Default is 1000. */
+    /**
+     * Maximum number of dataset rows requested per API call. Default is 1000.
+     * @since Added in 3.0.0
+     */
     chunkSize?: number;
     /** If `true`, returns only non-empty items and skips hidden fields. */
     clean?: boolean;

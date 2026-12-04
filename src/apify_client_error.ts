@@ -5,5 +5,6 @@
  *
  * Invalid arguments throw an `ArgumentValidationError` before any request is sent, and transport errors, timeouts
  * and aborts surface as the errors the transport raised. None of those extend this class.
+ * @since Added in 3.0.0
  */
 export class ApifyClientError extends Error {}

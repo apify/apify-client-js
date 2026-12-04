@@ -3282,7 +3282,6 @@ export interface KeyValueClientGetRecordOptions extends TimeoutOptions {
 // @public
 export interface KeyValueClientListKeysOptions extends TimeoutOptions {
     chunkSize?: number;
-    // (undocumented)
     collection?: string;
     // (undocumented)
     exclusiveStartKey?: string;

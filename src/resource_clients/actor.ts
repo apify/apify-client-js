@@ -594,6 +594,7 @@ export class ActorClient extends ResourceClient {
      *     params: { q: 'apify' },
      * });
      * ```
+     * @since Added in 2.26.0
      */
     server(): ActorServerClient {
         this.#serverClient ??= new ActorServerClient({
@@ -615,6 +616,7 @@ export class ActorClient extends ResourceClient {
      * @deprecated Use {@link server} instead. Will be removed in v4.
      * @returns The client for the server interface of this Actor
      * @see https://docs.apify.com/platform/actors/running/standby
+     * @since Added in 2.26.0
      */
     standby(): ActorServerClient {
         this.httpClient.logger.deprecated(
@@ -727,6 +729,7 @@ export interface ActorStartOptions extends TimeoutOptions {
 
     /**
      * Determines whether the run will be restarted if it fails.
+     * @since Added in 2.19.0
      */
     restartOnError?: boolean;
 

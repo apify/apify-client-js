@@ -151,6 +151,7 @@ export interface ApifyRequestConfig {
     /**
      * How to compress the request body: an {@link HttpCompressor} for this request only, or `false` to send the body
      * uncompressed. Defaults to the client's {@link HttpClient.httpCompressor}.
+     * @since Added in 3.0.0
      */
     compression?: HttpCompressor | false;
     /**
@@ -159,6 +160,7 @@ export interface ApifyRequestConfig {
      * so the `Authorization` header stays free for the Actor's own authentication. A per-request header of either
      * name still wins.
      * @default 'Authorization'
+     * @since Added in 3.0.0
      */
     authorizationHeader?: 'Authorization' | 'X-Apify-Authorization';
     /**
@@ -166,20 +168,26 @@ export interface ApifyRequestConfig {
      * once no retry follows, and a rate limit (429) doesn't count toward the client's statistics, which track the
      * API's rate limits.
      * @default true
+     * @since Added in 3.0.0
      */
     throwOnErrorStatus?: boolean;
-    /** Status codes to retry. Defaults to rate limits (429) and server errors (5xx). */
+    /**
+     * Status codes to retry. Defaults to rate limits (429) and server errors (5xx).
+     * @since Added in 3.0.0
+     */
     retryStatusCodes?: readonly number[];
     /**
      * Whether transport errors, timeouts included, are retried. With `false`, the first one fails the call, since the
      * request may have reached the server before it failed.
      * @default true
+     * @since Added in 3.0.0
      */
     retryTransportErrors?: boolean;
     /**
      * Whether the transport follows redirects. With `false`, a redirect response is handled like an error status, so
      * headers that carry the token never go to a host the server picked.
      * @default true
+     * @since Added in 3.0.0
      */
     followRedirects?: boolean;
     /**
@@ -228,6 +236,7 @@ export interface HttpRequest {
     /**
      * Whether to follow redirects. With `false`, return a redirect response as it is: the request carries a token
      * that must not follow a redirect to another host.
+     * @since Added in 3.0.0
      */
     followRedirects: boolean;
     /**

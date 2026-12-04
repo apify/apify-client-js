@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 <!-- git-cliff-unreleased-start -->
 
+## 3.0.1 - **not yet released**
+
 <!-- git-cliff-unreleased-end -->
 
 ## [3.0.0](https://github.com/apify/apify-client-js/releases/tag/v3.0.0) (2026-12-03)

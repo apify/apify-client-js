@@ -116,6 +116,7 @@ export class StoreCollectionClient extends ResourceCollectionClient {
      * @param options.timeoutSecs - Timeout for the API request. Default is `'medium'`.
      * @returns The matching Actors, best match first.
      * @see https://docs.apify.com/api/v2/store-get
+     * @since Added in 3.0.0
      */
     async search(options: StoreCollectionSearchOptions): Promise<StoreCollectionSearchResult> {
         const parsed = parseArgument(options, searchOptionsSchema, 'StoreCollectionSearchOptions');
@@ -137,6 +138,7 @@ export class StoreCollectionClient extends ResourceCollectionClient {
 
 /**
  * Filters shared by {@link StoreCollectionClient.list} and {@link StoreCollectionClient.search}.
+ * @since Added in 3.0.0
  */
 export interface StoreCollectionFilterOptions {
     /**
@@ -165,6 +167,7 @@ export interface StoreCollectionListOptions extends StoreCollectionFilterOptions
 
 /**
  * Options of {@link StoreCollectionClient.search}. There is no `offset`, as the API ignores it for a search.
+ * @since Added in 3.0.0
  */
 export interface StoreCollectionSearchOptions extends StoreCollectionFilterOptions, TimeoutOptions {
     /** Text to search for. It can't be an empty string. */
@@ -178,6 +181,7 @@ export interface StoreCollectionSearchOptions extends StoreCollectionFilterOptio
 
 /**
  * The single page of results that {@link StoreCollectionClient.search} resolves to.
+ * @since Added in 3.0.0
  */
 export interface StoreCollectionSearchResult {
     /** The Actors matching the query, best match first. */

@@ -640,16 +640,20 @@ export interface KeyValueClientListKeysOptions extends TimeoutOptions {
      * Maximum number of keys returned in one API response. When the call is iterated with `for await`, the iterator
      * fetches keys in chunks of this size and yields them one by one, until `limit` is reached or the store has no
      * more keys. Awaiting the call returns only the first chunk. Without it, the API's default page size applies.
+     * @since Added in 3.0.0
      */
     chunkSize?: number;
     exclusiveStartKey?: string;
+    /**
+     * @since Added in 2.12.5
+     */
     collection?: string;
     /**
      * @since Added in 2.12.5
      */
     prefix?: string;
     /**
-     * @since Added in 2.13.0
+     * @since Added in 2.18.0
      */
     signature?: string;
 }
@@ -708,6 +712,7 @@ export interface KeyValueStoreRecord<T> {
 
 /**
  * A record to store with {@link KeyValueStoreClient.setRecord}.
+ * @since Added in 3.0.0
  */
 export interface KeyValueStoreRecordInput extends KeyValueStoreRecord<KeyValueStoreRecordValue> {
     /**

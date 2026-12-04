@@ -6,11 +6,13 @@ import { HttpClient } from './base.js';
 
 /**
  * A function with the signature of the global [`fetch`](https://developer.mozilla.org/docs/Web/API/Window/fetch).
+ * @since Added in 3.0.0
  */
 export type FetchFunction = typeof globalThis.fetch;
 
 /**
  * Configuration of {@link FetchHttpClient}.
+ * @since Added in 3.0.0
  */
 export interface FetchHttpClientOptions extends HttpClientOptions {
     /**
@@ -52,6 +54,7 @@ const INVALID_REQUEST_ERROR_CODES = new Set([
  * In Node.js, `fetch` keeps connections alive on its own, and goes through a proxy only when Node.js is told to
  * read the `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` environment variables: start it with `NODE_USE_ENV_PROXY=1`
  * (Node.js 22.21 and 24.0) or `--use-env-proxy` (Node.js 22.21 and 24.5).
+ * @since Added in 3.0.0
  */
 export class FetchHttpClient extends HttpClient {
     readonly #fetch?: FetchFunction;

@@ -536,10 +536,16 @@ export async function sleep(millis: number, signal?: AbortSignal): Promise<void>
     });
 }
 
-/** Any string, written so that a union with string literals keeps suggesting the literals. */
+/**
+ * Any string, written so that a union with string literals keeps suggesting the literals.
+ * @since Added in 3.0.0
+ */
 export type AnyString = string & {};
 
-/** Any valid JSON value. */
+/**
+ * Any valid JSON value.
+ * @since Added in 3.0.0
+ */
 export type JsonValue =
     | string
     | number
@@ -561,7 +567,10 @@ export type JsonObject = { [Key in string]: JsonValue };
  */
 export type JsonArray = JsonValue[] | readonly JsonValue[];
 
-/** Any typed array, such as `Uint8Array` or `Float64Array`. */
+/**
+ * Any typed array, such as `Uint8Array` or `Float64Array`.
+ * @since Added in 3.0.0
+ */
 export type TypedArray =
     | Int8Array
     | Uint8Array

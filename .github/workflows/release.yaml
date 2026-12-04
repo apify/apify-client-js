@@ -35,7 +35,7 @@ jobs:
             changelog: ${{ steps.release_metadata.outputs.changelog }}
             release_notes: ${{ steps.release_metadata.outputs.release_notes }}
         steps:
-            - uses: apify/actions/git-cliff-release@v1.9.0
+            - uses: apify/actions/git-cliff-release@v1.10.0
               name: Prepare release metadata
               id: release_metadata
               with:
@@ -63,13 +63,13 @@ jobs:
                   token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
 
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             - name: Update package version in package.json
               run: pnpm version --no-git-tag-version --no-git-checks --allow-same-version ${{ needs.release_metadata.outputs.version_number }}
@@ -83,7 +83,7 @@ jobs:
 
             - name: Commit changes
               id: commit
-              uses: apify/actions/signed-commit@v1.9.0
+              uses: apify/actions/signed-commit@v1.10.0
               with:
                   message: 'chore(release): Update changelog and package version [skip ci]'
                   pull: '--rebase --autostash'
@@ -97,7 +97,7 @@ jobs:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         steps:
             - name: Create release
-              uses: softprops/action-gh-release@v3.0.4
+              uses: softprops/action-gh-release@v3.0.5
               with:
                   tag_name: ${{ needs.release_metadata.outputs.tag_name }}
                   name: ${{ needs.release_metadata.outputs.version_number }}
@@ -110,7 +110,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Execute publish workflow
-              uses: apify/actions/execute-workflow@v1.9.0
+              uses: apify/actions/execute-workflow@v1.10.0
               with:
                   workflow: publish_to_npm.yaml
                   inputs: '{ "ref": "${{ needs.update_changelog.outputs.changelog_commitish }}", "tag": "latest" }'
@@ -131,7 +131,7 @@ jobs:
                   fetch-depth: 0
 
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
@@ -140,7 +140,7 @@ jobs:
               run: sudo apt-get install jq
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             # A failure leaves the files untouched, so the snapshot goes ahead without the tags.
             - name: Add @since tags
@@ -168,7 +168,7 @@ jobs:
                   pnpm format
 
             - name: Commit and push the version snapshot
-              uses: apify/actions/signed-commit@v1.9.0
+              uses: apify/actions/signed-commit@v1.10.0
               with:
                   message: 'docs: update docs for ${{ needs.release_metadata.outputs.version_number }} version'
                   pull: '--rebase --autostash'
