@@ -38,13 +38,13 @@ jobs:
               uses: actions/checkout@v7.0.1
 
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: ${{ matrix.node-version }}
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             - name: Install Chrome for puppeteer
               run: pnpm exec puppeteer browsers install chrome
@@ -90,13 +90,13 @@ jobs:
               uses: actions/checkout@v7.0.1
 
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: ${{ matrix.node-version }}
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             # A workflow that calls this one as a reusable workflow - the release flow does - gets no
             # secrets unless it opts in with `secrets: inherit`, so the token can legitimately be empty.
@@ -117,13 +117,13 @@ jobs:
             - uses: actions/checkout@v7.0.1
 
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             - name: Run Tests
               run: pnpm test:bundling
@@ -149,13 +149,13 @@ jobs:
             - uses: actions/checkout@v7.0.1
 
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             - name: Install Bun
               if: ${{ matrix.runtime == 'Bun' }}
@@ -180,12 +180,12 @@ jobs:
         steps:
             - uses: actions/checkout@v7.0.1
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
             - run: pnpm lint
             - name: Type-check tests
               run: pnpm tsc-check-tests
@@ -203,12 +203,12 @@ jobs:
         steps:
             - uses: actions/checkout@v7.0.1
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
             - name: Build
               run: pnpm build
             - name: Check public API surface
@@ -223,12 +223,12 @@ jobs:
               uses: actions/checkout@v7.0.1
 
             - name: Use Node.js
-              uses: actions/setup-node@v7.1.0
+              uses: actions/setup-node@v7.2.0
               with:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.9.0
+              uses: apify/actions/pnpm-install@v1.10.0
 
             - name: Build docs
               run: |
