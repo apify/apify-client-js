@@ -110,7 +110,7 @@
     "devDependencies": {
         "@apify/oxlint-config": "^0.4.1",
         "@apify/tsconfig": "^0.2.0",
-        "@crawlee/puppeteer": "4.0.0-rc.3",
+        "@crawlee/puppeteer": "4.0.0",
         "@rsbuild/core": "^2.3.7",
         "@rsbuild/plugin-node-polyfill": "^1.4.6",
         "@rspack/cli": "^2.3.5",
@@ -126,7 +126,7 @@
         "express": "^5.3.0",
         "miniflare": "4.20260730.0",
         "oxfmt": "0.81.0",
-        "oxlint": "1.95.0",
+        "oxlint": "1.96.0",
         "oxlint-tsgolint": "7.0.2009",
         "puppeteer": "^25.19.0",
         "rimraf": "^6.1.4",
@@ -137,11 +137,11 @@
         "webpack": "^5.113.0",
         "webpack-cli": "^7.3.1"
     },
-    "packageManager": "pnpm@12.23.0",
+    "packageManager": "pnpm@12.26.0",
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.23.0",
+            "version": "12.26.0",
             "onFail": "warn"
         }
     }
