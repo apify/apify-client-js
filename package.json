@@ -86,7 +86,7 @@
     },
     "apify": {
         "openapiSpec": {
-            "version": "v2-2026-12-03T122505Z"
+            "version": "v2-2026-12-04T092717Z"
         }
     },
     "dependencies": {
