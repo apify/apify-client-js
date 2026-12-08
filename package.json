@@ -126,7 +126,7 @@
         "express": "^5.3.0",
         "miniflare": "4.20260730.0",
         "oxfmt": "0.82.0",
-        "oxlint": "1.96.0",
+        "oxlint": "1.97.0",
         "oxlint-tsgolint": "7.0.2009",
         "puppeteer": "^26.0.0",
         "rimraf": "^6.1.4",
