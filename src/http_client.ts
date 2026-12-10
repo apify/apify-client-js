@@ -148,6 +148,9 @@ export class HttpClient {
         // Use ProxyAgent which automatically detects proxy from environment variables
         // and supports CONNECT tunneling
         const proxyAgent = new ProxyAgent(agentOptions);
+        // ProxyAgent hands every request to an inner agent that enforces `maxSockets` on its own, but never
+        // drains its own queue, so with a finite limit, requests over it would hang forever.
+        proxyAgent.maxSockets = Infinity;
         this.httpAgent = proxyAgent;
         this.httpsAgent = proxyAgent;
 

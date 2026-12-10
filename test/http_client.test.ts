@@ -55,6 +55,13 @@ describe('HttpClient', () => {
         // expect(err.message).toMatch('timeout of 1000ms exceeded');
     });
 
+    test('settles all requests when more than 256 are sent concurrently', async () => {
+        // Not the shared client, as its 1s timeout can trip under load, and vitest runs out of memory reporting that error.
+        const rq = new ApifyClient({ baseUrl, maxRetries: 0 }).requestQueue('some-id');
+        const results = await Promise.all(Array.from({ length: 257 }, (_, i) => rq.getRequest(`req${i}`)));
+        expect(results).toHaveLength(257);
+    });
+
     test.each([
         { name: 'lowercase', header: 'content-encoding' },
         { name: 'canonical casing', header: 'Content-Encoding' },
