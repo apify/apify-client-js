@@ -33,7 +33,7 @@ jobs:
             - uses: actions/checkout@v7.0.1
               with:
                   ref: ${{ inputs.ref }}
-                  token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                  token: ${{ secrets.GITHUB_TOKEN }}
             - name: Check that the ref is on a release branch
               env:
                   GH_TOKEN: ${{ github.token }}
