@@ -69,6 +69,16 @@ export const ErrorResponse = lazySchema(() => z.looseObject({
     error: ErrorDetail(),
 }));
 
+export const UnauthorizedErrorType = lazySchema(() => z.enum(["token-not-provided", "user-or-token-not-found"]).or(z.string()));
+
+export const UnauthorizedErrorDetail = lazySchema(() => ErrorDetail().extend({
+    type: UnauthorizedErrorType().optional(),
+}));
+
+export const UnauthorizedError = lazySchema(() => z.looseObject({
+    error: UnauthorizedErrorDetail(),
+}));
+
 /** Determines the permission level that the Actor requires to run. For details, see [Actor permissions](https://docs.apify.com/platform/actors/development/permissions). */
 export const ActorPermissionLevel = lazySchema(() => z.enum(["LIMITED_PERMISSIONS", "FULL_PERMISSIONS"]).or(z.string()));
 
@@ -369,6 +379,16 @@ export const UpdateVersionRequest = lazySchema(() => z.looseObject({
 export const UpdateBuildOnPushRequest = lazySchema(() => z.looseObject({
     providerId: z.string(),
     enabled: z.boolean(),
+}));
+
+export const GitIntegrationUnauthorizedErrorType = lazySchema(() => z.enum(["token-not-provided", "user-or-token-not-found", "invalid-git-auth-token"]).or(z.string()));
+
+export const GitIntegrationUnauthorizedErrorDetail = lazySchema(() => ErrorDetail().extend({
+    type: GitIntegrationUnauthorizedErrorType().optional(),
+}));
+
+export const GitIntegrationUnauthorizedError = lazySchema(() => z.looseObject({
+    error: GitIntegrationUnauthorizedErrorDetail(),
 }));
 
 export const ListOfEnvVars = lazySchema(() => z.looseObject({

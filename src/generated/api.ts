@@ -5044,6 +5044,14 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorDetail"];
         };
+        /** @enum {string} */
+        UnauthorizedErrorType: "token-not-provided" | "user-or-token-not-found";
+        UnauthorizedErrorDetail: components["schemas"]["ErrorDetail"] & {
+            type?: components["schemas"]["UnauthorizedErrorType"];
+        };
+        UnauthorizedError: {
+            error: components["schemas"]["UnauthorizedErrorDetail"];
+        };
         /**
          * @description Determines the permission level that the Actor requires to run. For details, see [Actor permissions](https://docs.apify.com/platform/actors/development/permissions).
          * @example LIMITED_PERMISSIONS
@@ -5837,6 +5845,14 @@ export interface components {
              * @example true
              */
             enabled: boolean;
+        };
+        /** @enum {string} */
+        GitIntegrationUnauthorizedErrorType: "token-not-provided" | "user-or-token-not-found" | "invalid-git-auth-token";
+        GitIntegrationUnauthorizedErrorDetail: components["schemas"]["ErrorDetail"] & {
+            type?: components["schemas"]["GitIntegrationUnauthorizedErrorType"];
+        };
+        GitIntegrationUnauthorizedError: {
+            error: components["schemas"]["GitIntegrationUnauthorizedErrorDetail"];
         };
         /** ListOfEnvVars */
         ListOfEnvVars: {
@@ -9953,7 +9969,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["ErrorResponse"];
+                "application/json": components["schemas"]["UnauthorizedError"];
             };
         };
         /** @description Forbidden - insufficient permissions to perform this action. */
@@ -10081,6 +10097,15 @@ export interface components {
                 [name: string]: unknown;
             };
             content?: never;
+        };
+        /** @description Unauthorized - the authentication token is missing or not valid, or the git provider rejected the integration's token. */
+        UnauthorizedGitIntegration: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["GitIntegrationUnauthorizedError"];
+            };
         };
         /** @description Payment required - the request exceeds a plan limit (Actor memory or concurrent runs), the user does not have enough remaining usage to run a paid Actor, or the dataset is locked because its owner has overdue invoices or has reached their monthly usage limit. */
         PaymentRequired: {
@@ -11264,7 +11289,7 @@ export interface operations {
         responses: {
             204: components["responses"]["NoContent"];
             400: components["responses"]["BadRequest"];
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["UnauthorizedGitIntegration"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             405: components["responses"]["MethodNotAllowed"];
@@ -22535,7 +22560,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["UnauthorizedGitIntegration"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             405: components["responses"]["MethodNotAllowed"];
@@ -22572,7 +22597,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["UnauthorizedGitIntegration"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             405: components["responses"]["MethodNotAllowed"];
