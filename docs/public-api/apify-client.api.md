@@ -768,7 +768,7 @@ interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["ErrorResponse"];
+                "application/json": components["schemas"]["UnauthorizedError"];
             };
         };
         Forbidden: {
@@ -832,6 +832,14 @@ interface components {
                 [name: string]: unknown;
             };
             content?: never;
+        };
+        UnauthorizedGitIntegration: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["GitIntegrationUnauthorizedError"];
+            };
         };
         PaymentRequired: {
             headers: {
@@ -902,6 +910,13 @@ interface components {
         };
         ErrorResponse: {
             error: components["schemas"]["ErrorDetail"];
+        };
+        UnauthorizedErrorType: "token-not-provided" | "user-or-token-not-found";
+        UnauthorizedErrorDetail: components["schemas"]["ErrorDetail"] & {
+            type?: components["schemas"]["UnauthorizedErrorType"];
+        };
+        UnauthorizedError: {
+            error: components["schemas"]["UnauthorizedErrorDetail"];
         };
         ActorPermissionLevel: "LIMITED_PERMISSIONS" | "FULL_PERMISSIONS";
         WritableVersionSourceType: "SOURCE_FILES" | "GIT_REPO" | "TARBALL" | "GITHUB_GIST";
@@ -1156,6 +1171,13 @@ interface components {
         UpdateBuildOnPushRequest: {
             providerId: string;
             enabled: boolean;
+        };
+        GitIntegrationUnauthorizedErrorType: "token-not-provided" | "user-or-token-not-found" | "invalid-git-auth-token";
+        GitIntegrationUnauthorizedErrorDetail: components["schemas"]["ErrorDetail"] & {
+            type?: components["schemas"]["GitIntegrationUnauthorizedErrorType"];
+        };
+        GitIntegrationUnauthorizedError: {
+            error: components["schemas"]["GitIntegrationUnauthorizedErrorDetail"];
         };
         ListOfEnvVars: {
             total: number;
