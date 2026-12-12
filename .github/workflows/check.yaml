@@ -44,7 +44,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
 
             - name: Install Chrome for puppeteer
               run: pnpm exec puppeteer browsers install chrome
@@ -96,7 +96,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
 
             # A workflow that calls this one as a reusable workflow - the release flow does - gets no
             # secrets unless it opts in with `secrets: inherit`, so the token can legitimately be empty.
@@ -123,7 +123,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
 
             - name: Run Tests
               run: pnpm test:bundling
@@ -155,7 +155,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
 
             - name: Install Bun
               if: ${{ matrix.runtime == 'Bun' }}
@@ -185,7 +185,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
             - run: pnpm lint
             - name: Type-check tests
               run: pnpm tsc-check-tests
@@ -208,7 +208,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
             - name: Build
               run: pnpm build
             - name: Check public API surface
@@ -228,7 +228,7 @@ jobs:
                   node-version: 26
                   check-latest: true
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.11.0
+              uses: apify/actions/pnpm-install@v1.15.0
 
             - name: Build docs
               run: |
