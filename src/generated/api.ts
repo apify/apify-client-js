@@ -5404,8 +5404,8 @@ export interface components {
         };
         /**
          * TieredPricingPerEvent
-         * @description Tiered price-per-event pricing for a single charge event, keyed by subscription tier (e.g. `FREE`, `BRONZE`,
-         *     `SILVER`, `GOLD`, `PLATINUM`, `DIAMOND`). The actual price applied is resolved from the user's tier.
+         * @description Price of a single charge event, keyed by discount tier. The response always includes `FREE`, `BRONZE`, `SILVER`,
+         *     and `GOLD`. `PLATINUM` and `DIAMOND` are included only if you own the Actor, have permission to modify the prices, or are on one of those tiers.
          */
         TieredPricingPerEvent: {
             [key: string]: components["schemas"]["TieredPricingPerEventEntry"];
@@ -5460,8 +5460,8 @@ export interface components {
         };
         /**
          * TieredPricingPerDatasetItem
-         * @description Tiered price-per-dataset-item pricing, keyed by subscription tier (e.g. `FREE`, `BRONZE`, `SILVER`, `GOLD`,
-         *     `PLATINUM`, `DIAMOND`). The actual price applied to a run is resolved from the user's tier.
+         * @description Price per dataset item, keyed by discount tier. The response always includes `FREE`, `BRONZE`, `SILVER`,
+         *     and `GOLD`. `PLATINUM` and `DIAMOND` are included only if you own the Actor, have permission to modify the prices, or are on one of those tiers.
          */
         TieredPricingPerDatasetItem: {
             [key: string]: components["schemas"]["TieredPricingPerDatasetItemEntry"];
@@ -5632,6 +5632,23 @@ export interface components {
              * @example false
              */
             isDeprecated?: boolean | null;
+            /**
+             * @description Whether the Actor is listed in Apify Store. `null` while the listing is pending.
+             * @example true
+             */
+            isListed?: boolean | null;
+            /**
+             * Format: date-time
+             * @description The date and time the Actor was last listed in Apify Store. Follows the ISO 8601 format. Delisting the Actor doesn't clear this value.
+             * @example 2026-03-02T10:15:00.000Z
+             */
+            listedAt?: Date | null;
+            /**
+             * Format: date-time
+             * @description The date and time the Actor was last delisted from Apify Store. Follows the ISO 8601 format. Listing the Actor again doesn't clear this value.
+             * @example null
+             */
+            delistedAt?: Date | null;
             /**
              * @description The Actor's public SSH key, used as a deployment key for private Git repositories. Returned only by the get Actor endpoint.
              * @example ssh-rsa AAAA ...

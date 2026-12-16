@@ -215,8 +215,8 @@ export const TieredPricingPerEventEntry = lazySchema(() => z.looseObject({
 }));
 
 /**
- * Tiered price-per-event pricing for a single charge event, keyed by subscription tier (e.g. `FREE`, `BRONZE`,
- * `SILVER`, `GOLD`, `PLATINUM`, `DIAMOND`). The actual price applied is resolved from the user's tier.
+ * Price of a single charge event, keyed by discount tier. The response always includes `FREE`, `BRONZE`, `SILVER`,
+ * and `GOLD`. `PLATINUM` and `DIAMOND` are included only if you own the Actor, have permission to modify the prices, or are on one of those tiers.
  */
 export const TieredPricingPerEvent = lazySchema(() => z.record(z.string(), TieredPricingPerEventEntry()));
 
@@ -248,8 +248,8 @@ export const TieredPricingPerDatasetItemEntry = lazySchema(() => z.looseObject({
 }));
 
 /**
- * Tiered price-per-dataset-item pricing, keyed by subscription tier (e.g. `FREE`, `BRONZE`, `SILVER`, `GOLD`,
- * `PLATINUM`, `DIAMOND`). The actual price applied to a run is resolved from the user's tier.
+ * Price per dataset item, keyed by discount tier. The response always includes `FREE`, `BRONZE`, `SILVER`,
+ * and `GOLD`. `PLATINUM` and `DIAMOND` are included only if you own the Actor, have permission to modify the prices, or are on one of those tiers.
  */
 export const TieredPricingPerDatasetItem = lazySchema(() => z.record(z.string(), TieredPricingPerDatasetItemEntry()));
 
@@ -304,6 +304,9 @@ export const ActorResource = lazySchema(() => z.looseObject({
     defaultRunOptions: DefaultRunOptions(),
     exampleRunInput: ExampleRunInput().nullable().optional(),
     isDeprecated: z.boolean().nullable().optional(),
+    isListed: z.boolean().nullable().optional(),
+    listedAt: z.iso.datetime({ offset: true }).pipe(z.coerce.date()).nullable().optional(),
+    delistedAt: z.iso.datetime({ offset: true }).pipe(z.coerce.date()).nullable().optional(),
     deploymentKey: z.string().optional(),
     title: z.string().nullable().optional(),
     taggedBuilds: TaggedBuilds().nullable().optional(),
