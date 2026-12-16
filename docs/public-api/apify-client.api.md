@@ -1104,6 +1104,9 @@ interface components {
             defaultRunOptions: components["schemas"]["DefaultRunOptions"];
             exampleRunInput?: components["schemas"]["ExampleRunInput"] | null;
             isDeprecated?: boolean | null;
+            isListed?: boolean | null;
+            listedAt?: Date | null;
+            delistedAt?: Date | null;
             deploymentKey?: string;
             title?: string | null;
             taggedBuilds?: components["schemas"]["TaggedBuilds"] | null;
