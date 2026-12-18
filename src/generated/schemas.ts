@@ -2097,6 +2097,14 @@ export const UpdateLimitsRequest = lazySchema(() => z.looseObject({
     dataRetentionDays: z.int().optional(),
 }));
 
+export const UserIdentity = lazySchema(() => z.looseObject({
+    id: z.string(),
+}));
+
+export const UserIdentityResponse = lazySchema(() => z.looseObject({
+    data: UserIdentity(),
+}));
+
 /** A place the user can create a repository in, such as their own account or an organization, group or workspace they can access. */
 export const GitProviderWorkspace = lazySchema(() => z.looseObject({
     id: z.string(),

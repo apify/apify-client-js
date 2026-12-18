@@ -4634,6 +4634,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/users/me/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get user identity
+         * @description Returns the ID of the user account that the provided authentication token acts for.
+         *     For a token of an organization, it is the ID of the organization.
+         *
+         *     Unlike [Get private user data](https://docs.apify.com/api/v2/users-me-get), this endpoint also works
+         *     with API tokens that have limited permissions.
+         */
+        get: operations["users_me_identity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v2/users/{userId}/usage/monthly": {
         parameters: {
             query?: never;
@@ -9785,6 +9809,18 @@ export interface components {
              * @example 90
              */
             dataRetentionDays?: number;
+        };
+        /** UserIdentity */
+        UserIdentity: {
+            /**
+             * @description ID of the user account that the token acts for.
+             * @example YiKoxjkaS9gjGTqhF
+             */
+            id: string;
+        };
+        /** UserIdentityResponse */
+        UserIdentityResponse: {
+            data: components["schemas"]["UserIdentity"];
         };
         /**
          * GitProviderWorkspace
@@ -22429,6 +22465,30 @@ export interface operations {
             405: components["responses"]["MethodNotAllowed"];
             413: components["responses"]["PayloadTooLarge"];
             415: components["responses"]["UnsupportedMediaType"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    users_me_identity_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserIdentityResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            405: components["responses"]["MethodNotAllowed"];
             429: components["responses"]["TooManyRequests"];
         };
     };
