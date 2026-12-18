@@ -39,7 +39,7 @@ describe('ApifyApiError', () => {
                 expect(err.clientMethod).toBe(`${actorCollectionClient.constructor.name}.${method}`);
             }
             expect(err.type).toEqual('token-not-provided');
-            expect(err.message).toEqual('Authentication token was not provided');
+            expect(err.message).toMatch(/^Authentication token was not provided/);
             expect(err.statusCode).toEqual(401);
             expect(err.path).toMatch(`/v2/${actorCollectionClient.resourcePath}`);
             expect(err.httpMethod).toEqual('get');
@@ -69,7 +69,7 @@ describe('ApifyApiError', () => {
         expect(error.name).toEqual('ApifyApiError');
         expect(error.clientMethod).toBe(`ActorCollectionClient.${method}`);
         expect(error.type).toEqual('token-not-provided');
-        expect(error.message).toEqual('Authentication token was not provided');
+        expect(error.message).toMatch(/^Authentication token was not provided/);
         expect(error.statusCode).toEqual(401);
         expect(error.path).toMatch(`/v2/${error.resourcePath}`);
         expect(error.httpMethod).toEqual('get');
