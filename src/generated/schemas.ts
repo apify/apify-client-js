@@ -260,7 +260,12 @@ export const PricePerDatasetItemActorPricingInfo = lazySchema(() => CommonActorP
     tieredPricing: TieredPricingPerDatasetItem().optional(),
 }));
 
-/** Rental pricing model, which is no longer supported. */
+/**
+ * Rental pricing model, which is no longer supported. Use `PAY_PER_EVENT`
+ * (PayPerEventActorPricingInfo), `PRICE_PER_DATASET_ITEM`
+ * (PricePerDatasetItemActorPricingInfo) or `FREE` (FreeActorPricingInfo)
+ * instead.
+ */
 export const FlatPricePerMonthActorPricingInfo = lazySchema(() => CommonActorPricingInfo().extend({
     pricingModel: z.literal("FLAT_PRICE_PER_MONTH"),
     trialMinutes: z.int(),
@@ -2095,6 +2100,14 @@ export const AccountLimitsResponse = lazySchema(() => z.looseObject({
 export const UpdateLimitsRequest = lazySchema(() => z.looseObject({
     maxMonthlyUsageUsd: z.number().optional(),
     dataRetentionDays: z.int().optional(),
+}));
+
+export const UserIdentity = lazySchema(() => z.looseObject({
+    id: z.string(),
+}));
+
+export const UserIdentityResponse = lazySchema(() => z.looseObject({
+    data: UserIdentity(),
 }));
 
 /** A place the user can create a repository in, such as their own account or an organization, group or workspace they can access. */

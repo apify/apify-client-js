@@ -562,7 +562,8 @@ export interface paths {
          * Abort Actor build
          * @deprecated
          * @description **[DEPRECATED]** API endpoints related to build of the Actor were moved
-         *     under new namespace `actor-builds` ([Manage Actor builds](https://docs.apify.com/api/v2/actor-builds)). Aborts an
+         *     under new namespace `actor-builds` ([Manage Actor builds](https://docs.apify.com/api/v2/actor-builds)). Use
+         *     [Abort Actor build](https://docs.apify.com/api/v2/actor-build-abort-post) instead. Aborts an
          *     Actor build and returns an object that contains all the details about the
          *     build.
          *
@@ -1456,7 +1457,8 @@ export interface paths {
          * @deprecated
          * @description **[DEPRECATED]** API endpoints related to run of the Actor were moved under
          *     new namespace `actor-runs`
-         *     ([Manage Actor runs](https://docs.apify.com/api/v2/actor-runs)). Aborts an Actor run and
+         *     ([Manage Actor runs](https://docs.apify.com/api/v2/actor-runs)). Use
+         *     [Abort Actor run](https://docs.apify.com/api/v2/actor-run-abort-post) instead. Aborts an Actor run and
          *     returns an object that contains all the details about the run.
          *
          *     Only runs that are starting or running are aborted. For runs with status
@@ -4634,6 +4636,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v2/users/me/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get user identity
+         * @description Returns the ID of the user account that the provided authentication token acts for.
+         *     For a token of an organization, it is the ID of the organization.
+         *
+         *     Unlike [Get private user data](https://docs.apify.com/api/v2/users-me-get), this endpoint also works
+         *     with API tokens that have limited permissions.
+         */
+        get: operations["users_me_identity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v2/users/{userId}/usage/monthly": {
         parameters: {
             query?: never;
@@ -5278,6 +5304,7 @@ export interface components {
             seoDescription?: string | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `defaultRunOptions.restartOnError` instead.
              * @example false
              */
             restartOnError?: boolean;
@@ -5488,7 +5515,10 @@ export interface components {
         /**
          * FlatPricePerMonthActorPricingInfo
          * @deprecated
-         * @description Rental pricing model, which is no longer supported.
+         * @description Rental pricing model, which is no longer supported. Use `PAY_PER_EVENT`
+         *     (PayPerEventActorPricingInfo), `PRICE_PER_DATASET_ITEM`
+         *     (PricePerDatasetItemActorPricingInfo) or `FREE` (FreeActorPricingInfo)
+         *     instead.
          */
         FlatPricePerMonthActorPricingInfo: components["schemas"]["CommonActorPricingInfo"] & {
             /** @constant */
@@ -5599,6 +5629,7 @@ export interface components {
             description?: string | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `defaultRunOptions.restartOnError` instead.
              * @example false
              */
             restartOnError?: boolean | null;
@@ -5765,6 +5796,7 @@ export interface components {
             title?: string | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `defaultRunOptions.restartOnError` instead.
              * @example false
              */
             restartOnError?: boolean;
@@ -6279,13 +6311,13 @@ export interface components {
             dockerfile?: string;
             /** @description The path to the directory used as the Docker context when building the Actor, relative to the `.actor/` directory. */
             dockerContextDir?: string;
-            /** @description The path to the README file for the Actor, relative to the `.actor/` directory. */
+            /** @description The content of the Actor's README file. The `readme` field in `.actor/actor.json` holds a path, and the build replaces it with the file content. */
             readme?: string | null;
             /** @description The input schema object, the full specification can be found in [Apify docs](https://docs.apify.com/platform/actors/development/actor-definition/input-schema) */
             input?: Record<string, unknown> | null;
             /** @description The output schema object, the full specification can be found in [Apify docs](https://docs.apify.com/platform/actors/development/actor-definition/output-schema) */
             output?: Record<string, unknown> | null;
-            /** @description The path to the CHANGELOG file displayed in the Actor's information tab, relative to the `.actor/` directory. */
+            /** @description The content of the Actor's CHANGELOG file, displayed in the Actor's information tab. The `changelog` field in `.actor/actor.json` holds a path, and the build replaces it with the file content. */
             changelog?: string | null;
             storages?: {
                 /** @description Defines the schema of items in your dataset, the full specification can be found in [Apify docs](https://docs.apify.com/platform/actors/development/actor-definition/dataset-schema) */
@@ -6427,16 +6459,19 @@ export interface components {
             usageUsd?: components["schemas"]["BuildUsage"] | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `actorDefinition.input` instead.
              * @example {\n  "title": "Schema for ... }
              */
             inputSchema?: string | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `actorDefinition.readme` instead.
              * @example # Magic Actor\nThis Actor is magic.
              */
             readme?: string | null;
             /**
              * @deprecated
+             * @description Deprecated. Use `actorDefinition.changelog` instead.
              * @example # Changelog\n## 0.1.1\n- Initial release
              */
             changelog?: string | null;
@@ -9786,6 +9821,18 @@ export interface components {
              */
             dataRetentionDays?: number;
         };
+        /** UserIdentity */
+        UserIdentity: {
+            /**
+             * @description ID of the user account that the token acts for.
+             * @example YiKoxjkaS9gjGTqhF
+             */
+            id: string;
+        };
+        /** UserIdentityResponse */
+        UserIdentityResponse: {
+            data: components["schemas"]["UserIdentity"];
+        };
         /**
          * GitProviderWorkspace
          * @description A place the user can create a repository in, such as their own account or an organization, group or workspace they can access.
@@ -10023,7 +10070,11 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description Too many requests - rate limit exceeded. */
+        /**
+         * @description Too many requests - rate limit exceeded. Each API endpoint returns its rate
+         *     limit in the `X-RateLimit-Limit` header. Retry with exponential backoff. See
+         *     the [rate limiting policy](https://docs.apify.com/api/v2#rate-limiting).
+         */
         TooManyRequests: {
             headers: {
                 [name: string]: unknown;
@@ -10456,6 +10507,7 @@ export interface components {
          *     end. Default value is `false` (end of queue).
          */
         forefront: string;
+        /** @description Media type of the request body. Must be `application/json`. */
         contentTypeJson: "application/json";
         /** @description Request ID. */
         requestId: string;
@@ -13936,6 +13988,7 @@ export interface operations {
                 clientKey?: components["parameters"]["clientKey"];
             };
             header: {
+                /** @description Media type of the request body. Must be `application/json`. */
                 "Content-Type": components["parameters"]["contentTypeJson"];
             };
             path: {
@@ -17393,6 +17446,7 @@ export interface operations {
                 clientKey?: components["parameters"]["clientKey"];
             };
             header: {
+                /** @description Media type of the request body. Must be `application/json`. */
                 "Content-Type": components["parameters"]["contentTypeJson"];
             };
             path: {
@@ -19089,6 +19143,7 @@ export interface operations {
                 clientKey?: components["parameters"]["clientKey"];
             };
             header: {
+                /** @description Media type of the request body. Must be `application/json`. */
                 "Content-Type": components["parameters"]["contentTypeJson"];
             };
             path: {
@@ -21082,6 +21137,7 @@ export interface operations {
                 clientKey?: components["parameters"]["clientKey"];
             };
             header: {
+                /** @description Media type of the request body. Must be `application/json`. */
                 "Content-Type": components["parameters"]["contentTypeJson"];
             };
             path: {
@@ -22429,6 +22485,30 @@ export interface operations {
             405: components["responses"]["MethodNotAllowed"];
             413: components["responses"]["PayloadTooLarge"];
             415: components["responses"]["UnsupportedMediaType"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    users_me_identity_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserIdentityResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            405: components["responses"]["MethodNotAllowed"];
             429: components["responses"]["TooManyRequests"];
         };
     };
