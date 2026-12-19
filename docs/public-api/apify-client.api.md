@@ -2599,6 +2599,12 @@ interface components {
             maxMonthlyUsageUsd?: number;
             dataRetentionDays?: number;
         };
+        UserIdentity: {
+            id: string;
+        };
+        UserIdentityResponse: {
+            data: components["schemas"]["UserIdentity"];
+        };
         GitProviderWorkspace: {
             id: string;
             label: string;
