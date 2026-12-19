@@ -59,7 +59,7 @@ jobs:
         steps:
             - name: Get Open Source Release Bot token
               id: app-token
-              uses: apify/actions/get-github-app-token@v1.16.0
+              uses: apify/actions/get-github-app-token@v1.17.0
               with:
                   app: apify-open-source-release-bot
                   permissions: |
@@ -80,7 +80,7 @@ jobs:
                   check-latest: true
 
             - name: Install pnpm and dependencies
-              uses: apify/actions/pnpm-install@v1.16.0
+              uses: apify/actions/pnpm-install@v1.17.0
 
             # Read before regeneration overwrites it, so the pull request can say whether the specification moved.
             - name: Read the recorded specification version
@@ -187,7 +187,7 @@ jobs:
             - name: Commit the regenerated models
               id: commit
               if: steps.changes.outputs.has-changes == 'true' && steps.review.outputs.is-new == 'true'
-              uses: apify/actions/signed-commit@v1.16.0
+              uses: apify/actions/signed-commit@v1.17.0
               with:
                   message: ${{ env.PR_TITLE }}
                   add: >-
