@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/check.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
         - 'denoland/setup-deno@v2.0.5'
         - 'lycheeverse/lychee-action@v2.9.0'
         - 'oven-sh/setup-bun@v2.2.0'
@@ -22,31 +22,31 @@ workflows:
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'actions/upload-pages-artifact@v5.0.0'
-        - 'apify/actions@v1.16.0'
+        - 'actions/upload-pages-artifact@v5.0.1'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/factory_review.yaml':
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/pre_release.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
         - 'damianreeves/write-file-action@master'
         - 'lewagon/wait-on-check-action@v1.9.1'
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
     '.github/workflows/regenerate_models.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
         - 'slackapi/slack-github-action@v4.1.0'
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'apify/actions@v1.16.0'
+        - 'apify/actions@v1.18.0'
         - 'damianreeves/write-file-action@master'
-        - 'softprops/action-gh-release@v3.0.5'
+        - 'softprops/action-gh-release@v3.1.0'
     '.github/workflows/update-new-issue.yaml':
         - 'actions/github-script@v9.0.0'
 dependencies:
@@ -95,9 +95,9 @@ dependencies:
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f':
-        ref: 'v7.0.0'
-        commit: 'sha1-bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+    'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a':
+        ref: 'v7.0.1'
+        commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
         owner_id: 44036562
         repo_id: 192625955
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9':
@@ -110,16 +110,16 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'actions/upload-pages-artifact@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-fc324d3547104276b827a68afc52ff2a11cc49c9'
+    'actions/upload-pages-artifact@v5.0.1':
+        ref: 'v5.0.1'
+        commit: 'sha1-184611a949513b20f61dfa428290541c8711cfdf'
         owner_id: 44036562
         repo_id: 496012378
         uses:
-            - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'apify/actions@v1.16.0':
-        ref: 'v1.16.0'
-        commit: 'sha1-f1950c7581982e56692bebfcea6fe98159a2ff9c'
+            - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'apify/actions@v1.18.0':
+        ref: 'v1.18.0'
+        commit: 'sha1-3192e818574a9ae8fda096a986d44f22da78a17b'
         owner_id: 24586296
         repo_id: 1238646352
         uses:
@@ -191,8 +191,8 @@ dependencies:
         commit: 'sha1-0bc3581177d9a0f8d555e07689384b376528e8fa'
         owner_id: 6962987
         repo_id: 306439799
-    'softprops/action-gh-release@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
+    'softprops/action-gh-release@v3.1.0':
+        ref: 'v3.1.0'
+        commit: 'sha1-b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
         owner_id: 2242
         repo_id: 204253808
