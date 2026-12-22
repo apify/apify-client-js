@@ -38,6 +38,9 @@ jobs:
             - uses: apify/actions/git-cliff-release@v1.6.1
               name: Prepare release metadata
               id: release_metadata
+              env:
+                  # Tags on other branches can make Git Cliff include earlier releases.
+                  GIT_CLIFF__GIT__USE_BRANCH_TAGS: 'true'
               with:
                   release_type: ${{ inputs.release_type }}
                   custom_version: ${{ inputs.custom_version }}

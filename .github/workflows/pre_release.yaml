@@ -24,6 +24,8 @@ jobs:
             - uses: apify/actions/git-cliff-release@v1.6.1
               name: Prepare release metadata
               id: release_metadata
+              env:
+                  GIT_CLIFF__GIT__USE_BRANCH_TAGS: 'true'
               with:
                   release_type: prerelease
                   existing_changelog_path: CHANGELOG.md
