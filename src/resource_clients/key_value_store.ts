@@ -336,7 +336,8 @@ export class KeyValueStoreClient extends ResourceClient {
             const signature = await createStorageContentSignatureAsync({
                 resourceId: store.id,
                 urlSigningSecretKey: store.urlSigningSecretKey,
-                expiresInMillis: expiresInSecs ? expiresInSecs * 1000 : undefined,
+                // The signature needs whole milliseconds, and 0 would mean the URL never expires.
+                expiresInMillis: expiresInSecs ? Math.max(Math.round(expiresInSecs * 1000), 1) : undefined,
             });
             createdPublicKeysUrl.searchParams.set('signature', signature);
         }
