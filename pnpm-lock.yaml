@@ -265,8 +265,8 @@ importers:
         specifier: 4.20260730.0
         version: 4.20260730.0
       oxfmt:
-        specifier: 0.83.0
-        version: 0.83.0
+        specifier: 0.84.0
+        version: 0.84.0
       oxlint:
         specifier: 1.99.0
         version: 1.99.0(oxlint-tsgolint@7.1.2000)
@@ -293,10 +293,10 @@ importers:
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
       webpack:
         specifier: ^5.113.0
-        version: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+        version: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       webpack-cli:
         specifier: ^7.3.3
-        version: 7.3.3(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(js-yaml@5.5.1)(json5@2.2.3)(postcss@8.5.34)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 7.3.3(js-yaml@5.5.1)(json5@2.2.3)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
 
   scripts:
     devDependencies:
@@ -311,22 +311,22 @@ importers:
     dependencies:
       '@apify/docs-theme':
         specifier: ^1.0.300
-        version: 1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack@5.113.0)
       '@apify/docusaurus-plugin-typedoc-api':
         specifier: ^5.1.16
-        version: 5.1.16(6c575971bfd945bf1aba0655e17f120b)
+        version: 5.1.16(d6083e9763269aeb480113f882f20a82)
       '@docusaurus/core':
         specifier: ^3.10.2
-        version: 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+        version: 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/faster':
         specifier: ^3.10.2
-        version: 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@docusaurus/preset-classic':
         specifier: ^3.10.2
-        version: 3.10.2(668d18077a51bdccd6521782d86cd976)
+        version: 3.10.2(c2cb70d41612bdf4c2da88a2e4aacd45)
       '@signalwire/docusaurus-plugin-llms-txt':
         specifier: ^1.2.2
-        version: 1.2.2(patch_hash=7a2223d63ec437e823d7f72d8326cd8c35de63bdff98622db171192f9ad2f6ee)(@docusaurus/core@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(supports-color@10.2.2)
+        version: 1.2.2(patch_hash=7a2223d63ec437e823d7f72d8326cd8c35de63bdff98622db171192f9ad2f6ee)(@docusaurus/core@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(supports-color@10.2.2)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -338,7 +338,7 @@ importers:
         version: 15.8.1
       raw-loader:
         specifier: ^4.0.2
-        version: 4.0.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 4.0.2(webpack@5.113.0)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -2900,124 +2900,124 @@ packages:
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
 
-  '@oxfmt/binding-android-arm-eabi@0.83.0':
-    resolution: {integrity: sha512-4VohJpL1r/O4fGE1jMOQvyDIAw59BTcQP/Y2k4McA+3TuI0xLX8osXPm5q18+B6KrMJ7xhPWiVgcYKQbkCBfPA==}
+  '@oxfmt/binding-android-arm-eabi@0.84.0':
+    resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@oxfmt/binding-android-arm64@0.83.0':
-    resolution: {integrity: sha512-y9lCwMnmua2d4cGHAwPFoYfe+B75i0J9RkvGwHli/kvFxFBRX3RW2Gl0zR5xT8bmtnjt/IR45yL+YHGuD4nJTA==}
+  '@oxfmt/binding-android-arm64@0.84.0':
+    resolution: {integrity: sha512-eF046IAZA5fBPuOdN5rn7ytI5SBLENEI2GsQ0VNoFlc9mYKzgasVlGtKoLtG9jVM/K/dQaTt72kjysW3sab1NA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@oxfmt/binding-darwin-arm64@0.83.0':
-    resolution: {integrity: sha512-dobCsYvoc0pVY8c0I8MDZRbAnqmqThbCw4m+wOWjcP1syaPrPXtE9rSHeD101nPIB5N9YEUCnCpN2lLReh/xyA==}
+  '@oxfmt/binding-darwin-arm64@0.84.0':
+    resolution: {integrity: sha512-Li6F5nf6JPxnCf6+b8fpg4Ue8IX5kas7hCVHuGnecgFQNjtX3jbBrxSiJ30bn5w5VR+lwuTkypLDsyRMxCBaMw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxfmt/binding-darwin-x64@0.83.0':
-    resolution: {integrity: sha512-VVQTPSIoHI4+OrTkah5kYitBHyHOABWlCROFTsG1s7xOPutbeff6gJ9hiCHgaTPHwk+F6U4DASkSU1Y7ge4XNw==}
+  '@oxfmt/binding-darwin-x64@0.84.0':
+    resolution: {integrity: sha512-igLkkSgEMD7qvHXNZoDBgLvTNqMprfJeyTgK8qf2yuNPeRcnqK3Pmj4UQkWlatiUUyA0470q0SgV9bIt9oXgxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@oxfmt/binding-freebsd-x64@0.83.0':
-    resolution: {integrity: sha512-3bTcEmykj9b8tQDVmyMBMIhDBpcPydkkrfPORYPY/1x9Qup0XVeLP7mRR5GPx7qfh90pkCNOcoWcjhybEIf8Lg==}
+  '@oxfmt/binding-freebsd-x64@0.84.0':
+    resolution: {integrity: sha512-heyFvuNb4HjFFEPF6cMaDuSjb1bZI3ogXcvNefQBARFO/Oi3yYwNSo1hbxmBscDPaixYCSvkcREQxSLJJ42UKA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@oxfmt/binding-linux-arm-gnueabihf@0.83.0':
-    resolution: {integrity: sha512-pJ2VKanrlX7YUdFS5oJ/WJjQm3wCqih/lnwHu/iBcY6yogKsfQSNsRCv8o/vyB6QKWkm07xmOhYL+EdhM6Ixsw==}
+  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
+    resolution: {integrity: sha512-driY1HgyHQhaahadFNkOK05Ijol1pfesUjfcLThAVT0w2s9Y9j3/hF1CuoEZSQbCr23GpnDTFZYVVErFz08cVw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxfmt/binding-linux-arm-musleabihf@0.83.0':
-    resolution: {integrity: sha512-j8ptlcuuJe4Vt6sYYLWvuzCfH7y4JVaGt4w7ZuBmjK63MK4XVYEIJMucHRLOVwt0vYdflK352IW2odIsKdR6zA==}
+  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
+    resolution: {integrity: sha512-0idV/WMxsf/J8xCGW0drJ2haoaCgX6vFbqxZBr7LsdTu65YVHTlpws1tl4RJWAHeFn3IgXVciNe3to/xGpEcXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxfmt/binding-linux-arm64-gnu@0.83.0':
-    resolution: {integrity: sha512-RKiHnz+SS4st+OIWih1aUL167CVwtDgKC5qN79xorcthKS4CYU42m19kYHfXzTSDOiBBxcDs8e2KtgvTVRvd5g==}
+  '@oxfmt/binding-linux-arm64-gnu@0.84.0':
+    resolution: {integrity: sha512-vXxxMKxUKT6hppZ0NVbIL8vRKthDCrB96x4mI08QsQjmJQCuoEL0Habvl0CbtX7c/v5CVcpn8mmY6m/wJ4v1Fg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@oxfmt/binding-linux-arm64-musl@0.83.0':
-    resolution: {integrity: sha512-HGOwKz0Rbn4HfMWy1SOTuFyPHh7hAgR2I+eUCDXKLWNteUMr+eKGnOiwQKvEpkqKlKaHVCTmnkANxTtTWj+1FA==}
+  '@oxfmt/binding-linux-arm64-musl@0.84.0':
+    resolution: {integrity: sha512-bHZoNRV2r0GZQxeJUYV/35Oz13lDztT0hiMZ0Dzp7ph+/O9wQy6mM9vwMtAti7pSzLAX+raJTys55rPZz14Oxw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@oxfmt/binding-linux-ppc64-gnu@0.83.0':
-    resolution: {integrity: sha512-1GXmvk1J/ju80laRyKqInTbP6C0kNpZPK+YRQH2dkN4uJZcPY/24DDXW/2QCuV5/Z+WIr8Aoj206A0Ya788pAQ==}
+  '@oxfmt/binding-linux-ppc64-gnu@0.84.0':
+    resolution: {integrity: sha512-6CuAnkGFTGf9T3WmnUmvBpztxyArOQmc82nOhz8QvGazsVf+S3IwUWM164EPdfQDZtNm8tVJ9fex1KMc/h/iVw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@oxfmt/binding-linux-riscv64-gnu@0.83.0':
-    resolution: {integrity: sha512-uTrFUfLos2oQlz6EniZ9LeCbbnBXilNbGUhfRB/inKa8YmihAfCd6V25T0YSpddYfBMLH6wgjjwHHC9wqIH1HA==}
+  '@oxfmt/binding-linux-riscv64-gnu@0.84.0':
+    resolution: {integrity: sha512-dwfhdQeVEd85J5Z4aYydT1R8exy7gsanMDxZecgxVB6IfgwMGFnq1RcIslLc3DB66TqNpPCdIs83X7UFjDa8JA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@oxfmt/binding-linux-riscv64-musl@0.83.0':
-    resolution: {integrity: sha512-4qgLWmTjqr8f/DsRqtXl7p+Q28P4mmJFpUUwWtV2iCPE94y7UykySmmSc9XEgNIU1zqi+B4b/8FCcbCRroAC6Q==}
+  '@oxfmt/binding-linux-riscv64-musl@0.84.0':
+    resolution: {integrity: sha512-0ucRtYRQQsQgiMyZVwSAZc1lNgB86m//GWfr1DPy8zfK8KEZh48Jgt4wNjUlnI9uoDtmGnTtJLmEMgDOnto5Bw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
 
-  '@oxfmt/binding-linux-s390x-gnu@0.83.0':
-    resolution: {integrity: sha512-YmGYySX3U+zb1SHk3Q4oMPEbzrHubw1RXhBwT41zY+TcYc4LoFKt88b4FTckenKW3RDGBtD2f2lj0rJh8ZdavA==}
+  '@oxfmt/binding-linux-s390x-gnu@0.84.0':
+    resolution: {integrity: sha512-jIk/4HdHouq3w3cpals8M4PmUsoNhOAgm6DijdiH9ye7ntjR3YonOXyy28pMFlE9IGVX4cUi99AFpVeQ2N9yxQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@oxfmt/binding-linux-x64-gnu@0.83.0':
-    resolution: {integrity: sha512-KRyITNuZN+l3ESj5YChrfEwquNz8Zio3dAXk2/Xo3/MGPc10HVjVbGXAt1GETTHBHDboKHx0oWLluEx26i4AuQ==}
+  '@oxfmt/binding-linux-x64-gnu@0.84.0':
+    resolution: {integrity: sha512-s7kT/gcE/tpVxhYxWjTnzgGPW9P4pgI4e6bCf9pRq+hqtZdPy7mfn6+nzARz5LFFNZn4rD35E7Kz60yOfsp1MQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@oxfmt/binding-linux-x64-musl@0.83.0':
-    resolution: {integrity: sha512-uJU8Qklp0ldgo3VPIqidR1aYSXuCGO42EVdu8BNkarB6gkPBgSW2rMgWRFHF0AbU/eq0ExjeV3VCdkm5UEkWWA==}
+  '@oxfmt/binding-linux-x64-musl@0.84.0':
+    resolution: {integrity: sha512-oGkt9pJj21mWSkWLKhSAAnqHEGgZAqubkVDPex9EihG5aUT6zepA2hoWGTdpnZCPoO49M7nOBY5r4Yc0wsztoQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@oxfmt/binding-openharmony-arm64@0.83.0':
-    resolution: {integrity: sha512-EbROKbkEKf0YR5Eg4zgOpPJcGFuwW0/UJUycvnpAhhRR76uu+uKwpHrXXHH2B/QlhLeU0/9EzNL+OQ4eEP2t5Q==}
+  '@oxfmt/binding-openharmony-arm64@0.84.0':
+    resolution: {integrity: sha512-BlPy6DbULTGIXdoM34o/1anD+/Q36DOjR3HhEZykFgEWigC0SHSYXM8YwsLEeBgf7qJiS/yhzslnh85079REgQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@oxfmt/binding-win32-arm64-msvc@0.83.0':
-    resolution: {integrity: sha512-Of37WC1Lg0NuuBQ+Zj/RozLoVlNNOvoaVxayE9kzkoiNOoXvGL8E5lMti+gV9FVoqFamElRtJJx2zfExrA/k9g==}
+  '@oxfmt/binding-win32-arm64-msvc@0.84.0':
+    resolution: {integrity: sha512-M4kmJmeUs8P3k6Nl21XDHf8H0tMF2F1grRi+sd26kv5keyg6DdyRUK1vtVvR654y5v6JqUxCm/7ghLGGmj0qHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@oxfmt/binding-win32-ia32-msvc@0.83.0':
-    resolution: {integrity: sha512-vX1FwkktREuAR8xnfx6Pxq9hcyJDQY0UYxbYlg9n5cDbonu8FlrCWwHC4q/h65dWCVy/mWSn71laaa/CD/Y2Ag==}
+  '@oxfmt/binding-win32-ia32-msvc@0.84.0':
+    resolution: {integrity: sha512-G+kBfMBh9nhNNzNcccAXimhgLyPxjmB9zkHVOEmvlrWAFn3gTlB/RP72bTFyxbuPedYAA7TL4ftr5ILnBSKpOQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
 
-  '@oxfmt/binding-win32-x64-msvc@0.83.0':
-    resolution: {integrity: sha512-fQiWP4LOKWrOywQwMrmVW1Mq+uL9h57GBnyw61MMhsalIk6Hfgwcbi+/GHL/+/2J1uX2fJY9OBvFHXxbQkARAQ==}
+  '@oxfmt/binding-win32-x64-msvc@0.84.0':
+    resolution: {integrity: sha512-7m96vh8e7x9W5mcAXtHEVndm2GJSXZ0ixh2PaQIQXNgJ/MBVNBF1eQaElzE+a4GuRGTn4OmrPbEni1SZNDFtnA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -7602,8 +7602,8 @@ packages:
   os-browserify@0.3.0:
     resolution: {integrity: sha512-gjcpUc3clBf9+210TRaDWbf+rZZZEshZ+DlXMRCeAjp0xhTrnQsKHypIy1J3d5hKdUzj69t708EHtU8P6bUn0A==}
 
-  oxfmt@0.83.0:
-    resolution: {integrity: sha512-adO1lpcbDm74FxJyBCbVUmYGP7I2mNYk+7nph3lcKVgmRklELS3x2dXVB0Os/tVN3DxY/13bWqGaXxRcKismSA==}
+  oxfmt@0.84.0:
+    resolution: {integrity: sha512-KqySqB7PaApbMHyfqV2b1k44MkNYgRB6SxHdA/kTFvZoe5a+5rMEy9ctAi6F9xPeNfMd8ZYqNwBj8LloSn1eww==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -10294,16 +10294,16 @@ snapshots:
       - search-insights
       - supports-color
 
-  '@apify/docs-theme@1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@apify/docs-theme@1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack@5.113.0)':
     dependencies:
       '@apify/docs-search-modal': 1.4.0(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(supports-color@10.2.2)
       '@apify/ui-icons': 1.62.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@apify/ui-library': 1.181.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@stackql/docusaurus-plugin-hubspot': 1.1.0
       algoliasearch: 5.68.0
       algoliasearch-helper: 3.31.0(algoliasearch@5.68.0)
-      babel-loader: 10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      babel-loader: 10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0)
       clsx: 2.1.1
       docusaurus-gtm-plugin: 0.0.2
       postcss-preset-env: 11.6.3(postcss@8.5.34)
@@ -10345,17 +10345,16 @@ snapshots:
       - uglify-js
       - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@apify/docusaurus-plugin-typedoc-api@5.1.16(6c575971bfd945bf1aba0655e17f120b)':
+  '@apify/docusaurus-plugin-typedoc-api@5.1.16(d6083e9763269aeb480113f882f20a82)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/preset-classic': 3.10.2(668d18077a51bdccd6521782d86cd976)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/preset-classic': 3.10.2(c2cb70d41612bdf4c2da88a2e4aacd45)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@types/react': 19.3.3
       '@vscode/codicons': 0.0.35
       cheerio: 1.2.0
@@ -12174,7 +12173,7 @@ snapshots:
       - '@algolia/client-search'
       - algoliasearch
 
-  '@docusaurus/babel@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/babel@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
@@ -12186,7 +12185,7 @@ snapshots:
       '@babel/runtime': 7.29.17
       '@babel/traverse': 7.29.18(supports-color@10.2.2)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       babel-plugin-dynamic-import-node: 2.3.3
       fs-extra: 11.4.1
       tslib: 2.9.1
@@ -12210,38 +12209,36 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/bundler@3.10.2(fb2fb3da79511e87c7c06e7d6b6488fe)':
+  '@docusaurus/bundler@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(typescript@6.0.3)(webpack-cli@7.3.3)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
-      '@docusaurus/babel': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/babel': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@docusaurus/cssnano-preset': 3.10.2
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      babel-loader: 9.2.1(@babel/core@7.29.17(supports-color@10.2.2))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      babel-loader: 9.2.1(@babel/core@7.29.17(supports-color@10.2.2))(webpack@5.113.0)
       clean-css: 5.3.3
-      copy-webpack-plugin: 11.0.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      css-loader: 6.11.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      css-minimizer-webpack-plugin: 5.0.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      copy-webpack-plugin: 11.0.0(webpack@5.113.0)
+      css-loader: 6.11.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0)
+      css-minimizer-webpack-plugin: 5.0.1(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(webpack@5.113.0)
       cssnano: 6.1.2(postcss@8.5.34)
-      file-loader: 6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      file-loader: 6.2.0(webpack@5.113.0)
       html-minifier-terser: 7.2.0
-      mini-css-extract-plugin: 2.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      null-loader: 4.0.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      mini-css-extract-plugin: 2.10.2(webpack@5.113.0)
+      null-loader: 4.0.1(webpack@5.113.0)
       postcss: 8.5.34
-      postcss-loader: 7.3.4(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      postcss-loader: 7.3.4(postcss@8.5.34)(typescript@6.0.3)(webpack@5.113.0)
       postcss-preset-env: 10.6.1(postcss@8.5.34)
-      terser-webpack-plugin: 5.6.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      terser-webpack-plugin: 5.6.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack@5.113.0)
       tslib: 2.9.1
-      url-loader: 4.1.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(file-loader@6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-      webpackbar: 7.0.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      url-loader: 4.1.1(file-loader@6.2.0(webpack@5.113.0))(webpack@5.113.0)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      webpackbar: 7.0.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0)
     optionalDependencies:
-      '@docusaurus/faster': 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/faster': 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -12250,14 +12247,10 @@ snapshots:
       - '@swc/core'
       - '@swc/css'
       - '@swc/html'
-      - clean-css
-      - cssnano
       - csso
       - esbuild
-      - html-minifier-terser
       - imagemin
       - lightningcss
-      - postcss
       - react
       - react-dom
       - sharp
@@ -12265,19 +12258,17 @@ snapshots:
       - svgo
       - typescript
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/core@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/core@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/babel': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/bundler': 3.10.2(fb2fb3da79511e87c7c06e7d6b6488fe)
+      '@docusaurus/babel': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/bundler': 3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(typescript@6.0.3)(webpack-cli@7.3.3)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       boxen: 6.2.1
       chalk: 4.1.2
@@ -12293,7 +12284,7 @@ snapshots:
       execa: 5.1.1
       fs-extra: 11.4.1
       html-tags: 3.3.1
-      html-webpack-plugin: 5.6.8(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      html-webpack-plugin: 5.6.8(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0)
       leven: 3.1.0
       lodash: 4.18.1
       open: 8.4.2
@@ -12303,7 +12294,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-helmet-async: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       react-loadable: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
-      react-loadable-ssr-addon-v5-slorber: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      react-loadable-ssr-addon-v5-slorber: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.113.0)
       react-router: 5.3.4(react@19.3.1)
       react-router-config: 5.1.1(react-router@5.3.4(react@19.3.1))(react@19.3.1)
       react-router-dom: 5.3.4(react@19.3.1)
@@ -12312,12 +12303,12 @@ snapshots:
       tinypool: 1.1.1
       tslib: 2.9.1
       update-notifier: 6.0.2
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       webpack-bundle-analyzer: 4.10.2
-      webpack-dev-server: 5.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(debug@4.4.3(supports-color@10.2.2))(html-minifier-terser@7.2.0)(postcss@8.5.34)(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0)
+      webpack-dev-server: 5.2.7(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0)
       webpack-merge: 6.0.1
     optionalDependencies:
-      '@docusaurus/faster': 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/faster': 3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -12342,9 +12333,7 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
   '@docusaurus/cssnano-preset@3.10.2':
     dependencies:
@@ -12353,22 +12342,21 @@ snapshots:
       postcss-sort-media-queries: 5.2.0(postcss@8.5.34)
       tslib: 2.9.1
 
-  '@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
       '@swc/html': 1.16.30
       browserslist: 4.29.6
       lightningcss: 1.33.0
       semver: 7.8.6
-      swc-loader: 0.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      swc-loader: 0.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(webpack@5.113.0)
       tslib: 2.9.1
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
-      - '@swc/core'
       - '@swc/css'
       - '@swc/helpers'
       - clean-css
@@ -12381,25 +12369,23 @@ snapshots:
       - sharp
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
   '@docusaurus/logger@3.10.2':
     dependencies:
       chalk: 4.1.2
       tslib: 2.9.1
 
-  '@docusaurus/mdx-loader@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/mdx-loader@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@mdx-js/mdx': 3.1.1(supports-color@10.2.2)
       '@slorber/remark-comment': 1.0.0
       escape-html: 1.0.3
       estree-util-value-to-estree: 3.5.0
-      file-loader: 6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      file-loader: 6.2.0(webpack@5.113.0)
       fs-extra: 11.4.1
       image-size: 2.3.0
       mdast-util-mdx: 3.0.0(supports-color@10.2.2)
@@ -12415,9 +12401,9 @@ snapshots:
       tslib: 2.9.1
       unified: 11.0.5
       unist-util-visit: 5.2.0
-      url-loader: 4.1.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(file-loader@6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      url-loader: 4.1.1(file-loader@6.2.0(webpack@5.113.0))(webpack@5.113.0)
       vfile: 6.0.3
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -12436,13 +12422,11 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/module-type-aliases@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/module-type-aliases@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@types/history': 4.7.11
       '@types/react': 19.3.3
       '@types/react-router-config': 5.0.11
@@ -12469,21 +12453,19 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-content-blog@3.10.2(3eebbe5e96f6548d751b29ad9399f9e0)':
+  '@docusaurus/plugin-content-blog@3.10.2(8c3d0ecdb6456b4bccbf33cea9ef7be5)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       cheerio: 1.0.0-rc.12
       combine-promises: 1.2.0
       feed: 4.2.2
@@ -12496,7 +12478,7 @@ snapshots:
       tslib: 2.9.1
       unist-util-visit: 5.2.0
       utility-types: 3.11.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@docusaurus/faster'
       - '@mdx-js/react'
@@ -12523,21 +12505,19 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@types/react-router-config': 5.0.11
       combine-promises: 1.2.0
       fs-extra: 11.4.1
@@ -12548,7 +12528,7 @@ snapshots:
       schema-dts: 1.1.5
       tslib: 2.9.1
       utility-types: 3.11.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@docusaurus/faster'
       - '@mdx-js/react'
@@ -12575,22 +12555,20 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-content-pages@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-content-pages@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       fs-extra: 11.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@docusaurus/faster'
       - '@mdx-js/react'
@@ -12617,16 +12595,14 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-css-cascade-layers@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-css-cascade-layers@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@docusaurus/faster'
@@ -12656,15 +12632,13 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-debug@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-debug@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       fs-extra: 11.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -12696,15 +12670,13 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-google-analytics@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-google-analytics@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
@@ -12734,15 +12706,13 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-google-gtag@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-google-gtag@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
@@ -12772,15 +12742,13 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-google-tag-manager@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-google-tag-manager@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
@@ -12810,18 +12778,16 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-sitemap@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-sitemap@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       fs-extra: 11.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -12853,22 +12819,20 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/plugin-svgr@3.10.2(df74e568cedb24bbf1ecce142abc8cdb)':
+  '@docusaurus/plugin-svgr@3.10.2(c5c47dafbfc940cb82769d154dd5fa42)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
       '@svgr/webpack': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@docusaurus/faster'
       - '@mdx-js/react'
@@ -12895,27 +12859,25 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/preset-classic@3.10.2(668d18077a51bdccd6521782d86cd976)':
+  '@docusaurus/preset-classic@3.10.2(c2cb70d41612bdf4c2da88a2e4aacd45)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-content-blog': 3.10.2(3eebbe5e96f6548d751b29ad9399f9e0)
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-content-pages': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-css-cascade-layers': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-debug': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-google-analytics': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-google-gtag': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-google-tag-manager': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-sitemap': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-svgr': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/theme-classic': 3.10.2(0cf56111c6b53d7b0c2160d6529466c4)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/theme-search-algolia': 3.10.2(668d18077a51bdccd6521782d86cd976)
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-content-blog': 3.10.2(8c3d0ecdb6456b4bccbf33cea9ef7be5)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-content-pages': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-css-cascade-layers': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-debug': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-google-analytics': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-google-gtag': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-google-tag-manager': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-sitemap': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-svgr': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/theme-classic': 3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(typescript@6.0.3)(webpack-cli@7.3.3)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/theme-search-algolia': 3.10.2(c2cb70d41612bdf4c2da88a2e4aacd45)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
@@ -12947,30 +12909,28 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
   '@docusaurus/react-loadable@6.0.0(react@19.3.1)':
     dependencies:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@docusaurus/theme-classic@3.10.2(0cf56111c6b53d7b0c2160d6529466c4)':
+  '@docusaurus/theme-classic@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@swc/helpers@0.5.24)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(typescript@6.0.3)(webpack-cli@7.3.3)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/plugin-content-blog': 3.10.2(3eebbe5e96f6548d751b29ad9399f9e0)
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/plugin-content-pages': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/plugin-content-blog': 3.10.2(8c3d0ecdb6456b4bccbf33cea9ef7be5)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/plugin-content-pages': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@docusaurus/theme-translations': 3.10.2
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       clsx: 2.1.1
       copy-text-to-clipboard: 3.2.2
@@ -13005,24 +12965,21 @@ snapshots:
       - html-minifier-terser
       - imagemin
       - lightningcss
-      - postcss
       - sharp
       - supports-color
       - svgo
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/theme-common@3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/theme-common@3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
-      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/mdx-loader': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/module-type-aliases': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@types/history': 4.7.11
       '@types/react': 19.3.3
       '@types/react-router-config': 5.0.11
@@ -13051,21 +13008,19 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/theme-search-algolia@3.10.2(668d18077a51bdccd6521782d86cd976)':
+  '@docusaurus/theme-search-algolia@3.10.2(c2cb70d41612bdf4c2da88a2e4aacd45)':
     dependencies:
       '@algolia/autocomplete-core': 1.19.14(@algolia/client-search@5.68.0)(algoliasearch@5.65.1)(search-insights@2.17.3)
       '@docsearch/react': 4.7.1(@algolia/client-search@5.68.0)(@types/react@19.3.3)(algoliasearch@5.65.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/plugin-content-docs': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
-      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/plugin-content-docs': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
+      '@docusaurus/theme-common': 3.10.2(@docusaurus/plugin-content-docs@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       '@docusaurus/theme-translations': 3.10.2
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-validation': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       algoliasearch: 5.65.1
       algoliasearch-helper: 3.30.4(algoliasearch@5.65.1)
       clsx: 2.1.1
@@ -13105,16 +13060,14 @@ snapshots:
       - typescript
       - uglify-js
       - utf-8-validate
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
   '@docusaurus/theme-translations@3.10.2':
     dependencies:
       fs-extra: 11.4.1
       tslib: 2.9.1
 
-  '@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/types@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
       '@mdx-js/mdx': 3.1.1(supports-color@10.2.2)
       '@types/history': 4.7.11
@@ -13126,7 +13079,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-helmet-async: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       utility-types: 3.11.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       webpack-merge: 5.10.0
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -13146,13 +13099,11 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/utils-common@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/utils-common@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -13174,15 +13125,13 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/utils-validation@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/utils-validation@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/utils': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       fs-extra: 11.4.1
       joi: 17.13.9
       js-yaml: 4.3.3
@@ -13208,19 +13157,17 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
-  '@docusaurus/utils@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@docusaurus/utils@3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)':
     dependencies:
       '@11ty/gray-matter': 1.0.0
       '@docusaurus/logger': 3.10.2
-      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@docusaurus/types': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      '@docusaurus/utils-common': 3.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.2)(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       escape-string-regexp: 4.0.0
       execa: 5.1.1
-      file-loader: 6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      file-loader: 6.2.0(webpack@5.113.0)
       fs-extra: 11.4.1
       github-slugger: 1.5.0
       globby: 11.1.0
@@ -13232,9 +13179,9 @@ snapshots:
       prompts: 2.4.2
       resolve-pathname: 3.0.0
       tslib: 2.9.1
-      url-loader: 4.1.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(file-loader@6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      url-loader: 4.1.1(file-loader@6.2.0(webpack@5.113.0))(webpack@5.113.0)
       utility-types: 3.11.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -13255,9 +13202,7 @@ snapshots:
       - supports-color
       - svgo
       - uglify-js
-      - webpack
       - webpack-cli
-      - webpack-dev-server
 
   '@emnapi/core@1.11.3':
     dependencies:
@@ -13845,61 +13790,61 @@ snapshots:
 
   '@oxc-project/types@0.161.0': {}
 
-  '@oxfmt/binding-android-arm-eabi@0.83.0':
+  '@oxfmt/binding-android-arm-eabi@0.84.0':
     optional: true
 
-  '@oxfmt/binding-android-arm64@0.83.0':
+  '@oxfmt/binding-android-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-darwin-arm64@0.83.0':
+  '@oxfmt/binding-darwin-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-darwin-x64@0.83.0':
+  '@oxfmt/binding-darwin-x64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-freebsd-x64@0.83.0':
+  '@oxfmt/binding-freebsd-x64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm-gnueabihf@0.83.0':
+  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm-musleabihf@0.83.0':
+  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm64-gnu@0.83.0':
+  '@oxfmt/binding-linux-arm64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm64-musl@0.83.0':
+  '@oxfmt/binding-linux-arm64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-ppc64-gnu@0.83.0':
+  '@oxfmt/binding-linux-ppc64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-riscv64-gnu@0.83.0':
+  '@oxfmt/binding-linux-riscv64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-riscv64-musl@0.83.0':
+  '@oxfmt/binding-linux-riscv64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-s390x-gnu@0.83.0':
+  '@oxfmt/binding-linux-s390x-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-x64-gnu@0.83.0':
+  '@oxfmt/binding-linux-x64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-x64-musl@0.83.0':
+  '@oxfmt/binding-linux-x64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-openharmony-arm64@0.83.0':
+  '@oxfmt/binding-openharmony-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-arm64-msvc@0.83.0':
+  '@oxfmt/binding-win32-arm64-msvc@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-ia32-msvc@0.83.0':
+  '@oxfmt/binding-win32-ia32-msvc@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-x64-msvc@0.83.0':
+  '@oxfmt/binding-win32-x64-msvc@0.84.0':
     optional: true
 
   '@oxlint-tsgolint/darwin-arm64@7.1.2000':
@@ -14831,9 +14776,9 @@ snapshots:
 
   '@sideway/pinpoint@2.0.0': {}
 
-  '@signalwire/docusaurus-plugin-llms-txt@1.2.2(patch_hash=7a2223d63ec437e823d7f72d8326cd8c35de63bdff98622db171192f9ad2f6ee)(@docusaurus/core@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(supports-color@10.2.2)':
+  '@signalwire/docusaurus-plugin-llms-txt@1.2.2(patch_hash=7a2223d63ec437e823d7f72d8326cd8c35de63bdff98622db171192f9ad2f6ee)(@docusaurus/core@3.10.2(c5c47dafbfc940cb82769d154dd5fa42))(supports-color@10.2.2)':
     dependencies:
-      '@docusaurus/core': 3.10.2(df74e568cedb24bbf1ecce142abc8cdb)
+      '@docusaurus/core': 3.10.2(c5c47dafbfc940cb82769d154dd5fa42)
       fs-extra: 11.4.1
       hast-util-select: 6.0.5
       hast-util-to-html: 9.0.7
@@ -15502,8 +15447,8 @@ snapshots:
       clean-stack: 2.2.0
       indent-string: 4.0.0
 
-  ajv-formats@3.0.1:
-    dependencies:
+  ajv-formats@3.0.1(ajv@8.20.0):
+    optionalDependencies:
       ajv: 8.20.0
 
   ajv-keywords@3.5.2(ajv@6.15.0):
@@ -15678,36 +15623,20 @@ snapshots:
       - debug
       - supports-color
 
-  babel-loader@10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  babel-loader@10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       find-up: 5.0.0
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
-  babel-loader@9.2.1(@babel/core@7.29.17(supports-color@10.2.2))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  babel-loader@9.2.1(@babel/core@7.29.17(supports-color@10.2.2))(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       find-cache-dir: 4.0.0
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      schema-utils: 4.8.7(webpack@5.113.0)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   babel-plugin-dynamic-import-node@2.3.3:
     dependencies:
@@ -16209,23 +16138,15 @@ snapshots:
 
   copy-text-to-clipboard@3.2.2: {}
 
-  copy-webpack-plugin@11.0.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  copy-webpack-plugin@11.0.0(webpack@5.113.0):
     dependencies:
       fast-glob: 3.3.3
       glob-parent: 6.0.2
       globby: 13.2.2
       normalize-path: 3.0.0
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       serialize-javascript: 6.0.2
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   core-js-compat@3.51.0:
     dependencies:
@@ -16329,7 +16250,7 @@ snapshots:
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
-  css-loader@6.11.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  css-loader@6.11.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.34)
       postcss: 8.5.34
@@ -16341,37 +16262,22 @@ snapshots:
       semver: 7.8.6
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
-  css-minimizer-webpack-plugin@5.0.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  css-minimizer-webpack-plugin@5.0.1(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(webpack@5.113.0):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       cssnano: 6.1.2(postcss@8.5.34)
       jest-worker: 29.7.0
       postcss: 8.5.34
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       serialize-javascript: 6.0.2
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     optionalDependencies:
       clean-css: 5.3.3
       csso: 5.0.5
       esbuild: 0.28.2
       lightningcss: 1.33.0
-    transitivePeerDependencies:
-      - '@swc/core'
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
 
   css-prefers-color-scheme@10.0.0(postcss@8.5.34):
     dependencies:
@@ -16978,19 +16884,11 @@ snapshots:
     dependencies:
       xml-js: 1.6.11
 
-  file-loader@6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  file-loader@6.2.0(webpack@5.113.0):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   file-type@21.3.4(supports-color@10.2.2):
     dependencies:
@@ -17516,7 +17414,7 @@ snapshots:
 
   html-void-elements@3.0.0: {}
 
-  html-webpack-plugin@5.6.8(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  html-webpack-plugin@5.6.8(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0):
     dependencies:
       '@types/html-minifier-terser': 6.1.0
       html-minifier-terser: 6.1.0
@@ -17525,15 +17423,7 @@ snapshots:
       tapable: 2.3.6
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   htmlparser2@10.1.0:
     dependencies:
@@ -18718,19 +18608,11 @@ snapshots:
 
   mimic-response@4.0.0: {}
 
-  mini-css-extract-plugin@2.10.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  mini-css-extract-plugin@2.10.2(webpack@5.113.0):
     dependencies:
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       tapable: 2.3.6
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   miniflare@4.20260730.0:
     dependencies:
@@ -18772,12 +18654,12 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.16.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  minimizer-webpack-plugin@5.16.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack@5.113.0):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       terser: 5.51.4
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     optionalDependencies:
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
       '@swc/html': 1.16.30
@@ -18790,9 +18672,6 @@ snapshots:
       postcss: 8.5.34
       sharp: 0.35.2
       svgo: 3.3.5
-    transitivePeerDependencies:
-      - webpack-cli
-      - webpack-dev-server
 
   minipass@7.1.3: {}
 
@@ -18852,19 +18731,11 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  null-loader@4.0.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  null-loader@4.0.1(webpack@5.113.0):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   object-assign@4.1.1: {}
 
@@ -18937,29 +18808,29 @@ snapshots:
 
   os-browserify@0.3.0: {}
 
-  oxfmt@0.83.0:
+  oxfmt@0.84.0:
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
-      '@oxfmt/binding-android-arm-eabi': 0.83.0
-      '@oxfmt/binding-android-arm64': 0.83.0
-      '@oxfmt/binding-darwin-arm64': 0.83.0
-      '@oxfmt/binding-darwin-x64': 0.83.0
-      '@oxfmt/binding-freebsd-x64': 0.83.0
-      '@oxfmt/binding-linux-arm-gnueabihf': 0.83.0
-      '@oxfmt/binding-linux-arm-musleabihf': 0.83.0
-      '@oxfmt/binding-linux-arm64-gnu': 0.83.0
-      '@oxfmt/binding-linux-arm64-musl': 0.83.0
-      '@oxfmt/binding-linux-ppc64-gnu': 0.83.0
-      '@oxfmt/binding-linux-riscv64-gnu': 0.83.0
-      '@oxfmt/binding-linux-riscv64-musl': 0.83.0
-      '@oxfmt/binding-linux-s390x-gnu': 0.83.0
-      '@oxfmt/binding-linux-x64-gnu': 0.83.0
-      '@oxfmt/binding-linux-x64-musl': 0.83.0
-      '@oxfmt/binding-openharmony-arm64': 0.83.0
-      '@oxfmt/binding-win32-arm64-msvc': 0.83.0
-      '@oxfmt/binding-win32-ia32-msvc': 0.83.0
-      '@oxfmt/binding-win32-x64-msvc': 0.83.0
+      '@oxfmt/binding-android-arm-eabi': 0.84.0
+      '@oxfmt/binding-android-arm64': 0.84.0
+      '@oxfmt/binding-darwin-arm64': 0.84.0
+      '@oxfmt/binding-darwin-x64': 0.84.0
+      '@oxfmt/binding-freebsd-x64': 0.84.0
+      '@oxfmt/binding-linux-arm-gnueabihf': 0.84.0
+      '@oxfmt/binding-linux-arm-musleabihf': 0.84.0
+      '@oxfmt/binding-linux-arm64-gnu': 0.84.0
+      '@oxfmt/binding-linux-arm64-musl': 0.84.0
+      '@oxfmt/binding-linux-ppc64-gnu': 0.84.0
+      '@oxfmt/binding-linux-riscv64-gnu': 0.84.0
+      '@oxfmt/binding-linux-riscv64-musl': 0.84.0
+      '@oxfmt/binding-linux-s390x-gnu': 0.84.0
+      '@oxfmt/binding-linux-x64-gnu': 0.84.0
+      '@oxfmt/binding-linux-x64-musl': 0.84.0
+      '@oxfmt/binding-openharmony-arm64': 0.84.0
+      '@oxfmt/binding-win32-arm64-msvc': 0.84.0
+      '@oxfmt/binding-win32-ia32-msvc': 0.84.0
+      '@oxfmt/binding-win32-x64-msvc': 0.84.0
 
   oxlint-tsgolint@7.1.2000:
     optionalDependencies:
@@ -19410,21 +19281,15 @@ snapshots:
       '@csstools/utilities': 3.0.0(postcss@8.5.34)
       postcss: 8.5.34
 
-  postcss-loader@7.3.4(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  postcss-loader@7.3.4(postcss@8.5.34)(typescript@6.0.3)(webpack@5.113.0):
     dependencies:
       cosmiconfig: 8.3.6(typescript@6.0.3)
       jiti: 1.21.7
       postcss: 8.5.34
       semver: 7.8.6
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
       - typescript
-      - webpack-cli
-      - webpack-dev-server
 
   postcss-logical@8.1.0(postcss@8.5.34):
     dependencies:
@@ -19976,19 +19841,11 @@ snapshots:
       iconv-lite: 0.7.3
       unpipe: 1.0.0
 
-  raw-loader@4.0.2(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  raw-loader@4.0.2(webpack@5.113.0):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   rc@1.2.8:
     dependencies:
@@ -20026,19 +19883,11 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.113.0):
     dependencies:
       '@babel/runtime': 7.29.17
       react-loadable: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   react-markdown@10.1.0(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2):
     dependencies:
@@ -20481,22 +20330,14 @@ snapshots:
       ajv: 6.15.0
       ajv-keywords: 3.5.2(ajv@6.15.0)
 
-  schema-utils@4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  schema-utils@4.8.7(webpack@5.113.0):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 3.0.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   search-insights@2.17.3: {}
 
@@ -20962,18 +20803,11 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  swc-loader@0.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  swc-loader@0.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(webpack@5.113.0):
     dependencies:
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
       '@swc/counter': 0.1.3
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   tabbable@6.5.3: {}
 
@@ -20981,13 +20815,13 @@ snapshots:
 
   tapable@2.3.6: {}
 
-  terser-webpack-plugin@5.6.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  terser-webpack-plugin@5.6.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack@5.113.0):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       terser: 5.51.4
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     optionalDependencies:
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
       '@swc/html': 1.16.30
@@ -20998,9 +20832,6 @@ snapshots:
       html-minifier-terser: 7.2.0
       lightningcss: 1.33.0
       postcss: 8.5.34
-    transitivePeerDependencies:
-      - webpack-cli
-      - webpack-dev-server
 
   terser@5.51.4:
     dependencies:
@@ -21254,22 +21085,14 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  url-loader@4.1.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(file-loader@6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  url-loader@4.1.1(file-loader@6.2.0(webpack@5.113.0))(webpack@5.113.0):
     dependencies:
       loader-utils: 2.0.4
       mime-types: 2.1.35
       schema-utils: 3.3.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
     optionalDependencies:
-      file-loader: 6.2.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      file-loader: 6.2.0(webpack@5.113.0)
 
   url@0.11.4:
     dependencies:
@@ -21403,47 +21226,33 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  webpack-cli@7.3.3(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(js-yaml@5.5.1)(json5@2.2.3)(postcss@8.5.34)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  webpack-cli@7.3.3(js-yaml@5.5.1)(json5@2.2.3)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
       webpack-merge: 6.0.1
     optionalDependencies:
       js-yaml: 5.5.1
       json5: 2.2.3
       webpack-bundle-analyzer: 4.10.2
-      webpack-dev-server: 5.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(debug@4.4.3(supports-color@10.2.2))(html-minifier-terser@7.2.0)(postcss@8.5.34)(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
+      webpack-dev-server: 5.2.7(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0)
 
-  webpack-dev-middleware@7.4.6(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  webpack-dev-middleware@7.4.6(webpack@5.113.0):
     dependencies:
       colorette: 2.0.20
       memfs: 4.80.1
       mime-types: 3.0.2
       on-finished: 2.4.2
       range-parser: 1.3.0
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
     optionalDependencies:
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
-  webpack-dev-server@5.2.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(debug@4.4.3(supports-color@10.2.2))(html-minifier-terser@7.2.0)(postcss@8.5.34)(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0):
+  webpack-dev-server@5.2.7(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(webpack-cli@7.3.3)(webpack@5.113.0):
     dependencies:
       '@types/bonjour': 3.5.13
       '@types/connect-history-api-fallback': 1.5.4
@@ -21466,24 +21275,19 @@ snapshots:
       launch-editor: 2.14.2
       open: 10.2.0
       p-retry: 6.2.1
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       selfsigned: 5.5.0
       serve-index: 1.9.2(supports-color@10.2.2)
       sockjs: 0.3.24
       spdy: 4.0.2(supports-color@10.2.2)
-      webpack-dev-middleware: 7.4.6(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      webpack-dev-middleware: 7.4.6(webpack@5.113.0)
       ws: 8.23.2
     optionalDependencies:
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-      webpack-cli: 7.3.3(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(js-yaml@5.5.1)(json5@2.2.3)(postcss@8.5.34)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
+      webpack-cli: 7.3.3(js-yaml@5.5.1)(json5@2.2.3)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
-      - '@swc/core'
       - bufferutil
-      - clean-css
-      - cssnano
       - debug
-      - html-minifier-terser
-      - postcss
       - supports-color
       - utf-8-validate
 
@@ -21501,7 +21305,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7):
+  webpack@5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -21514,13 +21318,13 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      schema-utils: 4.8.7(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      minimizer-webpack-plugin: 5.16.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack@5.113.0)
+      schema-utils: 4.8.7(webpack@5.113.0)
       tapable: 2.3.6
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     optionalDependencies:
-      webpack-cli: 7.3.3(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(js-yaml@5.5.1)(json5@2.2.3)(postcss@8.5.34)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      webpack-cli: 7.3.3(js-yaml@5.5.1)(json5@2.2.3)(webpack-bundle-analyzer@4.10.2)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -21538,9 +21342,8 @@ snapshots:
       - sharp
       - svgo
       - uglify-js
-      - webpack-dev-server
 
-  webpackbar@7.0.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  webpackbar@7.0.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.113.0):
     dependencies:
       ansis: 3.17.0
       consola: 3.4.2
@@ -21548,15 +21351,7 @@ snapshots:
       std-env: 3.10.0
     optionalDependencies:
       '@rspack/core': 1.7.12(@swc/helpers@0.5.24)
-      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-    transitivePeerDependencies:
-      - '@swc/core'
-      - clean-css
-      - cssnano
-      - html-minifier-terser
-      - postcss
-      - webpack-cli
-      - webpack-dev-server
+      webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.2)(svgo@3.3.5)(webpack-cli@7.3.3)
 
   websocket-driver@0.7.5:
     dependencies:
