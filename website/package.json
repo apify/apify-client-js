@@ -19,16 +19,16 @@
     },
     "devDependencies": {
         "@apify/tsconfig": "^0.2.0",
-        "@types/react": "^19.3.3",
+        "@types/react": "^19.3.4",
         "markdownlint": "^0.42.2",
         "markdownlint-cli": "^0.50.1",
         "path-browserify": "^1.0.1",
-        "rimraf": "^6.1.4",
+        "rimraf": "^6.1.6",
         "typescript": "^6.0.3"
     },
     "dependencies": {
         "@apify/docs-theme": "^1.0.300",
-        "@apify/docusaurus-plugin-typedoc-api": "^5.1.16",
+        "@apify/docusaurus-plugin-typedoc-api": "^5.1.17",
         "@docusaurus/core": "^3.10.2",
         "@docusaurus/faster": "^3.10.2",
         "@docusaurus/preset-classic": "^3.10.2",
