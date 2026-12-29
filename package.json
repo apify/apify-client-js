@@ -135,7 +135,7 @@
         "typescript-v6": "npm:typescript@^6.0.3",
         "vitest": "^5.1.2",
         "webpack": "^5.113.0",
-        "webpack-cli": "^7.3.3"
+        "webpack-cli": "^8.0.0"
     },
     "packageManager": "pnpm@12.31.0",
     "devEngines": {
