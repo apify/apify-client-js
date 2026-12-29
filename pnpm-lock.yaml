@@ -310,8 +310,8 @@ importers:
   website:
     dependencies:
       '@apify/docs-theme':
-        specifier: ^1.0.300
-        version: 1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        specifier: ^1.0.301
+        version: 1.0.301(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@apify/docusaurus-plugin-typedoc-api':
         specifier: ^5.1.16
         version: 5.1.16(6c575971bfd945bf1aba0655e17f120b)
@@ -594,8 +594,8 @@ packages:
       react: '> 18.0.0'
       react-dom: '> 18.0.0'
 
-  '@apify/docs-theme@1.0.300':
-    resolution: {integrity: sha512-aDz0csvt/l7aAd2Bah1BX1UR8Dr9Pjbcc/Oo2OS6vUa9EOqFTVoJ/wBjJxeC5rg7bjCKmwqqGUoJ0K4QKYGrmA==}
+  '@apify/docs-theme@1.0.301':
+    resolution: {integrity: sha512-b+FJ+iiAECbEsb6clRvBZV7CnT6FR2GSXjdQrGoycQIFXDH0jhYYjEU92g5KmrJFQPSkkKVAkGt3H131xUT4sw==}
     peerDependencies:
       clsx: '*'
       react: '*'
@@ -10294,7 +10294,7 @@ snapshots:
       - search-insights
       - supports-color
 
-  '@apify/docs-theme@1.0.300(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@apify/docs-theme@1.0.301(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@docusaurus/plugin-content-docs@3.10.2(df74e568cedb24bbf1ecce142abc8cdb))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/html@1.16.30)(@types/react@19.3.3)(clean-css@5.3.3)(clsx@2.1.1)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(sharp@0.35.2)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(svgo@3.3.5)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
       '@apify/docs-search-modal': 1.4.0(@algolia/client-search@5.68.0)(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@16.13.1)(react@19.3.1)(search-insights@2.17.3)(supports-color@10.2.2)
       '@apify/ui-icons': 1.62.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
