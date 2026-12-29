@@ -1184,7 +1184,6 @@ export const storeActorList = {
                 minimalMaxTotalChargeUsd: 0.5,
                 pricingPerEvent: {},
             },
-            isWhiteListedForAgenticPayments: false,
             actorReviewCount: 69,
             actorReviewRating: 4.7,
             bookmarkCount: 1269,
