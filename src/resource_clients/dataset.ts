@@ -476,7 +476,8 @@ export class DatasetClient<
 
         const dataset = await this.get({ timeoutSecs, signal });
 
-        let createdItemsPublicUrl = new URL(this.buildPublicUrl('items'));
+        const publicClient = !this.id && dataset ? this.apifyClient.dataset<Data>(dataset.id) : this;
+        let createdItemsPublicUrl = new URL(publicClient.buildPublicUrl('items'));
 
         if (dataset?.urlSigningSecretKey) {
             const signature = await createStorageContentSignatureAsync({
