@@ -12,7 +12,13 @@ import * as schemas from '../schemas.js';
 import { renamedRunTimeoutShape, timeoutOptionsSchema, timeoutOptionsShape } from '../timeouts.js';
 import { runtime } from '#runtime';
 import type { PaginatedList, PaginationOptions } from '../utils.js';
-import { anyObjectSchema, paginationOptionsShape, parseArgument, parseResponse } from '../utils.js';
+import {
+    anyObjectSchema,
+    DEFAULT_ITERATE_CHUNK_SIZE,
+    paginationOptionsShape,
+    parseArgument,
+    parseResponse,
+} from '../utils.js';
 import type { ActorInput, Run } from './actor.js';
 import { DatasetClient } from './dataset.js';
 import { KeyValueStoreClient } from './key_value_store.js';
@@ -63,8 +69,6 @@ const iterateDatasetItemsOptionsSchema = z.strictObject({
     pollIntervalSecs: z.number().min(0).optional(),
     ...timeoutOptionsShape,
 });
-
-const DEFAULT_ITERATE_CHUNK_SIZE = 1000;
 
 /**
  * Client for managing a specific Actor run.
