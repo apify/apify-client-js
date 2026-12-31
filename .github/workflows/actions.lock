@@ -10,8 +10,8 @@ workflows:
         - 'denoland/setup-deno@v2.0.5'
         - 'lycheeverse/lychee-action@v2.9.0'
         - 'oven-sh/setup-bun@v2.2.0'
-        - 'peter-evans/create-or-update-comment@v5.0.0'
-        - 'peter-evans/find-comment@v4.0.0'
+        - 'peter-evans/create-or-update-comment@v5.0.2'
+        - 'peter-evans/find-comment@v4.0.1'
     '.github/workflows/check_actions_lock.yaml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -161,14 +161,14 @@ dependencies:
         commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
         owner_id: 108928776
         repo_id: 512644635
-    'peter-evans/create-or-update-comment@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-e8674b075228eee787fea43ef493e45ece1004c9'
+    'peter-evans/create-or-update-comment@v5.0.2':
+        ref: 'v5.0.2'
+        commit: 'sha1-e9ce7558a3004160b6faead2e02f5b034f67f4ce'
         owner_id: 18365890
         repo_id: 223708643
-    'peter-evans/find-comment@v4.0.0':
-        ref: 'v4.0.0'
-        commit: 'sha1-b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad'
+    'peter-evans/find-comment@v4.0.1':
+        ref: 'v4.0.1'
+        commit: 'sha1-7bb51b3866e660a7eb06e08a0cf7d91463c82b67'
         owner_id: 18365890
         repo_id: 256447541
     'pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c':
