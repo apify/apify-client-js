@@ -23,7 +23,7 @@
         "markdownlint": "^0.42.2",
         "markdownlint-cli": "^0.50.1",
         "path-browserify": "^1.0.1",
-        "rimraf": "^6.1.6",
+        "rimraf": "^6.1.7",
         "typescript": "^6.0.3"
     },
     "dependencies": {
