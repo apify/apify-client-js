@@ -2,7 +2,7 @@ import type { AddressInfo } from 'node:net';
 
 import { ApifyApiError, ApifyClient, ArgumentValidationError, DownloadItemsFormat } from 'apify-client';
 import type { Page } from 'puppeteer';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, it, test } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, it, test, vi } from 'vitest';
 
 import { STORAGE_OWNERSHIP_FILTER } from '@apify/consts';
 
@@ -565,6 +565,26 @@ describe('Dataset methods', () => {
                 expect(itemsPublicUrl.searchParams.get('format')).toBe('csv');
                 expect(itemsPublicUrl.searchParams.get('signature')).toBeDefined();
                 expect(itemsPublicUrl.pathname).toBe(`/v2/datasets/${datasetId}/items`);
+            });
+
+            it.each([
+                [1.001, 1001],
+                [1.0001, 1000],
+                [0.0001, 1],
+            ])('signs a whole number of milliseconds for expiresInSecs %s', async (expiresInSecs, expiresInMillis) => {
+                const now = Date.now();
+                vi.useFakeTimers({ toFake: ['Date'], now });
+
+                try {
+                    const res = await client.dataset('id-with-secret-key').createItemsPublicUrl({ expiresInSecs });
+
+                    const signature = new URL(res).searchParams.get('signature')!;
+                    const [, expiresAt, ...rest] = Buffer.from(signature, 'base64url').toString().split('.');
+                    expect(expiresAt).toBe(String(now + expiresInMillis));
+                    expect(rest).toHaveLength(1);
+                } finally {
+                    vi.useRealTimers();
+                }
             });
 
             it.each([0, -1])('rejects a non-positive expiresInSecs (%s)', async (expiresInSecs) => {

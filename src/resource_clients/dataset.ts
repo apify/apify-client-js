@@ -482,7 +482,8 @@ export class DatasetClient<
             const signature = await createStorageContentSignatureAsync({
                 resourceId: dataset.id,
                 urlSigningSecretKey: dataset.urlSigningSecretKey,
-                expiresInMillis: expiresInSecs ? expiresInSecs * 1000 : undefined,
+                // The signature needs whole milliseconds, and 0 would mean the URL never expires.
+                expiresInMillis: expiresInSecs ? Math.max(Math.round(expiresInSecs * 1000), 1) : undefined,
             });
             createdItemsPublicUrl.searchParams.set('signature', signature);
         }
