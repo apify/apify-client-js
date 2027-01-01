@@ -281,7 +281,8 @@ export class KeyValueStoreClient extends ResourceClient {
 
         const store = await this.get({ timeoutSecs, signal });
 
-        const recordPublicUrl = new URL(this.buildPublicUrl(['records', key]));
+        const publicClient = !this.id && store ? this.apifyClient.keyValueStore(store.id) : this;
+        const recordPublicUrl = new URL(publicClient.buildPublicUrl(['records', key]));
 
         if (store?.urlSigningSecretKey) {
             const signature = await createHmacSignatureAsync(store.urlSigningSecretKey, key);
@@ -330,7 +331,8 @@ export class KeyValueStoreClient extends ResourceClient {
 
         const store = await this.get({ timeoutSecs, signal });
 
-        let createdPublicKeysUrl = new URL(this.buildPublicUrl('keys'));
+        const publicClient = !this.id && store ? this.apifyClient.keyValueStore(store.id) : this;
+        let createdPublicKeysUrl = new URL(publicClient.buildPublicUrl('keys'));
 
         if (store?.urlSigningSecretKey) {
             const signature = await createStorageContentSignatureAsync({

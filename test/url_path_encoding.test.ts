@@ -25,7 +25,7 @@ describe('URL path encoding', () => {
         server = http.createServer((req, res) => {
             lastPath = req.url;
             res.setHeader('content-type', 'application/json');
-            res.end(JSON.stringify({ data: {} }));
+            res.end(JSON.stringify({ data: { id: 'STORAGE' } }));
         });
         await new Promise<void>((resolve) => server.listen(0, resolve));
         client = new ApifyClient({
@@ -37,6 +37,23 @@ describe('URL path encoding', () => {
 
     afterAll(async () => {
         await new Promise((resolve) => server.close(resolve));
+    });
+
+    it('uses the resolved dataset ID for public items URLs of the last run', async () => {
+        const dataset = client.actor('ACTOR').lastRun({ status: 'SUCCEEDED' }).dataset();
+        expect(await dataset.createItemsPublicUrl()).toBe('https://api.apify.com/v2/datasets/STORAGE/items');
+    });
+
+    it('uses the resolved run store ID for public keys URLs', async () => {
+        const store = client.run('RUN').keyValueStore();
+        expect(await store.createKeysPublicUrl()).toBe('https://api.apify.com/v2/key-value-stores/STORAGE/keys');
+    });
+
+    it('uses the resolved run store ID and encodes the record key in public URLs', async () => {
+        const store = client.run('RUN').keyValueStore();
+        expect(await store.getRecordPublicUrl('a/b')).toBe(
+            'https://api.apify.com/v2/key-value-stores/STORAGE/records/a%2Fb',
+        );
     });
 
     it('encodes record keys instead of letting them restructure the path', async () => {
