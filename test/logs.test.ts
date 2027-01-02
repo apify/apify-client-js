@@ -1,8 +1,10 @@
+import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 import log, { Log } from '@apify/log';
 
 import { ApifyClient, FetchHttpClient } from 'apify-client';
+import { AxiosHttpClient } from 'apify-client/axios';
 import type { Page } from 'puppeteer';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
 
@@ -426,5 +428,156 @@ describe('StreamedLog over a log stream that breaks off', () => {
 
         expect(stream).toHaveBeenCalledTimes(1);
         expect(warning).toHaveBeenCalledExactlyOnceWith('Log redirection stopped due to error', error);
+    });
+});
+
+test("StreamedLog opens log streams with timeoutSecs: 'noTimeout' and keeps default timeout on one-shot get fallback", async () => {
+    const logStreams = [logStreamOf([LINES[0]])];
+    const { streamedLog, stream } = streamedLogOver(logStreams);
+
+    await redirectToEnd(streamedLog, logStreams);
+
+    expect(stream).toHaveBeenCalledExactlyOnceWith({
+        raw: true,
+        timeoutSecs: 'noTimeout',
+        signal: expect.any(AbortSignal),
+    });
+
+    const emptyStream = vi.fn().mockResolvedValue(new Blob([]).stream());
+    const get = vi.fn().mockResolvedValue(LINES[0]);
+    const fallbackClient = { stream: emptyStream, get } as unknown as LogClient;
+    const toLog = new Log();
+    vi.spyOn(toLog, 'info').mockImplementation(() => {});
+
+    const fallbackLog = new StreamedLog({ toLog, logClient: fallbackClient });
+    fallbackLog.start();
+    await vi.waitFor(() => expect(emptyStream).toHaveBeenCalledTimes(1));
+    await fallbackLog.stop();
+
+    expect(emptyStream).toHaveBeenCalledWith({
+        raw: true,
+        timeoutSecs: 'noTimeout',
+        signal: expect.any(AbortSignal),
+    });
+    expect(get).toHaveBeenCalledExactlyOnceWith({ raw: true, signal: undefined });
+});
+
+describe('StreamedLog over a real idle HTTP log stream', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    test.each([
+        {
+            name: 'FetchHttpClient',
+            createHttpClient: () => new FetchHttpClient({ timeoutLongSecs: 0.08, timeoutMaxSecs: 0.08, maxRetries: 0 }),
+        },
+        {
+            name: 'AxiosHttpClient',
+            createHttpClient: () => new AxiosHttpClient({ timeoutLongSecs: 0.08, timeoutMaxSecs: 0.08, maxRetries: 0 }),
+        },
+    ])('$name keeps redirecting past timeoutLongSecs without dropping or reopening', async ({ createHttpClient }) => {
+        let requestCount = 0;
+        const { promise: done, resolve: markDone } = Promise.withResolvers<void>();
+        const server = http.createServer((_req, res) => {
+            requestCount += 1;
+            res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
+            res.flushHeaders();
+            res.write(LINES[0]);
+            const timer = setTimeout(() => {
+                if (!res.destroyed) {
+                    res.end(LINES[1], () => markDone());
+                }
+            }, 250);
+            res.on('close', () => clearTimeout(timer));
+        });
+        await new Promise<void>((resolve) => {
+            server.listen(0, '127.0.0.1', resolve);
+        });
+
+        const httpClient = createHttpClient();
+        const warning = vi.spyOn(log, 'warning').mockImplementation(() => {});
+        try {
+            const { port } = server.address() as AddressInfo;
+            const client = ApifyClient.withCustomHttpClient({
+                baseUrl: `http://127.0.0.1:${port}`,
+                token: 'test_token',
+                httpClient,
+            });
+            const toLog = new Log();
+            const info = vi.spyOn(toLog, 'info').mockImplementation(() => {});
+            const streamedLog = new StreamedLog({ toLog, logClient: client.log('idle-run') });
+
+            streamedLog.start();
+            await done;
+            await vi.waitFor(() => expect(info).toHaveBeenCalledTimes(2), { timeout: 2_000 });
+            await streamedLog.stop();
+
+            expect(requestCount).toBe(1);
+            expect(info.mock.calls).toEqual([[LINES[0].trim()], [LINES[1].trim()]]);
+            expect(warning).not.toHaveBeenCalled();
+        } finally {
+            await httpClient.close?.();
+            server.closeAllConnections();
+            await new Promise<void>((resolve) => {
+                server.close(() => resolve());
+            });
+        }
+    });
+
+    test.each([
+        {
+            name: 'FetchHttpClient',
+            createHttpClient: () => new FetchHttpClient({ timeoutLongSecs: 0.08, timeoutMaxSecs: 0.08, maxRetries: 0 }),
+        },
+        {
+            name: 'AxiosHttpClient',
+            createHttpClient: () => new AxiosHttpClient({ timeoutLongSecs: 0.08, timeoutMaxSecs: 0.08, maxRetries: 0 }),
+        },
+    ])('$name still aborts an idle stream when an external signal aborts', async ({ createHttpClient }) => {
+        const { promise: firstChunkSent, resolve: markFirstChunkSent } = Promise.withResolvers<void>();
+        const { promise: requestClosed, resolve: markRequestClosed } = Promise.withResolvers<void>();
+        const server = http.createServer((req, res) => {
+            res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
+            res.flushHeaders();
+            res.write(LINES[0], () => markFirstChunkSent());
+            req.on('close', () => markRequestClosed());
+        });
+        await new Promise<void>((resolve) => {
+            server.listen(0, '127.0.0.1', resolve);
+        });
+
+        const httpClient = createHttpClient();
+        try {
+            const { port } = server.address() as AddressInfo;
+            const client = ApifyClient.withCustomHttpClient({
+                baseUrl: `http://127.0.0.1:${port}`,
+                token: 'test_token',
+                httpClient,
+            });
+            const toLog = new Log();
+            const info = vi.spyOn(toLog, 'info').mockImplementation(() => {});
+            const controller = new AbortController();
+            const streamedLog = new StreamedLog({
+                toLog,
+                logClient: client.log('aborted-run'),
+                signal: controller.signal,
+            });
+
+            streamedLog.start();
+            await firstChunkSent;
+            await vi.waitFor(() => expect(info).toHaveBeenCalledTimes(1), { timeout: 2_000 });
+            controller.abort(new Error('caller cancelled'));
+            await requestClosed;
+            await streamedLog.stop();
+
+            expect(info.mock.calls).toEqual([[LINES[0].trim()]]);
+        } finally {
+            await httpClient.close?.();
+            server.closeAllConnections();
+            await new Promise<void>((resolve) => {
+                server.close(() => resolve());
+            });
+        }
     });
 });

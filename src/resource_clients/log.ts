@@ -311,7 +311,7 @@ export class StreamedLog {
             while (!this.#stopLogging) {
                 let logStream: ReadableStream<Uint8Array> | undefined;
                 try {
-                    logStream = await this.#logClient.stream({ raw: true, signal });
+                    logStream = await this.#logClient.stream({ raw: true, timeoutSecs: 'noTimeout', signal });
                 } catch (err) {
                     // The stop grace period ended while the stream was connecting.
                     if (this.#stopLogging && !this.#signal?.aborted) break;
