@@ -1,7 +1,7 @@
 import type { ApifyClient } from '../apify_client.js';
 import type { HttpClient } from '../http_clients/index.js';
 import type { PaginatedResponse, PaginationOptions } from '../utils.js';
-import { minForLimitParam, toPath, toPathSegment } from '../utils.js';
+import { DEFAULT_ITERATE_CHUNK_SIZE, minForLimitParam, toPath, toPathSegment } from '../utils.js';
 
 /** @private */
 export interface ApiClientOptions {
@@ -99,8 +99,15 @@ export abstract class ApiClient {
         // before calling this, since they also apply to every page request.
         const { chunkSize, ...listOptions } = options;
 
-        const firstPageLimit = minForLimitParam(options.limit, chunkSize);
-        const paginatedListPromise = getPaginatedList({ ...listOptions, limit: firstPageLimit } as T);
+        const pageLimit = minForLimitParam(options.limit, chunkSize);
+        const iterationSize = chunkSize ?? DEFAULT_ITERATE_CHUNK_SIZE;
+        const firstPageLimit = minForLimitParam(options.limit, iterationSize);
+
+        // Only iteration gets the default chunk size. Start the shared request immediately when both
+        // modes ask for the same page, otherwise defer the potentially unbounded request until awaited.
+        const fetchPage = async (limit: number | undefined) => getPaginatedList({ ...listOptions, limit } as T);
+        const sharedPage = pageLimit === firstPageLimit ? fetchPage(pageLimit) : undefined;
+        let iterationPage = sharedPage;
 
         // A page of dataset items can return more or fewer items than the rows it scanned (see `PaginatedList.count`).
         // The next offset and the stop condition follow the scanned rows: advancing by `items.length` would re-scan
@@ -115,7 +122,7 @@ export abstract class ApiClient {
 
         // `total` is not consulted, as it changes when the listed resource grows during the iteration.
         async function* asyncGenerator() {
-            let currentPage = await paginatedListPromise;
+            let currentPage = await (iterationPage ??= fetchPage(firstPageLimit));
             yield* currentPage.items;
             let pageScanned = scannedRows(currentPage, firstPageLimit);
             let currentOffset = (options.offset ?? 0) + pageScanned;
@@ -125,7 +132,7 @@ export abstract class ApiClient {
                 pageScanned > 0 && // Continue only if the last page scanned some rows.
                 (remainingItems === undefined || remainingItems > 0)
             ) {
-                const requestedLimit = minForLimitParam(remainingItems, chunkSize);
+                const requestedLimit = minForLimitParam(remainingItems, iterationSize);
                 const newOptions = {
                     ...listOptions,
                     limit: requestedLimit,
@@ -139,9 +146,17 @@ export abstract class ApiClient {
             }
         }
 
-        return Object.defineProperty(paginatedListPromise, Symbol.asyncIterator, {
-            value: asyncGenerator,
-        }) as unknown as AsyncIterable<Data> & Promise<R>;
+        if (sharedPage) return Object.assign(sharedPage, { [Symbol.asyncIterator]: asyncGenerator });
+
+        let page: Promise<R> | undefined;
+        const getPage = async () => (page ??= fetchPage(pageLimit));
+        return {
+            [Symbol.asyncIterator]: asyncGenerator,
+            [Symbol.toStringTag]: 'Promise',
+            then: async (onFulfilled, onRejected) => getPage().then(onFulfilled, onRejected),
+            catch: async (onRejected) => getPage().catch(onRejected),
+            finally: async (onFinally) => getPage().finally(onFinally),
+        };
     }
 }
 

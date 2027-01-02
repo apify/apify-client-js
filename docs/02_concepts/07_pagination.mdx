@@ -33,7 +33,11 @@ A single call returns at most one page, and the API can cap how many items that 
 
 ## Async iteration
 
-The promise that a paginated method returns is also an async iterable. Iterating it with `for await` fetches as many pages as needed to yield every item matching the options, so you don't need to manage offsets, limits, or cursors yourself. The `limit` option caps the total, and `chunkSize` caps the number of items per API call. Without `chunkSize`, each call gets the API's default page size, capped by `limit`. Dataset items have no default limit, so iterating `listItems()` without `chunkSize` loads the whole dataset, or all `limit` items, in one response. To iterate a large dataset, pass `chunkSize`. <ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink> yields whole pages of requests.
+The promise that a paginated method returns is also an async iterable. Iterating it with `for await` fetches as many pages as needed to yield every item matching the options, so you don't need to manage offsets, limits, or cursors yourself. The `limit` option caps the total, and `chunkSize` caps the number of items per API call.
+
+When you iterate an offset-based `list()` or `listItems()`, the client requests up to 1000 rows per call by default. Awaiting the same listing still uses the API's page size, which can be the entire dataset. If the two page sizes differ, the listing is a lazy promise-like object: it supports `await`, `.then()`, `.catch()`, and `.finally()`, but is not a native `Promise`. Awaiting and iterating it make separate requests. Key and cursor pagination use the API's default page size.
+
+<ApiLink to="class/RequestQueueClient#paginateRequests">`paginateRequests()`</ApiLink> yields whole pages of requests.
 
 The following example iterates over every Actor owned by the current user with a collection client's `list()` method:
 

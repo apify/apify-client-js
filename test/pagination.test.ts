@@ -243,6 +243,9 @@ describe('Collection clients list method as async iterable', () => {
                 expect(mockedClient).toHaveBeenCalledTimes(
                     expectedOffsetRequestCount(expectedItems.length, userDefinedOptions, maxItemsPerPage),
                 );
+                if (Object.keys(userDefinedOptions).length === 0) {
+                    expect(mockedClient.mock.calls[0][0].params).toMatchObject({ limit: 1000 });
+                }
             } finally {
                 mockedClient.mockRestore();
             }
@@ -289,6 +292,7 @@ describe('DatasetClient.listItems as async iterable', () => {
     const testCases = generateTestCases(
         [client.dataset('some-id')],
         [
+            ...noOptions,
             ...limitPaginationOptions,
             ...offsetPaginationOptions,
             ...descPaginationOptions,
@@ -342,7 +346,11 @@ describe('DatasetClient.listItems as async iterable', () => {
             }
             expect(items).toEqual(expectedItems);
             expect(mockedClient).toHaveBeenCalledTimes(
-                expectedOffsetRequestCount(expectedItems.length, userDefinedOptions, maxItemsPerPage),
+                expectedOffsetRequestCount(
+                    expectedItems.length,
+                    { chunkSize: 1000, ...userDefinedOptions },
+                    maxItemsPerPage,
+                ),
             );
         } finally {
             mockedClient.mockRestore();
@@ -368,6 +376,69 @@ describe('DatasetClient.listItems as async iterable', () => {
                 },
             };
         }) as any);
+
+    test('iteration bounds the first request even if the loop stops after one item', async () => {
+        const mockedClient = mockTransformedDataset(2500, (rows) => rows);
+        try {
+            for await (const item of client.dataset('some-id').listItems()) {
+                expect(item.id).toBe('0');
+                break;
+            }
+            expect(mockedClient).toHaveBeenCalledTimes(1);
+            expect(mockedClient.mock.calls[0][0].params).toMatchObject({ limit: 1000 });
+        } finally {
+            mockedClient.mockRestore();
+        }
+    });
+
+    test('await still gets a single uncapped page and reuses it across reads', async () => {
+        const mockedClient = mockTransformedDataset(2500, (rows) => rows);
+        try {
+            const listing = client.dataset('some-id').listItems();
+            const page = await listing;
+            expect(page.items).toHaveLength(2500);
+            expect(await listing).toBe(page);
+            expect(mockedClient).toHaveBeenCalledTimes(1);
+        } finally {
+            mockedClient.mockRestore();
+        }
+    });
+
+    test('awaited errors are shared by catch and finally', async () => {
+        const error = new Error('request failed');
+        const mockedClient = vi.spyOn(client.httpClient, 'call').mockRejectedValue(error);
+        try {
+            const listing = client.dataset('some-id').listItems();
+            const done = vi.fn();
+            expect(mockedClient).not.toHaveBeenCalled();
+            expect(await listing.catch((reason: unknown) => reason)).toBe(error);
+            await expect(listing.finally(done)).rejects.toBe(error);
+            expect(done).toHaveBeenCalledTimes(1);
+            expect(mockedClient).toHaveBeenCalledTimes(1);
+        } finally {
+            mockedClient.mockRestore();
+        }
+    });
+
+    test.each([
+        { options: { limit: 1100 }, firstPage: 1100, limits: [1000, 100, 1100] },
+        { options: { limit: 1500, chunkSize: 1200 }, firstPage: 1200, limits: [1200, 300] },
+    ])(
+        'iteration and await share a request only for the same page size: $options',
+        async ({ options, firstPage, limits }) => {
+            const mockedClient = mockTransformedDataset(2500, (rows) => rows);
+            try {
+                const listing = client.dataset('some-id').listItems(options);
+                const items = [];
+                for await (const item of listing) items.push(item);
+                expect(items).toEqual(range(0, options.limit));
+                expect((await listing).items).toHaveLength(firstPage);
+                expect(mockedClient.mock.calls.map(([request]) => request.params?.limit)).toEqual(limits);
+            } finally {
+                mockedClient.mockRestore();
+            }
+        },
+    );
 
     test('continues past a page whose items were all filtered out', async () => {
         // The first chunk scans 1000 rows and returns none of them; the items behind it must still be yielded.

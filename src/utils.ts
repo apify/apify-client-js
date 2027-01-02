@@ -21,6 +21,9 @@ import packageJson from '../package.json' with { type: 'json' };
  */
 export const MIN_COMPRESS_BYTES = 1024;
 
+/** Default number of rows to request per iteration step. @internal */
+export const DEFAULT_ITERATE_CHUNK_SIZE = 1000;
+
 const textEncoder = new TextEncoder();
 
 // Only the version, so a bundler can drop the rest of the manifest.
@@ -365,9 +368,8 @@ export interface PaginationOptions {
      *
      * Chunk size is usually limited by API. Minimum of those two limits will be used.
      *
-     * Without `chunkSize`, each request gets the API's default page size, capped by the remaining `limit`. Dataset
-     * items have no default limit, so iterating `DatasetClient.listItems()` without `chunkSize` loads the whole
-     * dataset, or all `limit` items, in one response. Pass `chunkSize` to iterate a large dataset.
+     * Without `chunkSize`, offset-based iteration requests up to 1000 rows at a time. Awaiting the result
+     * instead of iterating it uses the API's default page size, capped by `limit`.
      * @since Added in 2.21.0
      * */
     chunkSize?: number;
